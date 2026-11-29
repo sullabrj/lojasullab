@@ -608,7 +608,7 @@ function _waListaVolta(){try{var o=window._waListaOrig;if(o&&o.bx&&o.p){o.p.inse
   var err=document.getElementById('waqErr');if(err)err.style.display='none';
   window.__mdT=document.getElementById('waq');
   document.getElementById('waq').classList.add('on');
-  setTimeout(function(){var ids=['waDoc','waNome','waTel','waEmail','waCep','waLog','waNum','waBairro','waCidade','waUf'],k;for(k=0;k<ids.length;k++){var e=document.getElementById(ids[k]);if(e&&!e.value.trim()){if(!_ehMobile())e.focus();return;}}if(!_ehMobile())document.getElementById('waLista').focus();},80);
+  setTimeout(function(){var ids=['waDoc','waNome','waTel','waCep'],k;for(k=0;k<ids.length;k++){var e=document.getElementById(ids[k]);if(e&&!e.value.trim()){if(!_ehMobile())e.focus();return;}}if(!_ehMobile())document.getElementById('waLista').focus();},80);
 }
 function fecharContatoWA(){document.getElementById('waq').classList.remove('on');}
 function waqErro(m){var e=document.getElementById('waqErr');if(!e)return;e.textContent=m;e.style.display='block';e.scrollIntoView&&e.scrollIntoView({block:'nearest'});}
@@ -2014,7 +2014,19 @@ document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)r
   abrirCheckout = function(){ try { fecharCarrinho(); } catch (e) {} abrirContatoWA(); };
   window.abrirCheckout = abrirCheckout;
   btnFinalizarHtml = function(){ return ''; };
-  window.duvidaCheckout = function(){ abrirContatoWA('duvida'); };
+  window.duvidaCheckout = function(onde){ try { if (typeof gtag === 'function') gtag('event', 'whatsapp_click', { origem: onde || 'duvida', page: location.pathname }); if (window.clarity) clarity('event', 'whatsapp_click'); } catch (e) {} abrirWhats('Olá! Tenho uma dúvida sobre os produtos da SULLAB.'); };
+  /* 29/11/2026: o aviso de erro leva ao campo que falta (era o maior clique morto no Clarity) */
+  waqErro = function(m){
+    var e = document.getElementById('waqErr'); if (!e) return;
+    var id = /CNPJ|CPF/.test(m) ? 'waDoc' : /nome/i.test(m) ? 'waNome' : /WhatsApp/.test(m) ? 'waTel' : /CEP/.test(m) ? 'waCep' : /e-mail/i.test(m) ? 'waEmail' : /item/i.test(m) ? 'waLista' : '';
+    e.textContent = m; e.style.display = 'block'; e.style.cursor = id ? 'pointer' : '';
+    try { document.querySelectorAll('#waq .bad').forEach(function(x){ x.classList.remove('bad'); }); } catch (x) {}
+    var c = id && document.getElementById(id);
+    e.onclick = c ? function(){ c.focus(); } : null;
+    if (c) { c.classList.add('bad'); c.addEventListener('input', function h(){ c.classList.remove('bad'); c.removeEventListener('input', h); }); try { c.scrollIntoView({ block: 'center' }); c.focus({ preventScroll: true }); } catch (x) { c.focus(); } }
+    else if (e.scrollIntoView) e.scrollIntoView({ block: 'nearest' });
+  };
+  window.waqErro = waqErro;
 
   /* formulário: obrigatórios só CNPJ/CPF, nome, WhatsApp e CEP */
   _waLer = function(arquivo){

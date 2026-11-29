@@ -52,7 +52,7 @@ FOTOS = [('BEFA50', 'Béquer forma alta', 0), ('BEFB250', 'Béquer forma baixa',
          ('PV8015', 'Placa de Petri', 14), ('DV210', 'Dessecador', 18)]
 
 REGRAS_VIDRARIA = [
-    '<b>Como pedir:</b> envie os itens e as quantidades pelo WhatsApp (24) 3323-6532 ou por comercial@sullabrj.com.br.',
+    '<b>Como pedir:</b> envie os itens e as quantidades pelo WhatsApp (24) 99257-8232 ou por comercial@sullabrj.com.br.',
     '<b>Pagamento:</b> forma combinada no orçamento.',
     '<b>Frete e prazo</b> confirmados no orçamento pelo WhatsApp.',
     '<b>NF-e</b> em todo pedido.',
