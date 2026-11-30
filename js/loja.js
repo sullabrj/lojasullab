@@ -637,13 +637,13 @@ function waDireto(origem){
   var msg;
   if(CART.length){
     var l=location.origin+'/?carrinho='+CART.map(function(x){return encodeURIComponent(x.c)+':'+x.qty;}).join(',');
-    msg='Ola! Quero fechar este pedido pelo WhatsApp.\n\n'
-      +CART.map(function(x,i){return (i+1)+') '+x.qty+'x '+x.n+' (cod. '+x.c+')';}).join('\n')
+    msg='Olá! Quero fechar este pedido pelo WhatsApp.\n\n'
+      +CART.map(function(x,i){return (i+1)+') '+x.qty+'x '+x.n+' (cód. '+x.c+')';}).join('\n')
       +(totalCart()>0?('\n\nSubtotal no site: '+brl(totalCart())):'')
       +'\n\nMeu carrinho: '+l
       +'\n\nMeu CNPJ/CPF: \nMeu CEP: ';
   }else{
-    msg='Ola! Quero pedir um orcamento.\n\nItens que preciso:\n1) \n\nMeu CNPJ/CPF: \nMeu CEP: ';
+    msg='Olá! Quero pedir um orçamento.\n\nItens que preciso:\n1) \n\nMeu CNPJ/CPF: \nMeu CEP: ';
   }
   try{if(typeof gtag==='function')gtag('event','whatsapp_click',{origem:origem||'direto',page:location.pathname,value:totalCart()||0,currency:'BRL'});}catch(e){}
   try{if(window.clarity)clarity('event','wa_direto');}catch(e){}
