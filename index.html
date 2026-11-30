@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(){var V=window.__LOJA_V={c:"/data/catalogo.json?v=bd37969d53",p:"/data/precos.json?v=fafa1ef021",f:"/data/ficha.json?v=a023fa92e8",j:"/js/loja.js?v=20261129a"};function g(u,o){return fetch(u,o).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}function d(o){return Promise.all([g(V.c,o),g(V.p,o)]);}window.__dadosLoja=d().catch(function(){return d({cache:"reload"});});var Q=[],N=["abrirCarrinho","abrirConta","abrirContatoWA","abrirListaOrcamento","abrirRastreio","boletoFaturado","buscarTermo","carregarMeusPedidos","cartBuscar","cepAuto","cnpjAuto","confirmarContatoWA","definirSenhaSite","duvidaCheckout","fazerBusca","fbCadastro","fbLogin","fbLogout","fbReset","fecharCarrinho","fecharCheckout","fecharConta","fecharContatoWA","fecharProd","fecharRastreio","fgConsulta","irProdutos","irSecao","lookupRastreio","pagarMP","render","setAccDoc","setAccTab","setDept","setDoc","setPg","toggleCNPJ","verTodosGreiner","waArquivoWhats","waCepAuto","waDocAuto","waSetDoc"];N.forEach(function(n){if(typeof window[n]!=="function")window[n]=function(){Q.push([n,arguments]);};});window.addEventListener("sullab:loja",function(){var q=Q;Q=[];q.forEach(function(c){try{window[c[0]].apply(window,c[1]);}catch(e){}});});})();</script>
-<link rel="preload" href="/js/loja.js?v=20261129a" as="script">
+<script>(function(){var V=window.__LOJA_V={c:"/data/catalogo.json?v=bd37969d53",p:"/data/precos.json?v=fafa1ef021",f:"/data/ficha.json?v=a023fa92e8",j:"/js/loja.js?v=dfbe640da5"};function g(u,o){return fetch(u,o).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}function d(o){return Promise.all([g(V.c,o),g(V.p,o)]);}window.__dadosLoja=d().catch(function(){return d({cache:"reload"});});var Q=[],N=["abrirCarrinho","abrirConta","abrirContatoWA","abrirListaOrcamento","abrirRastreio","boletoFaturado","buscarTermo","carregarMeusPedidos","cartBuscar","cepAuto","cnpjAuto","confirmarContatoWA","definirSenhaSite","duvidaCheckout","fazerBusca","fbCadastro","fbLogin","fbLogout","fbReset","fecharCarrinho","fecharCheckout","fecharConta","fecharContatoWA","fecharProd","fecharRastreio","fgConsulta","irProdutos","irSecao","lookupRastreio","pagarMP","render","setAccDoc","setAccTab","setDept","setDoc","setPg","toggleCNPJ","verTodosGreiner","waArquivoWhats","waDireto","waCepAuto","waDocAuto","waSetDoc"];N.forEach(function(n){if(typeof window[n]!=="function")window[n]=function(){Q.push([n,arguments]);};});window.addEventListener("sullab:loja",function(){var q=Q;Q=[];q.forEach(function(c){try{window[c[0]].apply(window,c[1]);}catch(e){}});});})();</script>
+<link rel="preload" href="/js/loja.js?v=dfbe640da5" as="script">
 <title>SULLAB · Materiais para laboratório e diagnóstico — atacado com NF-e</title>
 <meta name="description" content="Distribuidora de produtos para laboratório: tubos a vácuo, testes rápidos, reagentes, meios de cultura e descartáveis. Compra no site, NF-e e entrega no Brasil.">
 
@@ -762,6 +762,11 @@
 .slPulse{outline:3px solid #f0a21a;outline-offset:3px;transition:outline-color .3s}
 #slToast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:100002;max-width:min(520px,92vw);background:#1b2733;color:#fff;font-size:14px;line-height:1.4;padding:11px 15px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .25s}#slToast.on{opacity:1}
 [aria-disabled="true"]{cursor:not-allowed}
+.waFab{position:fixed;right:16px;bottom:18px;z-index:80;display:flex;align-items:center;gap:9px;background:#25D366;color:#0b3b22;font-weight:800;font-size:14.5px;font-family:inherit;line-height:1;padding:13px 18px;border-radius:999px;border:0;cursor:pointer;box-shadow:0 6px 20px rgba(16,32,60,.22)}
+.waFab:hover{background:#1fbd5a}
+.waFab svg{width:20px;height:20px;flex:none}
+#drawer.on~.waFab,.cko.on~.waFab,#pmodal.on~.waFab,.deskNote.on~.waFab{display:none}
+@media(max-width:700px){.waFab{right:12px;bottom:14px;padding:12px 15px;font-size:13.5px}body.temCart .waFab{bottom:82px}}
 .mbar{display:none}
 @media(max-width:700px){
  body.temCart .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;gap:10px;align-items:center;background:#fff;border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(16,32,60,.14)}
@@ -1147,7 +1152,8 @@ body.temCart{padding-bottom:86px}}
   <button class="ckx" onclick="fecharContatoWA()">&times;</button>
   <h3 id="waqTit">Monte seu pedido</h3>
   <div class="sub" id="waqSub">Preencha seus dados e enviamos pelo <b>WhatsApp</b> o orçamento com <b>preço final, frete e prazo</b>. Todo pedido sai com NF-e.</div>
-  <div class="ckerr" id="waqErr"></div>
+  <div style="margin:-4px 0 14px"><a onclick="fecharContatoWA();waDireto('modal_orcamento')" style="display:inline-flex;align-items:center;gap:7px;color:#128c4a;font-weight:800;font-size:13.5px;cursor:pointer;text-decoration:underline">💬 Prefiro falar direto no WhatsApp, sem preencher nada</a></div>
+<div class="ckerr" id="waqErr"></div>
   <div id="waqCart" style="display:none;background:var(--navy-soft);border-radius:10px;padding:9px 11px;font-size:12.5px;color:var(--navy);margin-bottom:12px"></div>
   <div class="doctab" id="waDocTab" style="margin-bottom:12px">
    <button type="button" id="waTabCnpj" class="on" onclick="waSetDoc('cnpj')">CNPJ (empresa)</button>
@@ -1268,6 +1274,8 @@ body.temCart{padding-bottom:86px}}
 
 
 
+
+<button class="waFab" onclick="waDireto('flutuante')" aria-label="Pedir orcamento pelo WhatsApp"><svg viewBox="0 0 24 24" fill="#0b3b22" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.42 1.3-1.96 1.35-.5.05-1.14.07-1.84-.12-.42-.13-.97-.31-1.67-.61-2.94-1.27-4.86-4.23-5.01-4.43-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.78-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.39-.25.66-.15.27.1 1.7.8 1.99.95.3.15.49.22.56.35.07.12.07.72-.17 1.4z"/></svg>Orçamento no WhatsApp</button>
 
 <script>window.__dadosLoja.then(function(d){window.SEED=d[0];window.PRECOS=d[1];var s=document.createElement("script");s.src=window.__LOJA_V.j;s.async=false;document.body.appendChild(s);},function(){var g=document.getElementById("grid");if(g)g.innerHTML='<div class="empty">Não foi possível carregar o catálogo agora. <a class="lk" href="/" onclick="location.reload();return false">Recarregar a página</a></div>';});</script>
 </body>

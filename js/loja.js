@@ -378,9 +378,10 @@ function atualizarCart(){
     '<div class="gbox" id="gbox"></div>'+
     (semPreco?'<div class="note">Alguns itens são sob consulta: peça o orçamento pelo WhatsApp.</div>':'')+
     (sub>0?btnFinalizarHtml(semPreco):'')+
+    '<a class="wbtn" style="background:#25D366;color:#0b3b22;border:1px solid #1fbd5a;font-weight:800" onclick="waDireto(\'carrinho\')">💬 Fechar pedido pelo WhatsApp</a>'+
     '<a class="wbtn" style="background:#fff;color:#128c4a;border:1px solid #25D366" onclick="enviarOrcamento()">📄 Pedir orçamento pelo WhatsApp</a>'+
     (!semPreco&&sub>0?'<button class="ckwa ckduv" onclick="duvidaCheckout(\'carrinho\')">💬 Dúvida? Falar com um vendedor</button>':'');
-  if(db)db.innerHTML='<div class="bt">'+n+(n===1?' unidade':' unidades')+(sub>0?'<b>'+brl(sub)+'</b>':'')+'</div>'+((!semPreco&&sub>0)?(faltaTubo()>0?'<a class="dmin" role="button" onclick="minimoBloqueado(\'barra_carrinho\')">Faltam '+brl(faltaTubo())+'</a>':'<a role="button" onclick="abrirCheckout()">Finalizar compra</a>'):'<a role="button" onclick="enviarOrcamento()">Pedir orçamento</a>');
+  if(db)db.innerHTML='<div class="bt">'+n+(n===1?' unidade':' unidades')+(sub>0?'<b>'+brl(sub)+'</b>':'')+'</div>'+((!semPreco&&sub>0)?(faltaTubo()>0?'<a class="dmin" role="button" onclick="minimoBloqueado(\'barra_carrinho\')">Faltam '+brl(faltaTubo())+'</a>':'<a role="button" onclick="abrirCheckout()">Finalizar compra</a>'):'<a role="button" onclick="waDireto(\'barra_carrinho\')">Pedir orçamento</a>');
   gboxRender();
 }
 
@@ -626,6 +627,31 @@ function duvidaCheckout(onde){
   try{sessionStorage.setItem('abSent','1');}catch(e){}
   window.open('https://wa.me/5524992578232?text='+encodeURIComponent(msg),'_blank','noopener');
 }
+
+
+/* 30/11/2026 (Eduardo): caminho DIRETO para o WhatsApp, sem formulario.
+   Ate aqui todo botao de WhatsApp do site abria a ficha de 11 campos (abrirContatoWA) e quase ninguem
+   chegava a conversa (23 usuarios em 27 dias no GA4). Agora o cliente fala com a gente em 1 clique e
+   os dados (CNPJ/CEP) sao pedidos dentro da propria conversa. */
+function waDireto(origem){
+  var msg;
+  if(CART.length){
+    var l=location.origin+'/?carrinho='+CART.map(function(x){return encodeURIComponent(x.c)+':'+x.qty;}).join(',');
+    msg='Ola! Quero fechar este pedido pelo WhatsApp.\n\n'
+      +CART.map(function(x,i){return (i+1)+') '+x.qty+'x '+x.n+' (cod. '+x.c+')';}).join('\n')
+      +(totalCart()>0?('\n\nSubtotal no site: '+brl(totalCart())):'')
+      +'\n\nMeu carrinho: '+l
+      +'\n\nMeu CNPJ/CPF: \nMeu CEP: ';
+  }else{
+    msg='Ola! Quero pedir um orcamento.\n\nItens que preciso:\n1) \n\nMeu CNPJ/CPF: \nMeu CEP: ';
+  }
+  try{if(typeof gtag==='function')gtag('event','whatsapp_click',{origem:origem||'direto',page:location.pathname,value:totalCart()||0,currency:'BRL'});}catch(e){}
+  try{if(window.clarity)clarity('event','wa_direto');}catch(e){}
+  try{var f=fichaSalva();sullabEvent('wa_direto',{tel:f.tel||'',cliente:f.nome||'',total:totalCart(),itens:CART.map(function(x){return {cod:x.c,nome:x.n,q:x.qty};}),origem:origem||''});}catch(e){}
+  try{sessionStorage.setItem('abSent','1');}catch(e){}
+  window.open('https://wa.me/'+WHATS+'?text='+encodeURIComponent(msg),'_blank','noopener');
+}
+window.waDireto=waDireto;
 
 var BOLETO_MIN=400;
 /* 31/10/2026 (estudo de frete): tubos/agulhas Vacuette R$ 250 (10 racks já deixam R$ 42 por pedido), testes rápidos R$ 150, refrigerado R$ 150, geral R$ 100; boleto segue R$ 400 */
