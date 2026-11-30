@@ -647,6 +647,9 @@ function waDireto(origem){
   }
   try{if(typeof gtag==='function')gtag('event','whatsapp_click',{origem:origem||'direto',page:location.pathname,value:totalCart()||0,currency:'BRL'});}catch(e){}
   try{if(window.clarity)clarity('event','wa_direto');}catch(e){}
+  /* 30/11/2026: o objetivo do site passou a ser pedido pelo WhatsApp — o clique conta como Contact no Pixel da Meta e como lead no Google Ads */
+  try{if(typeof fbq==='function')fbq('track','Contact',{content_name:origem||'direto'});}catch(e){}
+  try{if(typeof gtag==='function')gtag('event','conversion',{send_to:'AW-11390766577/uzk3CNufh9ocEPGbxbcq',value:totalCart()||1,currency:'BRL'});}catch(e){}
   try{var f=fichaSalva();sullabEvent('wa_direto',{tel:f.tel||'',cliente:f.nome||'',total:totalCart(),itens:CART.map(function(x){return {cod:x.c,nome:x.n,q:x.qty};}),origem:origem||''});}catch(e){}
   try{sessionStorage.setItem('abSent','1');}catch(e){}
   window.open('https://wa.me/'+WHATS+'?text='+encodeURIComponent(msg),'_blank','noopener');

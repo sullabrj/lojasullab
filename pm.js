@@ -56,3 +56,26 @@
   var a=document.createElement('a');a.href='https://lojasullabrj.com.br/';a.setAttribute('aria-label','SULLAB — ir para a loja');a.style.cssText='display:inline-flex;align-items:center';
   im.parentNode.insertBefore(a,im);a.appendChild(im);
 }catch(e){}})();
+
+/* 30/11/2026: pedido direto pelo WhatsApp na página de produto. No GA4, 88,7% de quem vê um produto sai sem pôr no carrinho;
+   quem chega do Google cai direto aqui. Um clique abre a conversa já com o item, a quantidade, o código e o preço. */
+(function(){try{
+  var buy=document.querySelector('a.btn-whats');if(!buy||document.getElementById('pmZap'))return;
+  var WHATS='5524992578232';
+  var h1=document.querySelector('h1');var nome=h1?h1.textContent.replace(/\s+/g,' ').trim():document.title;
+  var m=(buy.getAttribute('href')||'').match(/carrinho=([^:&]+):(\d+)/);var cod=m?decodeURIComponent(m[1]):'';
+  var pr=document.querySelector('.preco>b');var precoTxt=pr?pr.textContent.trim():'';
+  var z=document.createElement('a');z.id='pmZap';z.href='#';z.setAttribute('role','button');
+  var mob=window.matchMedia&&matchMedia('(max-width:700px)').matches;
+  z.style.cssText='display:block;box-sizing:border-box;text-align:center;width:'+(mob?'100%':'fit-content')+';background:#25D366;color:#0b3b22;font-weight:800;padding:13px 20px;border-radius:999px;text-decoration:none;margin:4px 0 10px;font-size:15px';
+  z.textContent='\uD83D\uDCAC Pedir este item pelo WhatsApp';
+  z.addEventListener('click',function(e){e.preventDefault();
+    var q=1;try{var sp=document.querySelector('#pmBar .pmQ span');if(sp)q=Math.max(1,parseInt(sp.textContent)||1);}catch(_){}
+    var msg='Ol\u00e1! Quero pedir este item pelo WhatsApp.\n\n1) '+q+'x '+nome+(cod?' (c\u00f3d. '+cod+')':'')+(precoTxt?'\nPre\u00e7o no site: '+precoTxt:'')+'\nP\u00e1gina: '+location.origin+location.pathname+'\n\nMeu CNPJ/CPF: \nMeu CEP: ';
+    try{if(typeof gtag==='function'){gtag('event','whatsapp_click',{origem:'pagina_produto',page:location.pathname,item_id:cod});gtag('event','conversion',{send_to:'AW-11390766577/uzk3CNufh9ocEPGbxbcq',value:1,currency:'BRL'});}}catch(_){}
+    try{if(typeof fbq==='function')fbq('track','Contact',{content_name:'pagina_produto',content_ids:cod?[cod]:[]});}catch(_){}
+    try{if(window.clarity)clarity('event','wa_direto');}catch(_){}
+    window.open('https://wa.me/'+WHATS+'?text='+encodeURIComponent(msg),'_blank','noopener');
+  });
+  buy.parentNode.insertBefore(z,buy.nextSibling);
+}catch(e){}})();
