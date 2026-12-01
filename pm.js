@@ -61,7 +61,7 @@
    quem chega do Google cai direto aqui. Um clique abre a conversa já com o item, a quantidade, o código e o preço. */
 (function(){try{
   var buy=document.querySelector('a.btn-whats');if(!buy||document.getElementById('pmZap'))return;
-  var WHATS='5524992578232';
+  var WHATS='5524999593100';
   var h1=document.querySelector('h1');var nome=h1?h1.textContent.replace(/\s+/g,' ').trim():document.title;
   var m=(buy.getAttribute('href')||'').match(/carrinho=([^:&]+):(\d+)/);var cod=m?decodeURIComponent(m[1]):'';
   var pr=document.querySelector('.preco>b');var precoTxt=pr?pr.textContent.trim():'';
