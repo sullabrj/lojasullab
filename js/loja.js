@@ -2120,7 +2120,7 @@ document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)r
           if (ref && ref.parentNode === df) ref.insertAdjacentElement('afterend', w); else df.appendChild(w);
         }
         w.dataset.orc = '1'; w.textContent = '💬 Pedir orçamento pelo WhatsApp'; w.removeAttribute('style');
-        if (!df.querySelector('.orcnota')) w.insertAdjacentHTML('afterend', '<div class="orcnota">Preço final, frete e prazo chegam pelo WhatsApp. Sem pagamento no site.</div>');
+        if (!df.querySelector('.orcnota')) w.insertAdjacentHTML('afterend', '<div class="orcnota" style="text-align:left;background:#eef3fb;color:#1f3c73;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.5"><b>🚚 Entregamos em todo o Brasil.</b><br>O frete é calculado pelo seu CEP. Valor e prazo de entrega chegam no orçamento pelo WhatsApp, antes de você fechar o pedido.<br>Produtos refrigerados seguem com frete refrigerado.<br>Sem pagamento no site.</div>');
       }
     } catch (e) {}
   }
