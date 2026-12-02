@@ -425,6 +425,12 @@ function cartAddRes(btn){
 function cartVerTodos(){var q=document.getElementById('cartSearch').value.trim();fecharCarrinho();var si=document.getElementById('searchInput');if(si){si.value=q;}fazerBusca();}
 
 function _cpLinha(x){var p=precoItem(x);if(!p)return '<div class="cp" style="font-size:12.5px;color:#217a4b">Preço sob consulta</div>';var q=(x.kq&&x.kd)?Math.min(x.kq,x.qty):0;var tot=Math.round(p*x.qty*100)/100;return '<div class="cp">'+brl(tot)+'<small>'+(q?('<span style="color:#14653b;font-weight:800">Kit −'+Math.round(x.kd*100)+'%</span> em '+q+' un'):(x.qty+' × '+brl(p)))+'</small></div>';}
+
+/* 02/12/2026 (Eduardo): tubos Vacuette a markup 1,75 — frete grátis consultado pelo WhatsApp (fora do Sudeste a equipe resolve caso a caso) */
+window.TUBOS_VAC={"454036":1,"454087":1,"454092":1,"454085":1,"454091":1,"454327":1,"454321":1,"454030":1,"454071":1,"454235":1,"454482":1,"454921":1,"456071":1,"456211":1,"456001":1,"456080":1,"455071":1,"455092":1,"450539":1};
+function temTuboVac(){try{return CART.some(function(x){return !!window.TUBOS_VAC[x.c];});}catch(e){return false;}}
+function waFreteVacUrl(){var cep='';try{cep=soDig((fichaSalva().cep)||'');}catch(e){}var its='';try{its=CART.filter(function(x){return window.TUBOS_VAC[x.c];}).map(function(x){return x.qty+'x '+x.c;}).join(', ');}catch(e){}return 'https://wa.me/'+WHATS+'?text='+encodeURIComponent('Olá! Quero consultar o frete grátis dos tubos Vacuette.'+(its?' Itens: '+its+'.':'')+(cep?' CEP '+cep.slice(0,5)+'-'+cep.slice(5)+'.':''));}
+function waFreteVacHtml(){return '<div class="wafv" style="margin-top:6px;font-size:12.5px">🚚 <b>Frete grátis nos tubos Vacuette:</b> <a href="'+waFreteVacUrl()+'" target="_blank" rel="noopener" style="color:#1c8560;font-weight:800">consulte pelo WhatsApp</a></div>';}
 var _gTimer=null,_gKey='',_gRes=null;
 function _nomeCat(c){for(var i=0;i<CATALOG.length;i++){if(CATALOG[i].c===c)return CATALOG[i].n;}return c;}
 function addCodigo(c,q){var p=null;for(var i=0;i<CATALOG.length;i++){if(CATALOG[i].c===c){p=CATALOG[i];break;}}if(!p)return;var ex=CART.find(function(x){return x.c===c;});if(ex)ex.qty+=q;else CART.push({c:p.c,n:p.n,m:p.m,img:p.img,pub:p.pub,cnpj:p.cnpj,qty:q});salvarCart();atualizarCart();}
@@ -443,7 +449,7 @@ function _gratisHtml(d){
   if(g&&g.falta&&_fMin>0){return h;}
   if(g&&g.falta&&soGreiner()){
     var sg=g.sugestoes&&g.sugestoes[0];
-    h+='<div class="gnudge"><div style="font-weight:800">Tubos e agulhas Vacuette com o menor preço do mercado: frete calculado pelo CEP.</div>'+(sg?'<div style="font-size:11.5px;margin-top:4px">🎁 Quer <b>frete grátis</b>? Complete o pedido com <b>'+sg.q+' × '+String(_nomeCat(sg.c)).split(' · caixa')[0].slice(0,60)+'</b> ('+brl(sg.valor)+') e o frete grátis libera para o pedido todo. Descartáveis do dia a dia do laboratório ajudam a completar. <button onclick="addRel(\''+sg.c+'\',this,'+sg.q+',\'gratis\')" style="margin-left:6px;background:var(--green-d);color:#fff;border:0;border-radius:8px;padding:4px 10px;font-weight:800;cursor:pointer">+ Acrescentar</button></div>':'')+'</div>';
+    h+='<div class="gnudge"><div style="font-weight:800">Tubos e agulhas Vacuette: frete calculado pelo CEP.</div>'+(temTuboVac()?waFreteVacHtml():'')+(sg?'<div style="font-size:11.5px;margin-top:4px">🎁 Quer <b>frete grátis</b>? Complete o pedido com <b>'+sg.q+' × '+String(_nomeCat(sg.c)).split(' · caixa')[0].slice(0,60)+'</b> ('+brl(sg.valor)+') e o frete grátis libera para o pedido todo. Descartáveis do dia a dia do laboratório ajudam a completar. <button onclick="addRel(\''+sg.c+'\',this,'+sg.q+',\'gratis\')" style="margin-left:6px;background:var(--green-d);color:#fff;border:0;border-radius:8px;padding:4px 10px;font-weight:800;cursor:pointer">+ Acrescentar</button></div>':'')+'</div>';
     return h;
   }
   if(g&&g.falta){
@@ -453,13 +459,14 @@ function _gratisHtml(d){
     h+='<div class="gnudge"><div style="font-weight:800;color:var(--green-d)">'+(s0?'🎁 Ative o <b>FRETE GRÁTIS</b>: acrescente <b>'+s0.q+' × '+String(_nomeCat(s0.c)).split(' · caixa')[0].slice(0,60)+'</b> ('+brl(s0.valor)+')'+(frp?' e economize <b>'+brl(frp)+'</b> no frete!':'!')+(s0.c===g.sugestoes[0].c?' <button onclick="addRel(\''+s0.c+'\',this,'+s0.q+',\'gratis\')" style="margin-left:6px;background:var(--green-d);color:#fff;border:0;border-radius:8px;padding:4px 10px;font-weight:800;cursor:pointer">+ Acrescentar</button>':''):'🎁 Adicione mais <b>'+brl(g.falta)+'</b> em produtos e ganhe <b>FRETE GRÁTIS</b>'+(frp?' — você economiza <b>'+brl(frp)+'</b>!':'!'))+'</div><div class="gbar"><i style="width:'+pct+'%"></i></div></div>';
     if(g.sugestoes&&g.sugestoes.length){h+=(g.sugestoes.length>1?'<div style="font-size:11.5px;margin-top:5px;font-weight:700">Ou ative o frete grátis com outro item'+(frp?' e economize '+brl(frp)+' no frete':'')+':</div>':'')+g.sugestoes.slice(1).map(function(s){return '<div class="gadd"><span>+ '+s.q+' × '+String(_nomeCat(s.c)).slice(0,44)+' <b>('+brl(s.valor)+')</b><br><em style="font-style:normal;font-size:11px;color:var(--green-d)">ativa o frete grátis'+(frp?' · economize '+brl(frp)+' no frete':'')+'</em></span><button onclick="addRel(\''+s.c+'\',this,'+s.q+',\'gratis\')">+ Adicionar</button></div>';}).join('');}
   }
+  if(temTuboVac()&&h.indexOf('wafv')<0)h+=waFreteVacHtml();
   return h;
 }
 function gboxRender(){
   var b=document.getElementById('gbox');if(!b)return;
   var cep=soDig((fichaSalva().cep)||'');
   var base='<div class="gin"><input id="cartCep" inputmode="numeric" maxlength="9" placeholder="Seu CEP — veja o frete" value="'+(cep.length===8?cep.slice(0,5)+'-'+cep.slice(5):'')+'" onkeydown="if(event.key===\'Enter\')cotarFreteCarrinho()"><button onclick="cotarFreteCarrinho()">Calcular</button></div>';
-  if(cep.length!==8){b.className='gbox';b.innerHTML=base+'<div>🚚 '+(soGreiner()?'Informe o CEP e veja o frete dos tubos Vacuette.':'Muitos pedidos ganham <b>frete grátis</b>. Informe o CEP e veja o seu.')+'</div>';return;}
+  if(cep.length!==8){b.className='gbox';b.innerHTML=base+'<div>🚚 '+(soGreiner()?'Informe o CEP e veja o frete dos tubos Vacuette.'+(temTuboVac()?' Frete grátis: <a href="'+waFreteVacUrl()+'" target="_blank" rel="noopener" style="color:#1c8560;font-weight:800">consulte pelo WhatsApp</a>.':''):'Muitos pedidos ganham <b>frete grátis</b>. Informe o CEP e veja o seu.')+'</div>';return;}
   b.className='gbox';b.innerHTML=base+'<div id="gmsg">Calculando frete…</div>';
   clearTimeout(_gTimer);_gTimer=setTimeout(function(){cotarFreteCarrinho(true);},350);
 }
@@ -2140,3 +2147,6 @@ document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)r
   try { atualizarCart(); } catch (e) {}
   try { mbarRender(); } catch (e) {}
 })();
+
+/* 02/12/2026: aviso de frete grátis (WhatsApp) na janela dos tubos Vacuette */
+var _apVac=window.abrirProd;window.abrirProd=function(i){var r=_apVac.apply(this,arguments);try{var p=CATALOG[i];var b=document.querySelector('#pmInner .pmb');if(p&&b&&window.TUBOS_VAC[p.c]&&!b.querySelector('.wafvp')){var u='https://wa.me/'+WHATS+'?text='+encodeURIComponent('Olá! Quero consultar o frete grátis dos tubos Vacuette. Item: '+p.c+' — '+p.n+'.');b.insertAdjacentHTML('beforeend','<div class="wafvp" style="margin:10px 0;padding:10px 12px;border-radius:10px;background:#e9f7ef;border:1px solid #b7e2c7;color:#14532d;font-size:14px">🚚 <b>Frete grátis nos tubos Vacuette:</b> <a href="'+u+'" target="_blank" rel="noopener" style="color:#1c8560;font-weight:800">consulte pelo WhatsApp</a></div>');}}catch(e){}return r;};
