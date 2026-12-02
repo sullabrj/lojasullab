@@ -36,7 +36,7 @@
 {"c":"181401","n":"Placa de Petri PS 140×15 mm — pacote c/ 5 un","m":"CRAL","k":"plast","img":"img/f/b21a75e63b.webp","t":"img/t/f4ec930edd6b.webp"},
 {"c":"18142E","n":"Placa de Petri PS 90×15 mm com 1 divisão — estéril — pacote c/ 10 un","m":"CRAL","k":"plast","img":"img/f/7aede5d79e.webp","t":"img/t/6bf7f33e4062.webp"},
 {"c":"18266","n":"Ponteira de pipeta até 5 mL — pacote c/ 300 un","m":"CRAL","k":"pipeta","img":"img/f/44119ad4da.webp","t":"img/t/96ea35ed7c3f.webp"},
-{"c":"18260NM","n":"Ponteira tipo Gilson 0–200 µL (amarela) — pacote c/ 1000 un","m":"CRAL","k":"pipeta","img":"img/p/18260NM.webp","t":"img/t/44e033044d7e.webp"},
+{"c":"18260NM","n":"Ponteira tipo Gilson 0–200 µL (amarela) — pacote c/ 1000 un","m":"CRAL","k":"pipeta","img":"img/p/18260NM.webp","t":"img/t/10ee6554b5bd.webp"},
 {"c":"181727E","n":"Ponteira tipo Gilson 200–1000 µL (azul) — estéril — rack c/ 100 un","m":"CRAL","k":"pipeta","img":"img/f/e2dafb9f26.webp","t":"img/t/e93da02faa60.webp"},
 {"c":"CITO3","n":"Porta-lâminas plástico tipo frasco — 3 lâminas — pacote c/ 100 un","m":"CRAL","k":"lamina","img":"img/f/e1d4e33547.webp","t":"img/t/df27a3a8486b.webp"},
 {"c":"23007","n":"Swab para coleta — estéril, haste de plástico — caixa c/ 100 un","m":"CRAL","k":"micro","img":"img/p/23007.webp","img2":"img/p/23007-2.webp","t":"img/t/12f76eb107b6.webp"},
@@ -1450,6 +1450,6 @@
 {"c":"CT-4000-220V","n":"Centrífuga de bancada CT-4000 — 4.000 rpm, 24 tubos de 10 a 15 mL, 220 V","m":"CRAL","k":"centrif","img":"https://lojasullabrj.com.br/img/p/CT-4000-220V.jpg","t":"img/t/30f47abcd3f8.webp"},
 {"c":"CT-16000","n":"Microcentrífuga digital CT-16000 — até 13.200 rpm, 18 tubos de 1,5 a 2,2 mL, 110 V","m":"CRAL","k":"centrif","img":"https://lojasullabrj.com.br/img/p/CT-16000.jpg","t":"img/t/d795e8e1f942.webp"},
 {"c":"CT-16000-220V","n":"Microcentrífuga digital CT-16000 — até 13.200 rpm, 18 tubos de 1,5 a 2,2 mL, 220 V","m":"CRAL","k":"centrif","img":"https://lojasullabrj.com.br/img/p/CT-16000-220V.jpg","t":"img/t/d795e8e1f942.webp"},
-{"c":"VPQR10","n":"Adaptador Quick Release para coleta de sangue a vácuo Vacuplast — pacote c/ 10 un","m":"Vacuplast","k":"agulha","img":"img/p/VPQR10.webp","t":"img/t/VPQR10.webp"},
-{"c":"AGV2508","n":"Agulha múltipla p/ coleta a vácuo 25×0,8 mm 21G Vacuplast — caixa c/ 100 (bisel trifacetado)","m":"Vacuplast","k":"agulha","img":"img/p/AGV2508.webp","t":"img/t/AGV2508.webp"}
+{"c":"VPQR10","n":"Adaptador Quick Release para coleta de sangue a vácuo Vacuplast — pacote c/ 10 un","m":"Vacuplast","k":"agulha","img":"img/p/VPQR10.webp","t":"img/t/947a1d5cbb15.webp"},
+{"c":"AGV2508","n":"Agulha múltipla p/ coleta a vácuo 25×0,8 mm 21G Vacuplast — caixa c/ 100 (bisel trifacetado)","m":"Vacuplast","k":"agulha","img":"img/p/AGV2508.webp","t":"img/t/1e84764bc642.webp"}
 ]
