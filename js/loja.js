@@ -278,7 +278,7 @@ function filtrados(){
     var _n=_bq.g.length,_min=Math.max(1,Math.ceil(_n*0.6)),_rx=[];
     CATALOG.forEach(function(p){if(FILTRO.dept&&deptOf(p.k)!==FILTRO.dept)return;if(FILTRO.marca&&p.m!==FILTRO.marca)return;
       var F=_bCampos(p),ok=0,tot=0,fort=0;
-      _bq.g.forEach(function(g){var s=Math.max(4*_bTem(F.n,g),3*_bTem(F.m,g),2.5*_bTem(F.c,g),1*_bTem(F.kw,g));if(s){ok++;tot+=s;if(g.t.length>=4&&!/^\d+$/.test(g.t))fort++;}});
+      _bq.g.forEach(function(g){var s=Math.max(4*_bTem(F.n,g),3*_bTem(F.m,g),2.5*_bTem(F.c,g),1*_bTem(F.kw,g));if(s){ok++;tot+=s;if(g.t.length>=4&&!/^\d+$/.test(g.t)&&(_bTem(F.n,g)||_bTem(F.m,g)||_bTem(F.c,g)))fort++;}});
       if(ok>=_min&&fort>=1)_rx.push([p,ok*10+tot]);});
     _rx.sort(function(a,b){return b[1]-a[1];});
     if(_rx.length){arr=_rx.slice(0,12).map(function(x){return x[0];});FILTRO._aprox=1;return arr;}
@@ -634,6 +634,9 @@ function duvidaCheckout(onde){
    chegava a conversa (23 usuarios em 27 dias no GA4). Agora o cliente fala com a gente em 1 clique e
    os dados (CNPJ/CEP) sao pedidos dentro da propria conversa. */
 function waDireto(origem){
+  /* 02/12/2026: com item no carrinho, o pedido só vai pelo formulário (CNPJ/CPF, nome, WhatsApp e CEP obrigatórios).
+     Antes este atalho mandava a lista com 'Meu CNPJ/CPF:' e 'Meu CEP:' em branco. Sem carrinho continua abrindo o WhatsApp (dúvida). */
+  if(CART.length&&typeof enviarOrcamento==='function'){try{if(typeof gtag==='function')gtag('event','wa_direto_para_formulario',{origem:origem||'direto'});}catch(e){}enviarOrcamento();return;}
   var msg;
   if(CART.length){
     var l=location.origin+'/?carrinho='+CART.map(function(x){return encodeURIComponent(x.c)+':'+x.qty;}).join(',');
@@ -655,6 +658,8 @@ function waDireto(origem){
   window.open('https://wa.me/'+WHATS+'?text='+encodeURIComponent(msg),'_blank','noopener');
 }
 window.waDireto=waDireto;
+/* 02/12/2026: some o link 'Prefiro falar direto no WhatsApp, sem preencher nada' do formulário de orçamento */
+(function(){function tira(){[].slice.call(document.querySelectorAll('a[onclick*="waDireto(\'modal_orcamento\')"]')).forEach(function(x){var d=x.parentNode;(d&&d.children.length===1?d:x).style.display='none';});}if(document.readyState!=='loading')tira();else document.addEventListener('DOMContentLoaded',tira);})();
 
 var BOLETO_MIN=400;
 /* 31/10/2026 (estudo de frete): tubos/agulhas Vacuette R$ 250 (10 racks já deixam R$ 42 por pedido), testes rápidos R$ 150, refrigerado R$ 150, geral R$ 100; boleto segue R$ 400 */
@@ -724,8 +729,9 @@ function dispararPedido(type,pgto,ficha,pedido){
   var ped=pedido||('SLB-'+Date.now());
   var end={end:f.log||'',num:f.num||'',comp:f.compl||'',bairro:f.bairro||'',cidade:f.cidade||'',uf:f.uf||'',cep:f.cep||''};
   var its=_itensPedido();
-  try{ if(typeof gtag==='function'){ gtag('event', (type==='pedido_wa'?'gerar_orcamento':(type==='pedido_mp'?'iniciar_pagamento':'pedido')), {value: (totalCart()||0), currency:'BRL', transaction_id: ped, items_count: its.length}); } }catch(e){}
-  sullabEvent(type,{pedido:ped,total:totalCart(),qtd:CART.reduce(function(s,x){return s+x.qty;},0),itens:its,pgto:pgto||'',cliente:f.nome||'',doc:f.doc||'',docTipo:f.doct||'',tel:f.tel||'',email:f.email||'',endereco:end,frete:freteSelLoja||0,freteNome:freteLabelLoja||'',fretePrazo:freteSelPrazo||0,freteServico:freteSelId||'',fretePesoKg:(freteMeta&&freteMeta.pesoKg)||0,fretePacotes:(freteMeta&&freteMeta.pacotes)||0,lista:String(f.lista||'').slice(0,3000),arquivoWA:f.arquivoWA?1:0,disp:(typeof _ehMobile==='function'&&_ehMobile())?'celular':'computador'});
+  var ap=(window.matchMedia&&matchMedia('(max-width:700px)').matches)?'celular':'computador';
+  try{ if(typeof gtag==='function'){ gtag('event', (type==='pedido_wa'?'gerar_orcamento':(type==='pedido_mp'?'iniciar_pagamento':'pedido')), {value: (totalCart()||0), currency:'BRL', transaction_id: ped, items_count: its.length, aparelho: ap}); } }catch(e){}
+  sullabEvent(type,{pedido:ped,aparelho:ap,total:totalCart(),qtd:CART.reduce(function(s,x){return s+x.qty;},0),itens:its,pgto:pgto||'',cliente:f.nome||'',doc:f.doc||'',docTipo:f.doct||'',tel:f.tel||'',email:f.email||'',endereco:end,frete:freteSelLoja||0,freteNome:freteLabelLoja||'',fretePrazo:freteSelPrazo||0,freteServico:freteSelId||'',fretePesoKg:(freteMeta&&freteMeta.pesoKg)||0,fretePacotes:(freteMeta&&freteMeta.pacotes)||0,lista:String(f.lista||'').slice(0,3000),arquivoWA:f.arquivoWA?1:0,disp:(typeof _ehMobile==='function'&&_ehMobile())?'celular':'computador'});
   try{registrarMeuPedido({pedido:ped,ts:Date.now(),total:totalCart(),qtd:CART.reduce(function(s,x){return s+x.qty;},0),itens:its.map(function(x){return {q:x.q,nome:x.nome,cod:x.cod};}),canal:(type==='pedido_mp'?'online':'whatsapp'),status:'recebido'});}catch(e){}
 }
 var DOCT='cnpj', PG='pix';
@@ -1526,7 +1532,7 @@ window.abrirContatoWA=function(motivo,texto){
     t('waListaLb','Itens que você precisa');t('waqBtn','Enviar para a equipe &rarr;');
   }else{
     var vazio=!CART.length;
-    t('waqTit',vazio?'Monte seu pedido':'Finalize seu pedido');
+    t('waqTit',vazio?'Monte seu pedido':'Receba seu orçamento');
     t('waListaLb',vazio?'Sua lista de compras (um item por linha)':'Mais itens? Cole aqui (opcional)');
     t('waqBtn',vazio?'Montar meu carrinho &rarr;':'Continuar &rarr;');
   }
@@ -2120,6 +2126,9 @@ document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)r
           if (ref && ref.parentNode === df) ref.insertAdjacentElement('afterend', w); else df.appendChild(w);
         }
         w.dataset.orc = '1'; w.textContent = '💬 Pedir orçamento pelo WhatsApp'; w.removeAttribute('style');
+        /* 02/12/2026: um botão principal só; o atalho 'Fechar pedido pelo WhatsApp' pulava o formulário (sem CNPJ e sem CEP) */
+        [].slice.call(df.querySelectorAll('a.wbtn[onclick*="waDireto"]')).forEach(function(x){ x.style.display='none'; });
+        w.style.cssText='background:#1f8a4c;color:#fff;border:0;font-weight:800';
         if (!df.querySelector('.orcnota')) w.insertAdjacentHTML('afterend', '<div class="orcnota" style="text-align:left;background:#eef3fb;color:#1f3c73;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.5"><b>🚚 Entregamos em todo o Brasil.</b><br>O frete é calculado pelo seu CEP. Valor e prazo de entrega chegam no orçamento pelo WhatsApp, antes de você fechar o pedido.<br>Produtos refrigerados seguem com frete refrigerado.<br>Sem pagamento no site.</div>');
       }
     } catch (e) {}
