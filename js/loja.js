@@ -566,7 +566,7 @@ function waArquivoWhats(){
 var WA_DOCT='cnpj';
 function waSetDoc(d){WA_DOCT=d;var c=document.getElementById('waTabCnpj'),p=document.getElementById('waTabCpf');if(c)c.classList.toggle('on',d==='cnpj');if(p)p.classList.toggle('on',d==='cpf');
   var t=function(id,v){var e=document.getElementById(id);if(e)e.textContent=v;};
-  t('waDocLb',d==='cnpj'?'CNPJ *':'CPF *');t('waNomeLb',d==='cnpj'?'Nome fantasia / Empresa *':'Nome completo *');
+  t('waDocLb',d==='cnpj'?'CNPJ (opcional)':'CPF (opcional)');t('waNomeLb',d==='cnpj'?'Nome ou empresa (opcional)':'Nome (opcional)');
   var i=document.getElementById('waDoc');if(i)i.placeholder=d==='cnpj'?'00.000.000/0000-00':'000.000.000-00';}
 function waCepAuto(){var c=soDig(val('waCep'));if(c.length!==8)return;
   fetch('https://brasilapi.com.br/api/cep/v1/'+c).then(function(r){return r.json();}).then(function(d){
@@ -2070,16 +2070,16 @@ document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)r
   };
   window.waqErro = waqErro;
 
-  /* formulário: obrigatórios só CNPJ/CPF, nome, WhatsApp e CEP */
+  /* formulário (05/12/2026): obrigatório só o WhatsApp. CNPJ/CPF, nome e CEP opcionais (o Clarity mostrou o celular travando nesses campos);
+     se preenchidos, são conferidos. O vendedor pede o que faltar na conversa. */
   _waLer = function(arquivo){
     var nome = val('waNome'), tel = val('waTel'), cep = val('waCep'), doc = val('waDoc'), email = val('waEmail'), lista = val('waLista');
     var log = val('waLog'), num = val('waNum'), compl = val('waCompl'), bairro = val('waBairro'), cidade = val('waCidade'), uf = val('waUf').toUpperCase();
     var nd = soDig(doc).length;
-    if (WA_DOCT === 'cnpj' && !/^[0-9A-Z]{12}[0-9]{2}$/.test(docLimpo(doc))) return waqErro('Informe o CNPJ com 14 caracteres — ou troque para CPF.'), null;
-    if (WA_DOCT === 'cpf' && nd !== 11) return waqErro('Informe o CPF com 11 números (ou troque para CNPJ).'), null;
-    if (!nome) return waqErro(WA_DOCT === 'cnpj' ? 'Informe o nome da empresa.' : 'Informe seu nome completo.'), null;
     if (soDig(tel).length < 10) return waqErro('Informe um WhatsApp com DDD — ex.: (24) 90000-0000.'), null;
-    if (soDig(cep).length !== 8) return waqErro('Informe o CEP de entrega (8 números) — usamos para calcular o frete do orçamento.'), null;
+    if (doc && WA_DOCT === 'cnpj' && !/^[0-9A-Z]{12}[0-9]{2}$/.test(docLimpo(doc))) return waqErro('O CNPJ tem 14 caracteres — corrija, troque para CPF ou deixe em branco.'), null;
+    if (doc && WA_DOCT === 'cpf' && nd !== 11) return waqErro('O CPF tem 11 números — corrija ou deixe em branco.'), null;
+    if (cep && soDig(cep).length !== 8) return waqErro('O CEP tem 8 números — corrija ou deixe em branco.'), null;
     if (email && !/.+@.+\..+/.test(email)) return waqErro('O e-mail parece incompleto — corrija ou deixe em branco.'), null;
     if (!arquivo && !CART.length && lista.length < 3) return waqErro('Digite pelo menos um item — ou toque em "mandar foto, PDF, Excel ou áudio" logo abaixo.'), null;
     var f = fichaSalva(); f.nome = nome; f.tel = tel; f.cep = cep; f.doc = doc; f.doct = WA_DOCT; f.email = email;
