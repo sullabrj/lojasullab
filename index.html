@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(){var V=window.__LOJA_V={c:"/data/catalogo.json?v=58bb91dd72",p:"/data/precos.json?v=4306082bbf",f:"/data/ficha.json?v=a023fa92e8",j:"/js/loja.js?v=6f6c61fb1a"};function g(u,o){return fetch(u,o).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}function d(o){return Promise.all([g(V.c,o),g(V.p,o)]);}window.__dadosLoja=d().catch(function(){return d({cache:"reload"});});var Q=[],N=["abrirCarrinho","abrirConta","abrirContatoWA","abrirListaOrcamento","abrirRastreio","boletoFaturado","buscarTermo","carregarMeusPedidos","cartBuscar","cepAuto","cnpjAuto","confirmarContatoWA","definirSenhaSite","duvidaCheckout","fazerBusca","fbCadastro","fbLogin","fbLogout","fbReset","fecharCarrinho","fecharCheckout","fecharConta","fecharContatoWA","fecharProd","fecharRastreio","fgConsulta","irProdutos","irSecao","lookupRastreio","pagarMP","render","setAccDoc","setAccTab","setDept","setDoc","setPg","toggleCNPJ","verTodosGreiner","waArquivoWhats","waDireto","waCepAuto","waDocAuto","waSetDoc"];N.forEach(function(n){if(typeof window[n]!=="function")window[n]=function(){Q.push([n,arguments]);};});window.addEventListener("sullab:loja",function(){var q=Q;Q=[];q.forEach(function(c){try{window[c[0]].apply(window,c[1]);}catch(e){}});});})();</script>
-<link rel="preload" href="/js/loja.js?v=6f6c61fb1a" as="script">
+<script>(function(){var V=window.__LOJA_V={c:"/data/catalogo.json?v=58bb91dd72",p:"/data/precos.json?v=4306082bbf",f:"/data/ficha.json?v=a023fa92e8",j:"/js/loja.js?v=d9b5a8ec97"};function g(u,o){return fetch(u,o).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}function d(o){return Promise.all([g(V.c,o),g(V.p,o)]);}window.__dadosLoja=d().catch(function(){return d({cache:"reload"});});var Q=[],N=["abrirCarrinho","abrirConta","abrirContatoWA","abrirListaOrcamento","abrirRastreio","boletoFaturado","buscarTermo","carregarMeusPedidos","cartBuscar","cepAuto","cnpjAuto","confirmarContatoWA","definirSenhaSite","duvidaCheckout","fazerBusca","fbCadastro","fbLogin","fbLogout","fbReset","fecharCarrinho","fecharCheckout","fecharConta","fecharContatoWA","fecharProd","fecharRastreio","fgConsulta","irProdutos","irSecao","lookupRastreio","pagarMP","render","setAccDoc","setAccTab","setDept","setDoc","setPg","toggleCNPJ","verTodosGreiner","waArquivoWhats","waDireto","waCepAuto","waDocAuto","waSetDoc"];N.forEach(function(n){if(typeof window[n]!=="function")window[n]=function(){Q.push([n,arguments]);};});window.addEventListener("sullab:loja",function(){var q=Q;Q=[];q.forEach(function(c){try{window[c[0]].apply(window,c[1]);}catch(e){}});});})();</script>
+<link rel="preload" href="/js/loja.js?v=d9b5a8ec97" as="script">
 <title>SULLAB: testes rápidos, tubos e reagentes para laboratório</title>
 <meta name="description" content="Distribuidora de produtos para laboratório: tubos a vácuo, testes rápidos, reagentes, meios de cultura e descartáveis. Orçamento rápido pelo WhatsApp com preço do site, NF-e e entrega no Brasil.">
 
@@ -1151,7 +1151,7 @@ body.temCart{padding-bottom:86px}}
  <div class="ckb">
   <button class="ckx" onclick="fecharContatoWA()">&times;</button>
   <h3 id="waqTit">Monte seu pedido</h3>
-  <div class="sub" id="waqSub">Só o seu <b>WhatsApp</b> é obrigatório. Enviamos por lá o orçamento com <b>preço final, frete e prazo</b>. Todo pedido sai com NF-e.</div>
+  <div class="sub" id="waqSub">Preencha seus dados e enviamos pelo <b>WhatsApp</b> o orçamento com <b>preço final, frete e prazo</b>. Todo pedido sai com NF-e.</div>
   <div style="margin:-4px 0 14px"><a onclick="fecharContatoWA();waDireto('modal_orcamento')" style="display:inline-flex;align-items:center;gap:7px;color:#128c4a;font-weight:800;font-size:13.5px;cursor:pointer;text-decoration:underline">💬 Prefiro falar direto no WhatsApp, sem preencher nada</a></div>
 <div class="ckerr" id="waqErr"></div>
   <div id="waqCart" style="display:none;background:var(--navy-soft);border-radius:10px;padding:9px 11px;font-size:12.5px;color:var(--navy);margin-bottom:12px"></div>
@@ -1160,15 +1160,15 @@ body.temCart{padding-bottom:86px}}
    <button type="button" id="waTabCpf" onclick="waSetDoc('cpf')">CPF</button>
   </div>
   <div class="frow c2">
-   <div class="fld"><label id="waDocLb">CNPJ <span style="font-weight:400;color:var(--muted)">(opcional)</span></label><input id="waDoc" inputmode="numeric" placeholder="00.000.000/0000-00" oninput="waDocAuto()"></div>
-   <div class="fld"><label id="waNomeLb">Nome ou empresa <span style="font-weight:400;color:var(--muted)">(opcional)</span></label><input id="waNome" autocomplete="organization" placeholder="Nome da empresa"></div>
+   <div class="fld"><label id="waDocLb">CNPJ *</label><input id="waDoc" inputmode="numeric" placeholder="00.000.000/0000-00" oninput="waDocAuto()"></div>
+   <div class="fld"><label id="waNomeLb">Nome fantasia / Empresa *</label><input id="waNome" autocomplete="organization" placeholder="Nome da empresa"></div>
   </div>
   <div class="frow c2">
    <div class="fld"><label>WhatsApp *</label><input id="waTel" inputmode="tel" autocomplete="tel" placeholder="(24) 90000-0000"></div>
    <div class="fld"><label>E-mail <span style="font-weight:400;color:var(--muted)">(opcional)</span></label><input id="waEmail" type="email" autocomplete="email" placeholder="voce@empresa.com.br"></div>
   </div>
   <div class="frow c2">
-   <div class="fld"><label>CEP de entrega <span style="font-weight:400;color:var(--muted)">(opcional, para o frete)</span></label><input id="waCep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" oninput="waCepAuto()"></div>
+   <div class="fld"><label>CEP de entrega *</label><input id="waCep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" oninput="waCepAuto()"></div>
   </div>
   <details class="waEnd"><summary>+ Endereço completo <span>(opcional — o CEP já basta para o orçamento)</span></summary>
   <div class="fld"><label>Endereço (rua)</label><input id="waLog" autocomplete="address-line1" placeholder="Rua / Avenida"></div>
