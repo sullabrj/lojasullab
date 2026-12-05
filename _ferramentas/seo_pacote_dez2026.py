@@ -112,6 +112,9 @@ GTIN = {
     '455092': '19120049208842', '454091': '19120017574993', '454085': '19120017570704', 'EV21': '7898599570553',
     '18150': '7898599574797', 'P22X22': '7898599571062', 'PEGUE1000F': '7898599571192', 'PEGUE10F': '7898599571215',
     'PEGUE20F': '7898599571239', '18432': '7898599571482', '18248A': '7898599576357', '23007': '7898599571956',
+    # fonte: lojas de concorrentes que publicam o código (Pardis, Welmed, Centerlab), mesmo fabricante (prefixo GS1),
+    # mesma referência e embalagem; os quatro da CRAL também aparecem nas notas de compra do Omie
+    '23010P': '7898599571970', '17022': '7898599578276', '17004': '7898599578283', '7105-1': '7898599571031', 'PA169': '7898649470093',
 }
 
 # testes rápidos: título e miolo da descrição escritos à mão (o preço vem da descrição atual da página)

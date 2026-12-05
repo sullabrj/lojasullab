@@ -391,8 +391,9 @@
 <g:availability>in_stock</g:availability>
 <g:price>11.63 BRL</g:price>
 <g:brand>CRAL</g:brand>
+<g:gtin>7898599571031</g:gtin>
 <g:mpn>7105-1</g:mpn>
-<g:identifier_exists>no</g:identifier_exists>
+<g:identifier_exists>yes</g:identifier_exists>
 <g:google_product_category>Business &amp; Industrial &gt; Science &amp; Laboratory &gt; Laboratory Supplies</g:google_product_category>
 <g:product_type>Lâminas e lamínulas</g:product_type>
 </item>
@@ -661,8 +662,9 @@
 <g:availability>in_stock</g:availability>
 <g:price>157.67 BRL</g:price>
 <g:brand>CRAL</g:brand>
+<g:gtin>7898599571970</g:gtin>
 <g:mpn>23010P</g:mpn>
-<g:identifier_exists>no</g:identifier_exists>
+<g:identifier_exists>yes</g:identifier_exists>
 <g:google_product_category>Business &amp; Industrial &gt; Science &amp; Laboratory &gt; Laboratory Chemicals</g:google_product_category>
 <g:product_type>Meios de cultura</g:product_type>
 </item>
@@ -739,8 +741,9 @@
 <g:availability>in_stock</g:availability>
 <g:price>32.00 BRL</g:price>
 <g:brand>CRAL</g:brand>
+<g:gtin>7898599578276</g:gtin>
 <g:mpn>17022</g:mpn>
-<g:identifier_exists>no</g:identifier_exists>
+<g:identifier_exists>yes</g:identifier_exists>
 <g:google_product_category>Business &amp; Industrial &gt; Science &amp; Laboratory &gt; Laboratory Supplies</g:google_product_category>
 <g:product_type>Plásticos e vidraria</g:product_type>
 </item>
@@ -6406,8 +6409,9 @@
 <g:availability>in_stock</g:availability>
 <g:price>7.07 BRL</g:price>
 <g:brand>Newprov</g:brand>
+<g:gtin>7898649470093</g:gtin>
 <g:mpn>PA169</g:mpn>
-<g:identifier_exists>no</g:identifier_exists>
+<g:identifier_exists>yes</g:identifier_exists>
 <g:google_product_category>Business &amp; Industrial &gt; Science &amp; Laboratory &gt; Laboratory Supplies</g:google_product_category>
 <g:product_type>Plásticos e vidraria</g:product_type>
 </item>
@@ -8146,8 +8150,9 @@
 <g:availability>in_stock</g:availability>
 <g:price>58.79 BRL</g:price>
 <g:brand>CRAL</g:brand>
+<g:gtin>7898599578283</g:gtin>
 <g:mpn>17004</g:mpn>
-<g:identifier_exists>no</g:identifier_exists>
+<g:identifier_exists>yes</g:identifier_exists>
 <g:google_product_category>Business &amp; Industrial &gt; Science &amp; Laboratory &gt; Laboratory Supplies</g:google_product_category>
 <g:product_type>Plásticos e vidraria</g:product_type>
 </item>
