@@ -205,3 +205,16 @@
   /* 30/10/2026: na home o JS da loja (js/loja.js) chega depois do catálogo em JSON — instala os eventos quando ele avisar */
   if(!window.__lojaPronta)window.addEventListener('sullab:loja',instalarLoja);
 })();
+
+/* 05/12/2026 — proteção das fotos (pedido do Eduardo): sem "Salvar imagem" no botão direito / toque longo e sem arrastar a foto.
+   Não impede print nem quem abre o código da página; só tira o caminho fácil. Campos de texto e links continuam normais. */
+(function(){
+  try{
+    var st=document.createElement('style');
+    st.textContent='img,picture,video{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}';
+    (document.head||document.documentElement).appendChild(st);
+  }catch(e){}
+  function ehFoto(t){return t&&(t.tagName==='IMG'||t.tagName==='PICTURE'||t.tagName==='VIDEO'||(t.closest&&t.closest('picture')));}
+  document.addEventListener('contextmenu',function(e){if(ehFoto(e.target))e.preventDefault();},true);
+  document.addEventListener('dragstart',function(e){if(ehFoto(e.target))e.preventDefault();},true);
+})();
