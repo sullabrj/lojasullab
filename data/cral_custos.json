@@ -1,0 +1,1132 @@
+{
+"atualizado_em": "2026-12-06 16:53",
+"fonte": "CRAL_catalogo_portal_2026-12-03.csv",
+"regra": "max(preço atual, custo/0.5962)",
+"custos": {
+"18286-10": {
+"custo_portal": 1.22,
+"fator": 10,
+"custo_unid": 12.2
+},
+"18288-10": {
+"custo_portal": 1.22,
+"fator": 10,
+"custo_unid": 12.2
+},
+"CLT50SM": {
+"custo_portal": 294.8,
+"fator": 0.1,
+"custo_unid": 29.48
+},
+"CLT24H2LT": {
+"custo_portal": 167.33,
+"fator": 0.025,
+"custo_unid": 4.1833
+},
+"CLT80SNM": {
+"custo_portal": 163.23,
+"fator": 0.2,
+"custo_unid": 32.646
+},
+"BEFB100": {
+"custo_portal": 2.85,
+"fator": 1,
+"custo_unid": 2.85
+},
+"BEFB50": {
+"custo_portal": 2.78,
+"fator": 1,
+"custo_unid": 2.78
+},
+"18151": {
+"custo_portal": 30.19,
+"fator": 1,
+"custo_unid": 30.19
+},
+"18153": {
+"custo_portal": 69.83,
+"fator": 1,
+"custo_unid": 69.83
+},
+"18150": {
+"custo_portal": 59.09,
+"fator": 1,
+"custo_unid": 59.09
+},
+"C1010": {
+"custo_portal": 45.63,
+"fator": 1,
+"custo_unid": 45.63
+},
+"25001": {
+"custo_portal": 26.94,
+"fator": 1,
+"custo_unid": 26.94
+},
+"19001NM": {
+"custo_portal": 10.64,
+"fator": 1,
+"custo_unid": 10.64
+},
+"187082": {
+"custo_portal": 11.87,
+"fator": 1,
+"custo_unid": 11.87
+},
+"188082": {
+"custo_portal": 11.87,
+"fator": 1,
+"custo_unid": 11.87
+},
+"GRL36": {
+"custo_portal": 12.82,
+"fator": 1,
+"custo_unid": 12.82
+},
+"P22X22": {
+"custo_portal": 2.59,
+"fator": 1,
+"custo_unid": 2.59
+},
+"7102": {
+"custo_portal": 4.13,
+"fator": 1,
+"custo_unid": 4.13
+},
+"7105": {
+"custo_portal": 4.76,
+"fator": 1,
+"custo_unid": 4.76
+},
+"7105-1": {
+"custo_portal": 4.56,
+"fator": 1,
+"custo_unid": 4.56
+},
+"PEGUE1000F": {
+"custo_portal": 52.04,
+"fator": 1,
+"custo_unid": 52.04
+},
+"PEGUE10F": {
+"custo_portal": 53.08,
+"fator": 1,
+"custo_unid": 53.08
+},
+"PEGUE20F": {
+"custo_portal": 53.08,
+"fator": 1,
+"custo_unid": 53.08
+},
+"PEGUE200V": {
+"custo_portal": 87.25,
+"fator": 1,
+"custo_unid": 87.25
+},
+"18432": {
+"custo_portal": 39.33,
+"fator": 1,
+"custo_unid": 39.33
+},
+"VHS-P": {
+"custo_portal": 13.6,
+"fator": 1,
+"custo_unid": 13.6
+},
+"P10ML": {
+"custo_portal": 31.71,
+"fator": 1,
+"custo_unid": 31.71
+},
+"18248A": {
+"custo_portal": 108.34,
+"fator": 0.05,
+"custo_unid": 5.417
+},
+"181401": {
+"custo_portal": 312.14,
+"fator": 0.025,
+"custo_unid": 7.8035
+},
+"18142E": {
+"custo_portal": 124.48,
+"fator": 0.05,
+"custo_unid": 6.224
+},
+"18266": {
+"custo_portal": 84.96,
+"fator": 1,
+"custo_unid": 84.96
+},
+"18260NM": {
+"custo_portal": 12.38,
+"fator": 1,
+"custo_unid": 12.38
+},
+"CITO3": {
+"custo_portal": 258.71,
+"fator": 0.2,
+"custo_unid": 51.742
+},
+"23007": {
+"custo_portal": 12.04,
+"fator": 1,
+"custo_unid": 12.04
+},
+"23010P": {
+"custo_portal": 106.73,
+"fator": 1,
+"custo_unid": 106.73
+},
+"18056": {
+"custo_portal": 82.99,
+"fator": 1,
+"custo_unid": 82.99
+},
+"18010": {
+"custo_portal": 165.93,
+"fator": 1,
+"custo_unid": 165.93
+},
+"P7X40": {
+"custo_portal": 42.97,
+"fator": 1,
+"custo_unid": 42.97
+},
+"GD095FRNR": {
+"custo_portal": 117.63,
+"fator": 1,
+"custo_unid": 117.63
+},
+"17022": {
+"custo_portal": 25.18,
+"fator": 1,
+"custo_unid": 25.18
+},
+"EV21": {
+"custo_portal": 21.02,
+"fator": 1,
+"custo_unid": 21.02
+},
+"17004": {
+"custo_portal": 37.02,
+"fator": 1,
+"custo_unid": 37.02
+},
+"18433-NAC": {
+"custo_portal": 102.48,
+"fator": 1,
+"custo_unid": 102.48
+},
+"CLT50ES-RGM": {
+"custo_portal": 342.93,
+"fator": 1,
+"custo_unid": 342.93
+},
+"CLT80ES-RGM": {
+"custo_portal": 217.38,
+"fator": 0.2,
+"custo_unid": 43.476
+},
+"19150": {
+"custo_portal": 57.19,
+"fator": 1,
+"custo_unid": 57.19
+},
+"19230": {
+"custo_portal": 62.68,
+"fator": 1,
+"custo_unid": 62.68
+},
+"358NAC": {
+"custo_portal": 31.91,
+"fator": 1,
+"custo_unid": 31.91
+},
+"MICB-10": {
+"custo_portal": 1404.89,
+"fator": 1,
+"custo_unid": 1404.89
+},
+"MICB-20": {
+"custo_portal": 4917.1,
+"fator": 1,
+"custo_unid": 4917.1
+},
+"MICBTRI10": {
+"custo_portal": 2137.99,
+"fator": 1,
+"custo_unid": 2137.99
+},
+"MICB100-INF": {
+"custo_portal": 2247.81,
+"fator": 1,
+"custo_unid": 2247.81
+},
+"MIBEST": {
+"custo_portal": 876.44,
+"fator": 1,
+"custo_unid": 876.44
+},
+"MICB200-INF": {
+"custo_portal": 3090.75,
+"fator": 1,
+"custo_unid": 3090.75
+},
+"MICBTRI100-INF": {
+"custo_portal": 3147.23,
+"fator": 1,
+"custo_unid": 3147.23
+},
+"BEFA50": {
+"custo_portal": 3.12,
+"fator": 1,
+"custo_unid": 3.12
+},
+"BEFA100": {
+"custo_portal": 3.26,
+"fator": 1,
+"custo_unid": 3.26
+},
+"BEFA150": {
+"custo_portal": 3.82,
+"fator": 1,
+"custo_unid": 3.82
+},
+"BEFA250": {
+"custo_portal": 4.65,
+"fator": 1,
+"custo_unid": 4.65
+},
+"BEFA300": {
+"custo_portal": 5.53,
+"fator": 1,
+"custo_unid": 5.53
+},
+"BEFA400": {
+"custo_portal": 6.23,
+"fator": 1,
+"custo_unid": 6.23
+},
+"BEFA500": {
+"custo_portal": 7.01,
+"fator": 1,
+"custo_unid": 7.01
+},
+"BEFA600": {
+"custo_portal": 8.5,
+"fator": 1,
+"custo_unid": 8.5
+},
+"BEFA1000": {
+"custo_portal": 13.23,
+"fator": 1,
+"custo_unid": 13.23
+},
+"BEFA2000": {
+"custo_portal": 32.29,
+"fator": 1,
+"custo_unid": 32.29
+},
+"BEFB5": {
+"custo_portal": 2.0,
+"fator": 1,
+"custo_unid": 2.0
+},
+"BEFB10": {
+"custo_portal": 2.0,
+"fator": 1,
+"custo_unid": 2.0
+},
+"BEFB25": {
+"custo_portal": 2.0,
+"fator": 1,
+"custo_unid": 2.0
+},
+"BEFB150": {
+"custo_portal": 3.66,
+"fator": 1,
+"custo_unid": 3.66
+},
+"BEFB250": {
+"custo_portal": 3.96,
+"fator": 1,
+"custo_unid": 3.96
+},
+"BEFB400": {
+"custo_portal": 5.81,
+"fator": 1,
+"custo_unid": 5.81
+},
+"BEFB500": {
+"custo_portal": 5.92,
+"fator": 1,
+"custo_unid": 5.92
+},
+"BEFB600": {
+"custo_portal": 8.31,
+"fator": 1,
+"custo_unid": 8.31
+},
+"BEFB800": {
+"custo_portal": 10.15,
+"fator": 1,
+"custo_unid": 10.15
+},
+"BEFB1000": {
+"custo_portal": 12.2,
+"fator": 1,
+"custo_unid": 12.2
+},
+"BEFB2000": {
+"custo_portal": 28.21,
+"fator": 1,
+"custo_unid": 28.21
+},
+"BEFB3000": {
+"custo_portal": 45.41,
+"fator": 1,
+"custo_unid": 45.41
+},
+"BEFB4000": {
+"custo_portal": 68.01,
+"fator": 1,
+"custo_unid": 68.01
+},
+"BEFB5000": {
+"custo_portal": 60.07,
+"fator": 1,
+"custo_unid": 60.07
+},
+"PROBPH10": {
+"custo_portal": 5.53,
+"fator": 1,
+"custo_unid": 5.53
+},
+"PROBPH25": {
+"custo_portal": 6.63,
+"fator": 1,
+"custo_unid": 6.63
+},
+"PROBPH50": {
+"custo_portal": 6.83,
+"fator": 1,
+"custo_unid": 6.83
+},
+"PROBPH100": {
+"custo_portal": 9.01,
+"fator": 1,
+"custo_unid": 9.01
+},
+"PROBPH250": {
+"custo_portal": 17.01,
+"fator": 1,
+"custo_unid": 17.01
+},
+"PROBPH500": {
+"custo_portal": 28.46,
+"fator": 1,
+"custo_unid": 28.46
+},
+"PROBPH1000": {
+"custo_portal": 39.12,
+"fator": 1,
+"custo_unid": 39.12
+},
+"PROBPH2000": {
+"custo_portal": 64.51,
+"fator": 1,
+"custo_unid": 64.51
+},
+"ERLBL25": {
+"custo_portal": 7.66,
+"fator": 1,
+"custo_unid": 7.66
+},
+"ERLBL50": {
+"custo_portal": 6.97,
+"fator": 1,
+"custo_unid": 6.97
+},
+"ERLBL100": {
+"custo_portal": 15.1,
+"fator": 1,
+"custo_unid": 15.1
+},
+"ERLBL125": {
+"custo_portal": 8.55,
+"fator": 1,
+"custo_unid": 8.55
+},
+"ERLBL250": {
+"custo_portal": 9.67,
+"fator": 1,
+"custo_unid": 9.67
+},
+"ERLBL300": {
+"custo_portal": 10.15,
+"fator": 1,
+"custo_unid": 10.15
+},
+"ERLBL2000": {
+"custo_portal": 60.2,
+"fator": 1,
+"custo_unid": 60.2
+},
+"ERLBE25": {
+"custo_portal": 5.18,
+"fator": 1,
+"custo_unid": 5.18
+},
+"ERLBE125": {
+"custo_portal": 6.86,
+"fator": 1,
+"custo_unid": 6.86
+},
+"ERLBE250": {
+"custo_portal": 8.12,
+"fator": 1,
+"custo_unid": 8.12
+},
+"ERLBE300": {
+"custo_portal": 8.2,
+"fator": 1,
+"custo_unid": 8.2
+},
+"ERLBE500": {
+"custo_portal": 12.65,
+"fator": 1,
+"custo_unid": 12.65
+},
+"ERLBE1000": {
+"custo_portal": 22.84,
+"fator": 1,
+"custo_unid": 22.84
+},
+"ERLBE2000": {
+"custo_portal": 47.2,
+"fator": 1,
+"custo_unid": 47.2
+},
+"ERLBE3000": {
+"custo_portal": 72.94,
+"fator": 1,
+"custo_unid": 72.94
+},
+"ERLBE5000": {
+"custo_portal": 89.05,
+"fator": 1,
+"custo_unid": 89.05
+},
+"ERLBE6000": {
+"custo_portal": 124.67,
+"fator": 1,
+"custo_unid": 124.67
+},
+"SISERLEN1000": {
+"custo_portal": 251.16,
+"fator": 1,
+"custo_unid": 251.16
+},
+"SISERLEN250": {
+"custo_portal": 251.16,
+"fator": 1,
+"custo_unid": 251.16
+},
+"SISERLEN500": {
+"custo_portal": 251.16,
+"fator": 1,
+"custo_unid": 251.16
+},
+"BLFD50": {
+"custo_portal": 14.76,
+"fator": 1,
+"custo_unid": 14.76
+},
+"BLFD125": {
+"custo_portal": 14.21,
+"fator": 1,
+"custo_unid": 14.21
+},
+"BLFD250": {
+"custo_portal": 21.32,
+"fator": 1,
+"custo_unid": 21.32
+},
+"BLFD500": {
+"custo_portal": 29.6,
+"fator": 1,
+"custo_unid": 29.6
+},
+"BLFD1000": {
+"custo_portal": 54.24,
+"fator": 1,
+"custo_unid": 54.24
+},
+"BFC100": {
+"custo_portal": 6.54,
+"fator": 1,
+"custo_unid": 6.54
+},
+"BFC250": {
+"custo_portal": 10.87,
+"fator": 1,
+"custo_unid": 10.87
+},
+"BFC500": {
+"custo_portal": 12.36,
+"fator": 1,
+"custo_unid": 12.36
+},
+"BFC1000": {
+"custo_portal": 22.55,
+"fator": 1,
+"custo_unid": 22.55
+},
+"BFC5000": {
+"custo_portal": 83.21,
+"fator": 1,
+"custo_unid": 83.21
+},
+"BRF100": {
+"custo_portal": 7.09,
+"fator": 1,
+"custo_unid": 7.09
+},
+"BRF500": {
+"custo_portal": 14.12,
+"fator": 1,
+"custo_unid": 14.12
+},
+"BRF1000": {
+"custo_portal": 22.55,
+"fator": 1,
+"custo_unid": 22.55
+},
+"BRF3000": {
+"custo_portal": 55.72,
+"fator": 1,
+"custo_unid": 55.72
+},
+"BRF5000": {
+"custo_portal": 78.97,
+"fator": 1,
+"custo_unid": 78.97
+},
+"BVCA5": {
+"custo_portal": 8.38,
+"fator": 1,
+"custo_unid": 8.38
+},
+"BVCA10": {
+"custo_portal": 8.38,
+"fator": 1,
+"custo_unid": 8.38
+},
+"BVCA20": {
+"custo_portal": 8.76,
+"fator": 1,
+"custo_unid": 8.76
+},
+"BVCA25": {
+"custo_portal": 8.92,
+"fator": 1,
+"custo_unid": 8.92
+},
+"BVCA50": {
+"custo_portal": 9.73,
+"fator": 1,
+"custo_unid": 9.73
+},
+"BVCA100": {
+"custo_portal": 11.68,
+"fator": 1,
+"custo_unid": 11.68
+},
+"BVCA200": {
+"custo_portal": 17.36,
+"fator": 1,
+"custo_unid": 17.36
+},
+"BVCA250": {
+"custo_portal": 16.96,
+"fator": 1,
+"custo_unid": 16.96
+},
+"BVCA1000": {
+"custo_portal": 33.91,
+"fator": 1,
+"custo_unid": 33.91
+},
+"BVCA2000": {
+"custo_portal": 75.2,
+"fator": 1,
+"custo_unid": 75.2
+},
+"BVCA5000": {
+"custo_portal": 225.6,
+"fator": 1,
+"custo_unid": 225.6
+},
+"BVAB10": {
+"custo_portal": 15.68,
+"fator": 1,
+"custo_unid": 15.68
+},
+"BVAB25": {
+"custo_portal": 17.36,
+"fator": 1,
+"custo_unid": 17.36
+},
+"BVAB50": {
+"custo_portal": 18.74,
+"fator": 1,
+"custo_unid": 18.74
+},
+"BVAB100": {
+"custo_portal": 21.31,
+"fator": 1,
+"custo_unid": 21.31
+},
+"BVAB200": {
+"custo_portal": 28.97,
+"fator": 1,
+"custo_unid": 28.97
+},
+"BVAB250": {
+"custo_portal": 29.2,
+"fator": 1,
+"custo_unid": 29.2
+},
+"BVAB500": {
+"custo_portal": 44.53,
+"fator": 1,
+"custo_unid": 44.53
+},
+"FUHC60": {
+"custo_portal": 5.38,
+"fator": 1,
+"custo_unid": 5.38
+},
+"FUHC75": {
+"custo_portal": 6.63,
+"fator": 1,
+"custo_unid": 6.63
+},
+"FUHC100": {
+"custo_portal": 8.9,
+"fator": 1,
+"custo_unid": 8.9
+},
+"FUHC150": {
+"custo_portal": 29.69,
+"fator": 1,
+"custo_unid": 29.69
+},
+"FUHC180": {
+"custo_portal": 86.77,
+"fator": 1,
+"custo_unid": 86.77
+},
+"FUHL50": {
+"custo_portal": 4.43,
+"fator": 1,
+"custo_unid": 4.43
+},
+"FUHL60": {
+"custo_portal": 4.94,
+"fator": 1,
+"custo_unid": 4.94
+},
+"FUHL75": {
+"custo_portal": 7.46,
+"fator": 1,
+"custo_unid": 7.46
+},
+"FUHL100": {
+"custo_portal": 10.02,
+"fator": 1,
+"custo_unid": 10.02
+},
+"FUHL150": {
+"custo_portal": 31.76,
+"fator": 1,
+"custo_unid": 31.76
+},
+"FUHL180": {
+"custo_portal": 125.06,
+"fator": 1,
+"custo_unid": 125.06
+},
+"FUTP125": {
+"custo_portal": 58.39,
+"fator": 1,
+"custo_unid": 58.39
+},
+"FUTP250": {
+"custo_portal": 61.63,
+"fator": 1,
+"custo_unid": 61.63
+},
+"FUTP500": {
+"custo_portal": 76.23,
+"fator": 1,
+"custo_unid": 76.23
+},
+"FUTP1000": {
+"custo_portal": 94.07,
+"fator": 1,
+"custo_unid": 94.07
+},
+"FUTP2000": {
+"custo_portal": 171.92,
+"fator": 1,
+"custo_unid": 171.92
+},
+"P1275": {
+"custo_portal": 26.19,
+"fator": 1,
+"custo_unid": 26.19
+},
+"P1075": {
+"custo_portal": 23.88,
+"fator": 1,
+"custo_unid": 23.88
+},
+"P12120": {
+"custo_portal": 42.74,
+"fator": 1,
+"custo_unid": 42.74
+},
+"P13100": {
+"custo_portal": 37.51,
+"fator": 1,
+"custo_unid": 37.51
+},
+"P15100": {
+"custo_portal": 40.97,
+"fator": 1,
+"custo_unid": 40.97
+},
+"P16150": {
+"custo_portal": 61.19,
+"fator": 1,
+"custo_unid": 61.19
+},
+"P18150": {
+"custo_portal": 101.69,
+"fator": 1,
+"custo_unid": 101.69
+},
+"P18180": {
+"custo_portal": 108.46,
+"fator": 1,
+"custo_unid": 108.46
+},
+"P20150": {
+"custo_portal": 55.75,
+"fator": 1,
+"custo_unid": 55.75
+},
+"P20200": {
+"custo_portal": 52.77,
+"fator": 1,
+"custo_unid": 52.77
+},
+"P25150": {
+"custo_portal": 80.14,
+"fator": 1,
+"custo_unid": 80.14
+},
+"P13100B": {
+"custo_portal": 217.28,
+"fator": 1,
+"custo_unid": 217.28
+},
+"P15100B": {
+"custo_portal": 100.63,
+"fator": 1,
+"custo_unid": 100.63
+},
+"P16100B": {
+"custo_portal": 114.04,
+"fator": 1,
+"custo_unid": 114.04
+},
+"P16150B": {
+"custo_portal": 294.84,
+"fator": 1,
+"custo_unid": 294.84
+},
+"P18180B": {
+"custo_portal": 188.34,
+"fator": 1,
+"custo_unid": 188.34
+},
+"P20150B": {
+"custo_portal": 193.46,
+"fator": 1,
+"custo_unid": 193.46
+},
+"P20200B": {
+"custo_portal": 211.26,
+"fator": 1,
+"custo_unid": 211.26
+},
+"P25150B": {
+"custo_portal": 134.86,
+"fator": 1,
+"custo_unid": 134.86
+},
+"P25200B": {
+"custo_portal": 151.72,
+"fator": 1,
+"custo_unid": 151.72
+},
+"P1ML": {
+"custo_portal": 31.71,
+"fator": 1,
+"custo_unid": 31.71
+},
+"P2ML": {
+"custo_portal": 31.71,
+"fator": 1,
+"custo_unid": 31.71
+},
+"P5ML": {
+"custo_portal": 31.71,
+"fator": 1,
+"custo_unid": 31.71
+},
+"P20ML": {
+"custo_portal": 73.65,
+"fator": 1,
+"custo_unid": 73.65
+},
+"P25ML": {
+"custo_portal": 65.12,
+"fator": 1,
+"custo_unid": 65.12
+},
+"FRABLRV125": {
+"custo_portal": 6.92,
+"fator": 1,
+"custo_unid": 6.92
+},
+"FRABLRV250": {
+"custo_portal": 8.45,
+"fator": 1,
+"custo_unid": 8.45
+},
+"FRABLRV500": {
+"custo_portal": 11.75,
+"fator": 1,
+"custo_unid": 11.75
+},
+"PV6015": {
+"custo_portal": 180.55,
+"fator": 1,
+"custo_unid": 180.55
+},
+"PV8015": {
+"custo_portal": 219.95,
+"fator": 1,
+"custo_unid": 219.95
+},
+"PV10015": {
+"custo_portal": 252.9,
+"fator": 1,
+"custo_unid": 252.9
+},
+"PV12020": {
+"custo_portal": 819.24,
+"fator": 1,
+"custo_unid": 819.24
+},
+"PV15020": {
+"custo_portal": 800.22,
+"fator": 1,
+"custo_unid": 800.22
+},
+"VIDRL50MM": {
+"custo_portal": 2.49,
+"fator": 1,
+"custo_unid": 2.49
+},
+"VIDRL60MM": {
+"custo_portal": 2.49,
+"fator": 1,
+"custo_unid": 2.49
+},
+"VIDRL200MM": {
+"custo_portal": 19.9,
+"fator": 1,
+"custo_unid": 19.9
+},
+"KITA250": {
+"custo_portal": 24.48,
+"fator": 1,
+"custo_unid": 24.48
+},
+"KITA500": {
+"custo_portal": 33.87,
+"fator": 1,
+"custo_unid": 33.87
+},
+"KITA1000": {
+"custo_portal": 45.22,
+"fator": 1,
+"custo_unid": 45.22
+},
+"KITA2000": {
+"custo_portal": 104.46,
+"fator": 1,
+"custo_unid": 104.46
+},
+"KITA4000": {
+"custo_portal": 158.95,
+"fator": 1,
+"custo_unid": 158.95
+},
+"FRITR250": {
+"custo_portal": 13.0,
+"fator": 1,
+"custo_unid": 13.0
+},
+"FRITR500": {
+"custo_portal": 17.64,
+"fator": 1,
+"custo_unid": 17.64
+},
+"FRITR1000": {
+"custo_portal": 27.6,
+"fator": 1,
+"custo_unid": 27.6
+},
+"FRITR2000": {
+"custo_portal": 96.73,
+"fator": 1,
+"custo_unid": 96.73
+},
+"FRITR5000": {
+"custo_portal": 157.8,
+"fator": 1,
+"custo_unid": 157.8
+},
+"FRITR10000": {
+"custo_portal": 241.86,
+"fator": 1,
+"custo_unid": 241.86
+},
+"BURE5": {
+"custo_portal": 65.01,
+"fator": 1,
+"custo_unid": 65.01
+},
+"BURE10": {
+"custo_portal": 66.17,
+"fator": 1,
+"custo_unid": 66.17
+},
+"BURE25": {
+"custo_portal": 68.73,
+"fator": 1,
+"custo_unid": 68.73
+},
+"BURE50": {
+"custo_portal": 71.27,
+"fator": 1,
+"custo_unid": 71.27
+},
+"PVO2ML": {
+"custo_portal": 7.31,
+"fator": 1,
+"custo_unid": 7.31
+},
+"PVO3ML": {
+"custo_portal": 7.39,
+"fator": 1,
+"custo_unid": 7.39
+},
+"PVO5ML": {
+"custo_portal": 7.31,
+"fator": 1,
+"custo_unid": 7.31
+},
+"PVO10ML": {
+"custo_portal": 7.88,
+"fator": 1,
+"custo_unid": 7.88
+},
+"PVO15ML": {
+"custo_portal": 8.6,
+"fator": 1,
+"custo_unid": 8.6
+},
+"PVO20ML": {
+"custo_portal": 9.89,
+"fator": 1,
+"custo_unid": 9.89
+},
+"PVO50ML": {
+"custo_portal": 14.43,
+"fator": 1,
+"custo_unid": 14.43
+},
+"PVO100ML": {
+"custo_portal": 19.24,
+"fator": 1,
+"custo_unid": 19.24
+},
+"FRATR100": {
+"custo_portal": 10.15,
+"fator": 1,
+"custo_unid": 10.15
+},
+"FRATR250": {
+"custo_portal": 11.75,
+"fator": 1,
+"custo_unid": 11.75
+},
+"FRATR500": {
+"custo_portal": 14.96,
+"fator": 1,
+"custo_unid": 14.96
+},
+"FRATR1000": {
+"custo_portal": 18.97,
+"fator": 1,
+"custo_unid": 18.97
+},
+"FRATR2000": {
+"custo_portal": 56.46,
+"fator": 1,
+"custo_unid": 56.46
+},
+"FRATR5000": {
+"custo_portal": 267.26,
+"fator": 1,
+"custo_unid": 267.26
+},
+"DV150": {
+"custo_portal": 112.54,
+"fator": 1,
+"custo_unid": 112.54
+},
+"DV210": {
+"custo_portal": 161.56,
+"fator": 1,
+"custo_unid": 161.56
+},
+"DV240": {
+"custo_portal": 250.74,
+"fator": 1,
+"custo_unid": 250.74
+},
+"DV300": {
+"custo_portal": 349.85,
+"fator": 1,
+"custo_unid": 349.85
+}
+}
+}
