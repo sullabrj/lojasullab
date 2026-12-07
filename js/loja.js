@@ -107,6 +107,7 @@ var SEED=window.SEED||[];
 
 var CATALOG=SEED.slice();
 var CART=(function(){try{var v=JSON.parse(localStorage.getItem('sullab_cart')||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}})();
+/* 07/12/2026 (Eduardo): produtos controlados pela PF fora do site */window.FORA_PF={'300035':1,'PA230':1,'300021':1,'300028':1,'300026':1,'300034':1,'PA213':1,'PA214':1,'PA215':1,'PA216':1,'PA217':1,'PA218':1};CART=CART.filter(function(x){return !window.FORA_PF[x.c];});
 var CNPJ=true; 
 var FILTRO={dept:'', marca:'', busca:''};
 var _CUR=[],_SHOWN=0,_PAGE=24,_PG=1,_card=null,_io=null;  
