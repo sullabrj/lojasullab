@@ -418,7 +418,7 @@ def pagina(it):
             (f'<tr class="cur"><td>{html.escape(o["nome"])}</td><td>{"—" if not o["qtd"] else emb_txt(o)}</td><td>{brl(o["venda"])}</td><td>Você está aqui</td></tr>' if o is it else
              f'<tr><td>{html.escape(o["nome"])}</td><td>{"—" if not o["qtd"] else emb_txt(o)}</td><td>{brl(o["venda"])}</td><td><a href="{o["url"]}">Ver opção →</a></td></tr>')
             for o in irm)
-        fam = f'<h2>Outras opções desta linha</h2><table class="fam"><thead><tr><th>Variante</th><th>Embalagem</th><th>Preço CNPJ</th><th></th></tr></thead><tbody>{linhas}</tbody></table>'
+        fam = f'<h2>Outras opções desta linha</h2><table class="fam"><thead><tr><th>Variante</th><th>Embalagem</th><th>Preço</th><th></th></tr></thead><tbody>{linhas}</tbody></table>'
     k = irm.index(it)
     viz = [o for o in irm if o is not it]
     viz.sort(key=lambda o: abs(irm.index(o) - k))
@@ -449,7 +449,7 @@ def pagina(it):
 <div>
 <h1>{ne}</h1>
 <div class="brand"><b>Marca:</b> CRAL · <b>Código:</b> {cod}</div><div class="preco" style="margin:10px 0;padding:10px 12px;background:#f4f7fb;border-radius:8px;font-size:15px">💰 <b>{brl(v)}</b> <span class="pfx" style="color:#5a6472;font-weight:400;font-size:13px">{pfx}</span><br><span class="pfx" style="color:#5a6472;font-weight:400;font-size:13px">Frete calculado pelo CEP na loja; grátis automático em pedidos que atingem o valor mínimo.</span></div><div class="tb"><span>🧾 NF-e em todo pedido</span><span>🚚 Envio em 24h</span></div><a class="trocaslk" href="{SITE}/trocas-e-devolucoes.html">Ver política de trocas e devoluções</a><div class="ficha">🔬 <b>Ficha técnica</b><br>{ficha}</div>
-<a class="btn-whats" style="background:#2f9e63" href="{SITE}/?carrinho={cod}:1">🛒 Comprar agora</a><a class="btn" href="{SITE}/?q={cod}">Ver na loja →</a>
+<a class="btn-whats" style="background:#2f9e63" href="{SITE}/?carrinho={cod}:1">🛒 Pedir orçamento</a><a class="btn" href="{SITE}/?q={cod}">Ver na loja →</a>
 <div>
 <a class="btn2" href="{SITE}/categoria/{cats}.html">Ver {catn}</a>
 <a class="btn2" href="{SITE}/marca/cral.html">Ver produtos CRAL</a>
@@ -506,7 +506,7 @@ head_style = e0[e0.find('<style>'):e0.find('</head>')]
 foot = e0[e0.find('<footer class="siteftr">'):]
 URLC = SITE + '/categoria/vidraria-de-laboratorio.html'
 nV = len(vid)
-DESC_C = f'Vidraria de laboratório em vidro borossilicato 3.3: béqueres, provetas, Erlenmeyer, balões, pipetas, buretas, funis, frascos reagente, tubos e placas de Petri. Preço CNPJ, NF-e e entrega para todo o Brasil. {nV} itens em estoque.'
+DESC_C = f'Vidraria de laboratório em vidro borossilicato 3.3: béqueres, provetas, Erlenmeyer, balões, pipetas, buretas, funis, frascos reagente, tubos e placas de Petri. Preço único, NF-e e entrega para todo o Brasil. {nV} itens em estoque.'
 faq = [("Qual a diferença entre vidro borossilicato 3.3 e vidro neutro/soda?", "O borossilicato 3.3 tem baixo coeficiente de dilatação, por isso resiste melhor a choques térmicos, aquecimento e autoclave, além de ter alta resistência química. O vidro neutro ou soda atende bem a usos sem aquecimento intenso, como funis, vidros de relógio e pipetas sorológicas."),
        ("Vidraria classe A acompanha certificado de calibração?", "Os balões volumétricos, buretas e pipetas volumétricas classe A seguem as tolerâncias da norma, mas não acompanham certificado individual de calibração. Recomenda-se a calibração periódica conforme o controle de qualidade do laboratório."),
        ("Posso aquecer balão volumétrico ou proveta?", "Não. Vidraria volumétrica de medição (balão volumétrico, pipeta, bureta e proveta) não deve ser aquecida, pois o calor pode alterar o volume calibrado. Para aquecer, use béquer, Erlenmeyer ou balão de fundo redondo/chato."),
@@ -542,8 +542,8 @@ corpo = f'''<!DOCTYPE html><html lang="pt-BR"><head>
 <div class="top"><img src="{SITE}/og-sullab.png" alt="SULLAB" width="65" height="34"><a href="{SITE}/">SULLAB</a></div>
 <div class="crumb"><a href="{SITE}/">Início</a> › Vidraria de laboratório</div>
 <h1>Vidraria de laboratório</h1>
-<p class="lead">Vidraria de laboratório CRAL em vidro borossilicato 3.3 e vidro neutro: béqueres, provetas, Erlenmeyer, balões volumétricos e de destilação, pipetas, buretas, funis, frascos reagente, Kitasato, dessecadores, tubos de ensaio e placas de Petri. A SULLAB é distribuidora de produtos para laboratório e diagnóstico clínico, com preço para CNPJ, nota fiscal (NF-e) e entrega para todo o Brasil. Veja abaixo os itens de <b>vidraria de laboratório</b> disponíveis.</p>
-<a class="btn" href="{SITE}/?cat=vidraria">Ver na loja e montar orçamento →</a><div class="tb"><span>🧾 NF-e</span><span>💰 Preço CNPJ</span><span>🚚 Envio 24h</span><span>🏭 Sem taxa de marketplace</span></div><div id="b3categoria" class="b3cat"><p>Vidraria para rotina analítica, microbiologia, bioquímica e ensino. Para aquecimento, autoclave e choques térmicos, prefira as peças em <b>borossilicato 3.3</b>; para medições exatas, use a vidraria volumétrica <b>classe A</b> (balão volumétrico, pipeta volumétrica e bureta), que não deve ser aquecida. Provetas e béqueres graduados servem para medições aproximadas.</p><table class="cmp"><thead><tr><th>Tipo</th><th>Para que serve</th><th>Embalagem</th><th>Link</th></tr></thead><tbody>{cmp_rows}</tbody></table></div><h2>Produtos de Vidraria de laboratório ({nV})</h2>
+<p class="lead">Vidraria de laboratório CRAL em vidro borossilicato 3.3 e vidro neutro: béqueres, provetas, Erlenmeyer, balões volumétricos e de destilação, pipetas, buretas, funis, frascos reagente, Kitasato, dessecadores, tubos de ensaio e placas de Petri. A SULLAB é distribuidora de produtos para laboratório e diagnóstico clínico, com preço único, nota fiscal (NF-e) e entrega para todo o Brasil. Veja abaixo os itens de <b>vidraria de laboratório</b> disponíveis.</p>
+<a class="btn" href="{SITE}/?cat=vidraria">Ver na loja e montar orçamento →</a><div class="tb"><span>🧾 NF-e</span><span>💚 Preço único</span><span>🚚 Envio 24h</span><span>🏭 Sem taxa de marketplace</span></div><div id="b3categoria" class="b3cat"><p>Vidraria para rotina analítica, microbiologia, bioquímica e ensino. Para aquecimento, autoclave e choques térmicos, prefira as peças em <b>borossilicato 3.3</b>; para medições exatas, use a vidraria volumétrica <b>classe A</b> (balão volumétrico, pipeta volumétrica e bureta), que não deve ser aquecida. Provetas e béqueres graduados servem para medições aproximadas.</p><table class="cmp"><thead><tr><th>Tipo</th><th>Para que serve</th><th>Embalagem</th><th>Link</th></tr></thead><tbody>{cmp_rows}</tbody></table></div><h2>Produtos de Vidraria de laboratório ({nV})</h2>
 <div class="grid">
 {chr(10).join(grid_a(it) for it in vid)}
 </div>

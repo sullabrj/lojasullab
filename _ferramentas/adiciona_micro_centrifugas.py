@@ -159,8 +159,8 @@ EXTRA = '.ft{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 18p
 RETURN = {"@type": "MerchantReturnPolicy", "applicableCountry": "BR", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
           "merchantReturnDays": 7, "returnMethod": "https://schema.org/ReturnByMail", "returnFees": "https://schema.org/FreeReturn",
           "refundType": "https://schema.org/FullRefund", "merchantReturnLink": SITE + "/trocas-e-devolucoes.html"}
-FAQ = [("O preço é o mesmo para empresa e pessoa física?", "Sim. O preço do site é único para empresa (CNPJ) e pessoa física (CPF), sem cadastro: coloque no carrinho, informe o CEP para o frete e finalize. Todo pedido sai com NF-e."),
-       ("Como pago e recebo a nota fiscal?", "Pix com 5% de desconto ou cartão de crédito; boleto a partir de R$ 400. O frete é calculado pelo CEP no carrinho e todo pedido sai com NF-e. Pix somente na chave CNPJ 32.198.434/0001-34 — nunca pedimos pagamento em outra conta.")]
+FAQ = [("O preço é o mesmo para empresa e pessoa física?", "Sim. O preço do site é único para empresa (CNPJ) e pessoa física (CPF), sem cadastro: coloque no carrinho e peça o orçamento pelo WhatsApp. Todo pedido sai com NF-e."),
+       ("Como pago e recebo a nota fiscal?", "O pedido é fechado por orçamento no WhatsApp: a equipe confirma frete, prazo e forma de pagamento. Todo pedido sai com NF-e. Pix somente na chave CNPJ 32.198.434/0001-34 — nunca pedimos pagamento em outra conta.")]
 FAQ_SC = [("Como peço o orçamento?", "Clique em Pedir orçamento: o item vai para o seu pedido e a equipe responde com o valor, o prazo e o frete pelo WhatsApp."),
           ("Todo pedido sai com nota fiscal?", "Sim. Todo pedido sai com NF-e e o frete é calculado pelo CEP.")]
 
@@ -198,10 +198,10 @@ def pagina(it):
     if preco:
         preco_html = (f'<div class="preco" style="margin:10px 0;padding:10px 12px;background:#f4f7fb;border-radius:8px;font-size:15px">💰 <b>{brl(preco)}</b> '
                       f'<span class="pfx" style="color:#5a6472;font-weight:400;font-size:13px">por unidade · empresas (CNPJ) e pessoa física, com NF-e</span><br>'
-                      f'<span class="pfx" style="color:#5a6472;font-weight:400;font-size:13px">Pix com 5% de desconto. Frete calculado pelo CEP na loja.</span></div>'
+                      f'<span class="pfx" style="color:#5a6472;font-weight:400;font-size:13px">Frete e prazo confirmados no orçamento pelo WhatsApp.</span></div>'
                       f'<div class="tb"><span>🧾 NF-e em todo pedido</span><span>🚚 Envio em 24h</span></div>'
                       f'<a class="trocaslk" href="{SITE}/trocas-e-devolucoes.html">Ver política de trocas e devoluções</a>')
-        botoes = f'<a class="btn-whats" style="background:#2f9e63" href="{SITE}/?carrinho={cod}:1&amp;add=1">🛒 Comprar agora</a><a class="btn" href="{SITE}/?q={cod}">Ver na loja →</a>'
+        botoes = f'<a class="btn-whats" style="background:#2f9e63" href="{SITE}/?carrinho={cod}:1&amp;add=1">🛒 Pedir orçamento</a><a class="btn" href="{SITE}/?q={cod}">Ver na loja →</a>'
     else:
         preco_html = ('<div class="preco" style="margin:10px 0;padding:10px 12px;background:#f4f7fb;border-radius:8px;font-size:15px">💬 <b>Preço sob consulta</b> '
                       '<span class="pfx" style="color:#5a6472;font-weight:400;font-size:13px">· peça o orçamento e a equipe responde pelo WhatsApp</span></div>'
@@ -285,7 +285,7 @@ FAQ_CAT = {
  'centrif': [("Qual centrífuga serve para tubos de coleta de sangue?", "As centrífugas de bancada CT-4000Y (8 tubos) e CT-4000Y12 (12 tubos) trabalham com tubos de 10 a 15 mL; para volumes maiores, o CT-4000 leva 24 tubos."),
              ("Qual a diferença entre microcentrífuga e centrífuga de bancada?", "A microcentrífuga gira microtubos de 0,2 a 2,2 mL em alta rotação (PCR, proteínas, biologia molecular); a de bancada gira tubos de 10 a 15 mL em menor rotação (soro e plasma)."),
              ("Para que serve a centrífuga de microhematócrito?", "Ela gira tubos capilares a 12.000 rpm para medir o hematócrito, a proporção de glóbulos vermelhos no sangue.")]}
-FAQ_COMUM = ("O preço é o mesmo para empresa e pessoa física?", "Sim. O preço do site é único para empresa (CNPJ) e pessoa física (CPF), sem cadastro: coloque no carrinho, informe o CEP para o frete e finalize. Todo pedido sai com NF-e.")
+FAQ_COMUM = ("O preço é o mesmo para empresa e pessoa física?", "Sim. O preço do site é único para empresa (CNPJ) e pessoa física (CPF), sem cadastro: coloque no carrinho e peça o orçamento pelo WhatsApp. Todo pedido sai com NF-e.")
 
 
 def itens_cat(k):
@@ -308,7 +308,7 @@ for k, (nome, slug, ic, lead0) in CATS.items():
     for o in lista:
         if o['venda']:
             grid.append(f'<div class="it"><a class="nm" href="{o["url"]}">{html.escape(o["nome"])}</a><span class="pr">{brl(o["venda"])} <small>· Pix 5% off</small></span><span class="cs">cód. {o["cod"]}</span>'
-                        f'<a class="cpr" href="{SITE}/?carrinho={o["cod"]}:1&amp;add=1" rel="nofollow">🛒 Comprar agora</a></div>')
+                        f'<a class="cpr" href="{SITE}/?carrinho={o["cod"]}:1&amp;add=1" rel="nofollow">🛒 Pedir orçamento</a></div>')
         else:
             grid.append(f'<div class="it"><a class="nm" href="{o["url"]}">{html.escape(o["nome"])}</a><span class="pr">Preço sob consulta</span><span class="cs">cód. {o["cod"]}</span>'
                         f'<a class="cpr" href="{SITE}/?orcar={o["cod"]}" rel="nofollow">📄 Pedir orçamento</a></div>')
@@ -317,7 +317,7 @@ for k, (nome, slug, ic, lead0) in CATS.items():
     bc_ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": nome, "item": URLC}]}
     il_ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": o['url'], "name": o['nome']} for i, o in enumerate(lista)]}
     TIT = f'{nome}: preço CNPJ e NF-e | SULLAB'
-    DESC = f'{LEAD[k]} Preço para CNPJ, NF-e e entrega para todo o Brasil.'
+    DESC = f'{LEAD[k]} Preço único, NF-e e entrega para todo o Brasil.'
     corpo = f'''<!DOCTYPE html><html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(TIT)}</title>
@@ -335,8 +335,8 @@ for k, (nome, slug, ic, lead0) in CATS.items():
 <div class="top"><img src="{SITE}/img/sullab-topo.webp" alt="SULLAB" width="65" height="34"><a href="{SITE}/">SULLAB</a></div>
 <div class="crumb"><a href="{SITE}/">Início</a> › {nome}</div>
 <h1>{nome}</h1>
-<p class="lead">{html.escape(LEAD[k])} A SULLAB é distribuidora de produtos para laboratório e diagnóstico clínico, com preço para CNPJ, nota fiscal (NF-e) e entrega para todo o Brasil.</p>
-<a class="btn" href="{SITE}/?cat={k}">Comprar no site →</a><div class="tb"><span>🧾 NF-e</span><span>💚 Pix com desconto</span><span>🚚 Envio 24h</span><span>🏭 Sem taxa de marketplace</span></div>
+<p class="lead">{html.escape(LEAD[k])} A SULLAB é distribuidora de produtos para laboratório e diagnóstico clínico, com preço único, nota fiscal (NF-e) e entrega para todo o Brasil.</p>
+<a class="btn" href="{SITE}/?cat={k}">Pedir orçamento →</a><div class="tb"><span>🧾 NF-e</span><span>💚 Preço único</span><span>🚚 Envio 24h</span><span>🏭 Sem taxa de marketplace</span></div>
 <h2>{nome} ({len(lista)})</h2>
 {fx_html}
 <div class="grid">

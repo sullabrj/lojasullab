@@ -179,11 +179,11 @@ def pagina(it):
         preco_html = (f'<div class="preco" style="margin:10px 0;padding:10px 12px;background:#f4f7fb;border-radius:8px;font-size:15px">💰 <b>{brl(v)}</b> '
                       f'<span class="pfx" style="color:#5a6472;font-weight:400;font-size:13px">por {emb}. · <b>{un} por unidade</b> · empresas (CNPJ), com NF-e</span><br>'
                       '<span class="pfx" style="color:#5a6472;font-weight:400;font-size:13px">Frete calculado pelo CEP na loja; grátis automático em pedidos que atingem o valor mínimo.</span></div>')
-        botoes = f'<a class="btn-whats" style="background:#2f9e63" href="{SITE}/?carrinho={cod}:1">🛒 Comprar agora</a><a class="btn" href="{SITE}/?q={cod}">Ver na loja →</a>'
+        botoes = f'<a class="btn-whats" style="background:#2f9e63" href="{SITE}/?carrinho={cod}:1">🛒 Pedir orçamento</a><a class="btn" href="{SITE}/?q={cod}">Ver na loja →</a>'
         oferta = {"@type": "Offer", "priceCurrency": "BRL", "price": f'{v:.2f}', "availability": "https://schema.org/InStock", "url": it['url'],
                   "itemCondition": "https://schema.org/NewCondition", "seller": {"@type": "Organization", "name": "SULLAB"}, "hasMerchantReturnPolicy": RETURN}
     else:
-        desc = f'{n}: {emb}, com registro Anvisa. Preço CNPJ sob consulta, com NF-e e entrega para todo o Brasil. Peça o orçamento.'
+        desc = f'{n}: {emb}, com registro Anvisa. Preço único, com NF-e e entrega para todo o Brasil. Peça o orçamento.'
         preco_html = '<div class="preco">Preço sob consulta — peça o orçamento e respondemos com valor atualizado, frete e NF-e.</div>'
         botoes = f'<a class="btn-whats" href="{SITE}/?orcar={cod}" target="_blank" rel="noopener">📄 Pedir orçamento</a><a class="btn" href="{SITE}/?q={cod}">Comprar na loja →</a>'
         oferta = {"@type": "Offer", "priceCurrency": "BRL", "availability": "https://schema.org/InStock", "url": it['url'],
@@ -257,7 +257,7 @@ def grid_a(it):
 
 
 n_tot = len(ITENS) + len(linhas_ag)
-DESC_C = f'Seringas descartáveis (Luer Slip), seringas para gasometria com heparina de lítio e agulhas para coleta a vácuo. Preço CNPJ, NF-e e entrega para todo o Brasil. {n_tot} itens.'
+DESC_C = f'Seringas descartáveis (Luer Slip), seringas para gasometria com heparina de lítio e agulhas para coleta a vácuo. Preço único, NF-e e entrega para todo o Brasil. {n_tot} itens.'
 faq = [("Qual a diferença entre bico Luer Slip e Luer Lock?", "No Luer Slip a agulha encaixa por pressão no bico da seringa; no Luer Lock ela é rosqueada, o que dá mais firmeza à conexão e evita que se solte em procedimentos sob pressão, como a coleta para gasometria."),
        ("As seringas vêm com agulha?", "As seringas desta página são vendidas sem agulha. Escolha a agulha no calibre (gauge) adequado ao procedimento e combine com a seringa."),
        ("Para que serve a seringa com heparina de lítio?", "É usada na coleta de sangue arterial para gasometria. A heparina de lítio evita a coagulação da amostra sem interferir na medição de gases, pH e eletrólitos."),
@@ -287,8 +287,8 @@ corpo = f'''<!DOCTYPE html><html lang="pt-BR"><head>
 <div class="top"><img src="{SITE}/img/sullab-topo.webp" alt="SULLAB" width="65" height="34"><a href="{SITE}/">SULLAB</a></div>
 <div class="crumb"><a href="{SITE}/">Início</a> › {CAT[1]}</div>
 <h1>{CAT[1]}</h1>
-<p class="lead">Seringas descartáveis estéreis com bico Luer Slip, seringas para gasometria com heparina de lítio (Luer Lock) e agulhas para coleta de sangue a vácuo. A SULLAB é distribuidora de produtos para laboratório e diagnóstico clínico, com preço para CNPJ, nota fiscal (NF-e) e entrega para todo o Brasil. Veja abaixo as <b>seringas e agulhas</b> disponíveis.</p>
-<a class="btn" href="{SITE}/?cat=agulha">Ver na loja e montar orçamento →</a><div class="tb"><span>🧾 NF-e</span><span>💰 Preço CNPJ</span><span>🚚 Envio 24h</span><span>🏭 Sem taxa de marketplace</span></div>
+<p class="lead">Seringas descartáveis estéreis com bico Luer Slip, seringas para gasometria com heparina de lítio (Luer Lock) e agulhas para coleta de sangue a vácuo. A SULLAB é distribuidora de produtos para laboratório e diagnóstico clínico, com preço único, nota fiscal (NF-e) e entrega para todo o Brasil. Veja abaixo as <b>seringas e agulhas</b> disponíveis.</p>
+<a class="btn" href="{SITE}/?cat=agulha">Ver na loja e montar orçamento →</a><div class="tb"><span>🧾 NF-e</span><span>💚 Preço único</span><span>🚚 Envio 24h</span><span>🏭 Sem taxa de marketplace</span></div>
 <h2>Seringas e agulhas ({n_tot})</h2>
 <div class="grid">
 {chr(10).join(grid_a(it) for it in ITENS)}

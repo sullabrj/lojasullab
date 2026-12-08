@@ -23,6 +23,11 @@ import re
 import sys
 from urllib.parse import quote
 
+# seo0812:trava (08/12/2026)
+if '--forcar-antigo' not in sys.argv:
+    print("conversao_paginas.py está APOSENTADO desde 08/12/2026: ele recoloca 'Compre direto no site' e 'Comprar agora'. Não rode.")
+    sys.exit(1)
+
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 sys.path.insert(0, R + '_ferramentas')
 import dados_site as ds  # noqa: E402
@@ -321,7 +326,7 @@ def processar_cat(f, itens):
                    lambda m: m.group(1) + html.escape(nova_desc(m.group(2)), quote=True) + m.group(3), t, count=1)
     t = t.replace('disponíveis para orçamento.', 'disponíveis para compra direta no site, com Pix, NF-e e frete calculado pelo CEP.')
     t = re.sub(r'(<a class="btn" href="[^"]*">)Ver na loja e montar orçamento →(</a>)', r'\1Comprar no site →\2', t)
-    t = t.replace('<span>💰 Preço CNPJ</span>', '<span>💚 Pix com desconto</span>')
+    t = t.replace('<span>💰 Preço CNPJ</span>', '<span>💚 Preço único</span>')
     t = t.replace('🏆 <b>Melhor preço em testes rápidos, por teste:</b>', '🏆 <b>Preço exclusivo do site em testes rápidos, por teste:</b>')
     # FAQ "preço único" (visível e no JSON-LD)
     if FAQ_PRECO_Q not in t and '<div class="faq">' in t:
@@ -378,7 +383,7 @@ def criar_categoria_quimicos():
          '<p class="lead">Reagentes químicos Biolog em grau P.A., puríssimo e analítico — sais, ácidos, indicadores, corantes e soluções prontas '
          'para uso laboratorial. Compre direto no site, com Pix, NF-e e frete calculado pelo CEP. A SULLAB é distribuidora de produtos para '
          'laboratório e diagnóstico clínico há 40 anos.</p>\n'
-         '<div class="tb"><span>🧾 NF-e</span><span>💚 Pix com desconto</span><span>🚚 Envio 24h</span><span>🏭 Sem taxa de marketplace</span></div>'
+         '<div class="tb"><span>🧾 NF-e</span><span>💚 Preço único</span><span>🚚 Envio 24h</span><span>🏭 Sem taxa de marketplace</span></div>'
          '<h2>Produtos de Reagentes químicos P.A. (0)</h2>\n<div class="grid">\n</div>\n'
          '<h2>Perguntas frequentes</h2><div class="faq">' + ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in faq) + '</div>\n'
          + rodape)

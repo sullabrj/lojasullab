@@ -63,8 +63,8 @@ TEXTOS = {
                                              'Tubo de EDTA (tampa roxa) ou tubo de soro com gel (tampa amarela)? Para que serve cada '
                                              'um, quando usar e por que não dá para trocar um pelo outro.'),
     'guia/meios-de-cultura-tsi-tioglicolato-stuart-mrvp.html': ('TSI, Tioglicolato, Stuart e MR-VP: para que servem | SULLAB',
-                                                                'Para que servem o ágar TSI, o caldo tioglicolato, o meio de Stuart '
-                                                                '(swab) e o caldo MR-VP na microbiologia: guia rápido da SULLAB.'),
+                                                                'Para que servem o ágar TSI, o caldo tioglicolato, o meio de Stuart e o caldo MR-VP na microbiologia. '
+                                                                'Resumo com tabela e links para o guia completo de cada meio.'),
     'guia/qual-tubo-usar-para-cada-exame.html': ('Qual tubo a vácuo usar em cada exame | SULLAB',
                                                  'Qual tubo a vácuo usar em cada exame: glicose, hemograma, coagulação, bioquímica e '
                                                  'sorologia. Tabela por cor de tampa, ordem de coleta e dicas.'),
