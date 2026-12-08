@@ -34,3 +34,5 @@ a.btn-whats{display:block;text-align:center;font-size:18px!important;font-weight
   /* 02/12/2026: preço da barra fixa aparecia cortado ("R$ 1.46") quando o botão virou "Pedir orçamento" */
 }
 @media (max-width:370px){#pmBar .pmP b{font-size:16px}#pmBar a.pmB{font-size:14px;padding:0 8px}}
+/*sullab-rodape-cor-0812*/
+@media(max-width:700px){#pmBar{background:linear-gradient(135deg,#16305c,#1f3c73);border-top:3px solid #2f9e63;box-shadow:0 -6px 20px rgba(16,32,60,.25)}#pmBar .pmP small{color:#cfe0f3}#pmBar .pmP b{color:#fff!important}#pmBar .pmQ{background:#fff;border-color:#fff}#pmBar a.pmB{box-shadow:0 2px 8px rgba(0,0,0,.25)}}
