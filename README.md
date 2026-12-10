@@ -22,5 +22,6 @@ o link `?carrinho=`: precisa da versão que entende os JSON (branch `catalogo-js
 - `atualiza_biolog.py` — preços Biolog pelo dólar (Action diária `biolog-dolar.yml`).
 - `gerar_pdfs.py` — tabela e catálogos em PDF (Action `pdfs.yml`).
 - `miniaturas.py` — miniaturas WebP 320 px (`img/t/`) para os cartões; rodar depois de cadastrar foto ou produto.
+- `seo_lote1_dez2026.py` — lote 1 de SEO de 10/12/2026 (títulos de produto até 65 letras, textos-chave da home/categorias, foto principal como `<img>`, dados estruturados). Idempotente, `--dry` só simula. Roda sozinho no fim de `seo_paginas.py`, `seo_pacote_dez2026.py` e `miniaturas.py`; depois de rodar `adiciona_*.py`, rode um deles para refazer o que o gerador recria (foto em fundo CSS, Offer sem preço, título longo).
 - `build_pm.py`, `ebram_linha_menor.py`, `adiciona_cral_vidraria.py`, `fotos_cral.py` — manutenção do catálogo.
 - `CLOUDFLARE_REGRAS_2026-10-30.md` — regras de cache e cabeçalhos de segurança para aplicar na Cloudflare.

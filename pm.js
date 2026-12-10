@@ -36,11 +36,11 @@
   var ph=document.getElementById('ph');if(!ph)return;
   ph.style.cursor='zoom-in';ph.setAttribute('role','button');ph.setAttribute('aria-label','Ampliar foto');ph.tabIndex=0;
   var abrir=function(){
-    var m=(ph.style.backgroundImage||'').match(/url\(["']?([^"')]+)["']?\)/);if(!m)return;
+    var im=ph.querySelector('img'),u=im?im.src:'';if(!u){var m=(ph.style.backgroundImage||'').match(/url\(["']?([^"')]+)["']?\)/);u=m?m[1]:'';}if(!u)return;
     var o=document.createElement('div');o.id='pmZoom';
     o.setAttribute('style','position:fixed;inset:0;z-index:100001;background:rgba(10,20,35,.92);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out');
     o.innerHTML='<img alt="Foto do produto ampliada" style="max-width:100%;max-height:100%;object-fit:contain;background:#fff;border-radius:12px;touch-action:pinch-zoom"><button type="button" aria-label="Fechar" style="position:absolute;top:12px;right:12px;width:46px;height:46px;border:0;border-radius:50%;background:#fff;font-size:22px;font-weight:800;color:#1f3a5f;cursor:pointer">✕</button>';
-    o.querySelector('img').src=m[1];
+    o.querySelector('img').src=u;
     var fechar=function(){o.remove();document.removeEventListener('keydown',esc);};
     var esc=function(e){if(e.key==='Escape')fechar();};
     o.addEventListener('click',function(e){if(e.target.tagName!=='IMG')fechar();});
