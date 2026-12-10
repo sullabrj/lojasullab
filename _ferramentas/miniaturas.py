@@ -205,3 +205,10 @@ for f in outras:
     mud['outras'] += grava(f, t, o)
 
 print('miniaturas novas:', criadas, '| páginas alteradas:', mud, '(dry)' if DRY else '')
+
+# 10/12/2026: este script devolve o fundo CSS (image-set) à foto principal de páginas novas; o lote 1 de SEO troca esse fundo por um <img>.
+import importlib.util
+_sp = importlib.util.spec_from_file_location('seo_lote1_dez2026', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'seo_lote1_dez2026.py'))
+_m = importlib.util.module_from_spec(_sp)
+_sp.loader.exec_module(_m)
+_m.main(quieto=True)

@@ -335,3 +335,10 @@ if __name__ == '__main__':
     print('home:', home(), '· categorias:', categorias(), '· blog:', blog(), '· sitemaps:', sitemaps(fotos), '· feed (títulos):', feed())
     if DRY:
         json.dump({u: v[:4] for u, v in plano.items()}, open('/tmp/seo_plano.json', 'w'), ensure_ascii=False)
+    # 10/12/2026: o lote 1 refaz títulos longos/cortados, textos-chave, <img> da foto e dados estruturados; roda por último
+    # para que este pacote (que recalcula títulos e descrições) não desfaça nada.
+    import importlib.util
+    _sp = importlib.util.spec_from_file_location('seo_lote1_dez2026', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'seo_lote1_dez2026.py'))
+    _m = importlib.util.module_from_spec(_sp)
+    _sp.loader.exec_module(_m)
+    _m.main(quieto=True)

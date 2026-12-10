@@ -43,8 +43,9 @@ CAT_ANTIGA = {
 
 # títulos e descrições escritos à mão (páginas fora do gerador de produtos): arquivo -> (title, description)
 TEXTOS = {
-    'index.html': (None, 'Distribuidora de produtos para laboratório: tubos a vácuo, testes rápidos, reagentes, meios de cultura '
-                         'e descartáveis. Compra no site, NF-e e entrega no Brasil.'),
+    # 10/12/2026: texto do lote 1 de SEO (a mesma frase está em seo_lote1_dez2026.HOME_DESC, que roda no fim deste script)
+    'index.html': (None, 'Insumos para laboratórios clínicos e veterinários: testes rápidos, tubos a vácuo e meios de cultura. '
+                         'Despacho de Barra Mansa, RJ, com NF-e para todo o Brasil.'),
     'catalogo.html': (None, 'Catálogo SULLAB 2026: 371 itens de 8 marcas para análises clínicas, com preço e link de compra. '
                             'Vacuette, Newprov, Biolog, Ebram, CRAL, Cecon, DeepBlue e Zybio.'),
     'categoria/seringas-e-agulhas.html': (None, 'Seringas descartáveis Luer Slip, seringas para gasometria com heparina de lítio e '
@@ -420,5 +421,16 @@ def main():
           f'para a principal' + (f' · {sm} sitemap(s) atualizado(s)' if sm else ''))
 
 
+def lote1():
+    """10/12/2026: o lote 1 de SEO (títulos de /p/, textos-chave, <img> da foto principal, dados estruturados) roda por último,
+    para que nada do que este script ou os geradores (adiciona_*.py + conversao_paginas.py) recriam desfaça o lote."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('seo_lote1_dez2026', os.path.join(R, '_ferramentas', 'seo_lote1_dez2026.py'))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.main(quieto=True)
+
+
 if __name__ == '__main__':
     main()
+    lote1()
