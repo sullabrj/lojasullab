@@ -88,7 +88,7 @@ GUIAS = [
   <p>Na prática, a colônia vem da placa de ágar e é transferida para um tubo de caldo para crescer em volume.</p>
 
   <h2>Miller ou Lennox: qual a diferença?</h2>
-  <p>São as duas formulações mais usadas e diferem principalmente na quantidade de sal: a <strong>Miller</strong> tem mais cloreto de sódio que a <strong>Lennox</strong> (na literatura, cerca de 10 g/L contra 5 g/L). A escolha costuma seguir o protocolo do laboratório ou do artigo que está sendo reproduzido. Na loja, a formulação Lennox aparece escrita como "Lenox" no nome de alguns produtos.</p>
+  <p>São as duas formulações mais usadas e diferem principalmente na quantidade de sal: a <strong>Miller</strong> tem mais cloreto de sódio que a <strong>Lennox</strong> (na literatura, cerca de 10 g/L contra 5 g/L). Existe ainda a variante de baixo sal (Luria, cerca de 0,5 g/L), menos comum e usada em protocolos específicos. A escolha costuma seguir o protocolo do laboratório ou do artigo que está sendo reproduzido. Na loja, a formulação Lennox aparece escrita como "Lenox" no nome de alguns produtos.</p>
 
   <h2>Antibiótico no meio</h2>
   <p>Para selecionar bactérias que receberam um plasmídeo, o antibiótico é adicionado <strong>depois</strong> de esterilizar o meio e deixar esfriar até uma temperatura que o frasco possa ser segurado com a mão, em geral perto de 50 °C. Colocar o antibiótico no meio muito quente o degrada. A concentração segue o protocolo do plasmídeo.</p>
@@ -122,7 +122,7 @@ GUIAS = [
   h1='Ágar cetrimide: para que serve no isolamento de Pseudomonas aeruginosa',
   desc='Ágar cetrimide: meio seletivo para Pseudomonas aeruginosa. Veja como funciona, como ler os pigmentos verde e amarelo e quando confirmar com a oxidase.',
   lead='O ágar cetrimide é um meio <strong>seletivo</strong> para <em>Pseudomonas aeruginosa</em>. A cetrimida, um detergente, inibe a maior parte das outras bactérias, e o meio ainda estimula a produção dos <strong>pigmentos</strong> típicos dessa espécie. É um meio muito usado para pesquisar <em>Pseudomonas</em> em amostras clínicas, água e produtos.',
-  cta=('Ver o ágar cetrimide em placas (caixa c/ 10)', 'agar-cetrimide-pcte-c-10-placas-90x15-mm-pa08'),
+  cta=('Ver o ágar cetrimide em placas (pacote c/ 10)', 'agar-cetrimide-pcte-c-10-placas-90x15-mm-pa08'),
   prods=['cet_pl90','cet_pl60','cet_tubo','cet_base'],
   cats=['meios-de-cultura-desidratados','meios-de-cultura-placas-prontas','meios-de-cultura-tubos-prontos'],
   resumo='Meio seletivo para Pseudomonas aeruginosa: a cetrimida inibe as outras bactérias e o meio realça os pigmentos verde-azulado e amarelo-esverdeado.',
@@ -144,7 +144,7 @@ GUIAS = [
     <tr><td>Colônia amarelo-esverdeada que fluoresce sob luz ultravioleta</td><td>Pioverdina (fluoresceína), comum em <em>Pseudomonas</em></td></tr>
     <tr><td>Sem crescimento</td><td>Negativo para o que o meio seleciona</td></tr>
   </table>
-  <p>Muitas colônias de <em>P. aeruginosa</em> têm também um odor adocicado, que lembra uva. A leitura do pigmento orienta, mas <strong>não fecha a identificação</strong>: outras espécies de <em>Pseudomonas</em> e de bacilos não fermentadores podem crescer no meio. A prova da oxidase, a coloração de Gram e outros testes confirmam. A oxidase da <em>P. aeruginosa</em> é positiva.</p>
+  <p>Muitas colônias de <em>P. aeruginosa</em> têm também um odor adocicado, que lembra uva. A leitura do pigmento orienta, mas <strong>não fecha a identificação</strong>: algumas cepas de <em>P. aeruginosa</em> produzem pouco ou nenhum pigmento, e outras espécies de <em>Pseudomonas</em> e de bacilos não fermentadores podem crescer no meio. A prova da oxidase, a coloração de Gram e outros testes confirmam. A oxidase da <em>P. aeruginosa</em> é positiva.</p>
 
   <h2>Incubação</h2>
   <p>A temperatura e o tempo seguem o método do laboratório e a instrução do fabricante; é comum incubar a cerca de 35 °C por 18 a 48 horas. Algumas rotinas usam também a incubação a 42 °C, em que a <em>P. aeruginosa</em> cresce e muitas outras espécies não.</p>
@@ -184,11 +184,11 @@ GUIAS = [
   resumo='Meio enriquecido para bactérias exigentes (Haemophilus, Neisseria). Difere do ágar sangue por liberar fatores X e V e do Thayer-Martin por não ter antibióticos.',
   body='''
   <h2>Por que o ágar chocolate é marrom</h2>
-  <p>O meio recebe sangue ou hemoglobina que é <strong>aquecido</strong>. O calor rompe as hemácias e libera o conteúdo delas, o que escurece o meio. Essa liberação deixa disponíveis dois fatores de crescimento: o <strong>fator X</strong> (hemina) e o <strong>fator V</strong> (NAD). Em geral o meio ainda recebe um suplemento com outros nutrientes, conforme o fabricante.</p>
+  <p>O meio recebe <strong>sangue aquecido</strong> (o calor rompe as hemácias e libera o conteúdo delas, o que escurece o meio) ou <strong>hemoglobina em pó</strong>. Os fatores de crescimento ficam disponíveis: o <strong>fator X</strong> (hemina) vem do sangue lisado ou da hemoglobina, e o <strong>fator V</strong> (NAD) vem do sangue lisado ou do suplemento, conforme a formulação do fabricante. Em geral o meio ainda recebe um suplemento com outros nutrientes, conforme o fabricante.</p>
 
   <h2>Para que serve</h2>
   <ul>
-    <li>Cultivar <em>Haemophilus</em>, que precisa dos fatores X e V.</li>
+    <li>Cultivar <em>Haemophilus</em>; <em>H. influenzae</em>, a espécie mais importante, precisa dos fatores X e V.</li>
     <li>Cultivar <em>Neisseria gonorrhoeae</em> e <em>N. meningitidis</em>, que são exigentes e costumam crescer melhor em atmosfera com CO₂.</li>
     <li>Recuperar bactérias exigentes de amostras de locais normalmente estéreis, como líquor e líquidos cavitários.</li>
   </ul>
@@ -197,7 +197,7 @@ GUIAS = [
   <h2>Ágar chocolate x ágar sangue x Thayer-Martin</h2>
   <table>
     <tr><th>Meio</th><th>O que o diferencia</th><th>Quando usar</th></tr>
-    <tr><td>Ágar sangue</td><td>Sangue de carneiro intacto; mostra hemólise; o fator V não fica disponível</td><td>Uso geral e leitura de hemólise. <em>Haemophilus</em> em geral não cresce</td></tr>
+    <tr><td>Ágar sangue</td><td>Sangue de carneiro intacto; mostra hemólise; o fator V não fica disponível (hemácias intactas e enzimas do sangue que degradam o NAD)</td><td>Uso geral e leitura de hemólise. <em>Haemophilus</em> em geral não cresce</td></tr>
     <tr><td>Ágar chocolate</td><td>Sangue lisado; libera X e V; sem antibióticos</td><td>Bactérias exigentes, inclusive de locais estéreis</td></tr>
     <tr><td>Thayer-Martin</td><td>Base chocolate com antibióticos (vancomicina, colistina e antifúngico, conforme o fabricante)</td><td>Isolar <em>Neisseria</em> em amostras com muita flora, como as genitais</td></tr>
   </table>
@@ -218,7 +218,7 @@ GUIAS = [
   <a class="cta" href="[[choc_pl]]">Pedir orçamento do ágar chocolate →</a>
 ''',
   faq=[('O ágar chocolate leva chocolate?', 'Não. O nome vem da cor marrom, que aparece quando o sangue ou a hemoglobina é aquecido e as hemácias se rompem.'),
-       ('Por que Haemophilus não cresce no ágar sangue de carneiro?', 'Porque o Haemophilus precisa do fator V (NAD), que no ágar sangue de carneiro não fica disponível. No chocolate, as hemácias lisadas liberam os fatores X e V.'),
+       ('Por que Haemophilus não cresce no ágar sangue de carneiro?', 'Porque o Haemophilus precisa do fator V (NAD), que não fica disponível no ágar sangue de carneiro (hemácias intactas e enzimas do sangue que degradam o NAD). No chocolate, as hemácias lisadas liberam os fatores X e V.'),
        ('Qual a diferença entre ágar chocolate e Thayer-Martin?', 'O Thayer-Martin é um ágar chocolate com antibióticos que inibem a flora normal. Serve para isolar Neisseria em amostras com muita flora. O chocolate simples não tem antibióticos.'),
        ('Preciso de CO₂ para incubar o ágar chocolate?', 'Para Neisseria e Haemophilus, a incubação costuma ser feita em atmosfera com CO₂. Siga o protocolo do laboratório.')],
  ),
@@ -243,6 +243,7 @@ GUIAS = [
     <tr><td>Rosa a roxo-escuro, mucoide, em geral sem brilho metálico</td><td>Fermenta a lactose</td><td><em>Klebsiella</em>, <em>Enterobacter</em></td></tr>
     <tr><td>Incolor ou rosa-claro, translúcida</td><td>Não fermenta a lactose</td><td><em>Salmonella</em>, <em>Shigella</em>, <em>Proteus</em>, <em>Pseudomonas</em></td></tr>
   </table>
+  <p>A tabela vale para o EMB de Levine. No EMB Teague, que também tem sacarose, bactérias que fermentam a sacarose mas não a lactose (como parte dos <em>Proteus</em>) também formam colônia escura, e a leitura deve considerar isso.</p>
   <p>O aspecto orienta a triagem. A identificação depende de outras provas, como o <a href="/guia/agar-tsi-como-ler.html">ágar TSI</a> e as provas do <a href="/guia/agar-citrato-de-simmons.html">citrato</a> e do <a href="/guia/caldo-mr-vp-para-que-serve.html">MR-VP</a>.</p>
 
   <h2>Para que serve</h2>
@@ -265,7 +266,7 @@ GUIAS = [
   <ul>
     <li>Pó para preparar o EMB segundo Levine: <a href="[[emb_lev100]]">100 g</a>, <a href="[[emb_lev250]]">250 g</a> e <a href="[[emb_lev500]]">500 g</a>.</li>
     <li>Pó para preparar o EMB segundo Teague: <a href="[[emb_tea100]]">100 g</a> e <a href="[[emb_tea500]]">500 g</a>.</li>
-    <li>Placa pronta de <a href="[[emb_pl]]">ágar Teague, pacote com 10</a> e <a href="[[emb_bi]]">biplaca sangue/Teague</a>.</li>
+    <li>Placa pronta de <a href="[[emb_pl]]">ágar EMB Teague (vendida como "ágar Teague"), pacote com 10</a> e <a href="[[emb_bi]]">biplaca sangue/Teague</a>.</li>
   </ul>
   <p>Veja os <a href="/categoria/meios-de-cultura-desidratados.html">meios desidratados</a> e as <a href="/categoria/meios-de-cultura-placas-prontas.html">placas prontas</a>. Peça o orçamento pelo WhatsApp (24) 99959-3100; todo pedido sai com NF-e.</p>
   <a class="cta" href="[[emb_lev500]]">Pedir orçamento do ágar EMB →</a>
@@ -291,7 +292,7 @@ GUIAS = [
 
   <h2>Para que serve</h2>
   <ul>
-    <li><strong>Transformar um caldo em ágar:</strong> adicionar ágar a um caldo (como o <a href="/guia/meio-luria-bertani-lb-para-que-serve.html">LB</a> ou um caldo nutriente) produz um meio sólido para placas. A quantidade segue a instrução do meio ou do protocolo.</li>
+    <li><strong>Transformar um caldo em ágar:</strong> adicionar ágar a um caldo (como o <a href="/guia/meio-luria-bertani-lb-para-que-serve.html">LB</a> ou um caldo nutriente) produz um meio sólido para placas. A quantidade segue a instrução do meio ou do protocolo; como referência, meios sólidos costumam levar cerca de 1,5% (15 g/L) e meios semissólidos cerca de 0,3 a 0,5%, conforme o meio.</li>
     <li><strong>Meios semissólidos:</strong> com menos ágar, o meio fica mole e serve para testes de motilidade.</li>
     <li><strong>Camadas e sobrecamadas:</strong> em técnicas que usam uma segunda camada de ágar sobre a placa.</li>
     <li><strong>Meios feitos no próprio laboratório:</strong> receitas de pesquisa e controle de qualidade.</li>
@@ -375,7 +376,7 @@ GUIAS = [
   <p>Fungos crescem mais devagar que bactérias. Em geral a incubação é a temperatura ambiente ou entre 25 e 30 °C, por vários dias, conforme o protocolo. Observe a colônia: textura, cor da frente e do verso e presença de esporos. Placas com bolores devem ser abertas só em cabine de segurança, porque os esporos se espalham no ambiente.</p>
 
   <h2>E o YMA?</h2>
-  <p>A sigla YMA tem dois usos. O YMA que a SULLAB vende é o <a href="[[yma]]">ágar manitol com extrato de levedura (500 g)</a>, usado para cultivar <strong>rizóbios</strong>, as bactérias fixadoras de nitrogênio de inoculantes agrícolas. Ele <strong>não é um meio para fungos</strong>, apesar de ter levedura na fórmula. Para fungos e leveduras, use o BDA ou o Sabouraud.</p>
+  <p>A sigla YMA tem dois usos. Em microbiologia de leveduras, YMA pode ser o ágar extrato de malte e levedura (<em>yeast malt agar</em>), um meio para leveduras. O YMA que a SULLAB vende é outro: o <a href="[[yma]]">ágar manitol com extrato de levedura (500 g)</a>, usado para cultivar <strong>rizóbios</strong>, as bactérias fixadoras de nitrogênio de inoculantes agrícolas. Ele <strong>não é um meio para fungos</strong>, apesar de ter levedura na fórmula. Para fungos e leveduras, use o BDA ou o Sabouraud.</p>
 
   <h2>Apresentações na SULLAB</h2>
   <ul>
@@ -397,11 +398,11 @@ GUIAS = [
   title='Caldo EC: para que serve e como ler coliformes | SULLAB',
   h1='Caldo EC: para que serve na pesquisa de coliformes termotolerantes e E. coli',
   desc='Caldo EC: para que serve na pesquisa de coliformes termotolerantes e E. coli, como ler gás no tubo de Durham, temperatura de 44,5 °C e o EC-MUG.',
-  lead='O caldo EC é o meio usado para <strong>confirmar coliformes termotolerantes</strong> (também chamados de coliformes fecais) e <em>Escherichia coli</em> na técnica dos tubos múltiplos. Ele é incubado em temperatura alta, perto de 44,5 °C, que deixa crescer só as bactérias que toleram o calor e fermentam a lactose com produção de gás.',
+  lead='O caldo EC é o meio usado para <strong>confirmar coliformes termotolerantes</strong> (também chamados de coliformes fecais) na técnica dos tubos múltiplos. A presença de <em>Escherichia coli</em> é confirmada com provas adicionais ou com o EC-MUG. Ele é incubado em temperatura alta, perto de 44,5 °C, que deixa crescer só as bactérias que toleram o calor e fermentam a lactose com produção de gás.',
   cta=('Ver o caldo EC (250 g)', 'caldo-ec-e-coli-250grs-200199'),
   prods=['ec250','ec500','ecmug_com','ecmug_sem'],
   cats=['meios-de-cultura-desidratados','caldos-de-cultura'],
-  resumo='Caldo para confirmar coliformes termotolerantes e E. coli nos tubos múltiplos, incubado a cerca de 44,5 °C com tubo de Durham.',
+  resumo='Caldo para confirmar coliformes termotolerantes nos tubos múltiplos (E. coli exige confirmação adicional), incubado a cerca de 44,5 °C com tubo de Durham.',
   body='''
   <h2>Como o caldo EC funciona</h2>
   <ul>
@@ -449,7 +450,7 @@ GUIAS = [
   <p>Veja os <a href="/categoria/caldos-de-cultura.html">caldos de cultura</a>. Peça o orçamento pelo WhatsApp (24) 99959-3100; todo pedido sai com NF-e.</p>
   <a class="cta" href="[[ec250]]">Pedir orçamento do caldo EC →</a>
 ''',
-  faq=[('Para que serve o caldo EC?', 'Para confirmar coliformes termotolerantes e E. coli na técnica dos tubos múltiplos, em água, alimentos e outras amostras. A leitura é feita pelo gás no tubo de Durham.'),
+  faq=[('Para que serve o caldo EC?', 'Para confirmar coliformes termotolerantes na técnica dos tubos múltiplos, em água, alimentos e outras amostras. A leitura é feita pelo gás no tubo de Durham; a E. coli exige confirmação adicional.'),
        ('Qual a temperatura de incubação do caldo EC?', 'Em geral, cerca de 44,5 °C em banho-maria. A temperatura e o tempo exatos seguem a norma do método que o laboratório adota.'),
        ('Coliformes termotolerantes e coliformes fecais são a mesma coisa?', 'São termos usados para o mesmo grupo: coliformes que fermentam a lactose com gás em temperatura elevada. O termo termotolerantes é o mais usado atualmente.'),
        ('Qual a diferença entre caldo EC e EC-MUG?', 'O EC-MUG tem o substrato MUG, que a E. coli quebra e faz fluorescer sob luz ultravioleta. A versão com triptofano ainda permite a prova do indol.')],
@@ -458,7 +459,7 @@ GUIAS = [
   slug='reagentes-bioquimica-clinica-como-escolher',
   title='Reagentes para bioquímica clínica: o que cada um dosa | SULLAB',
   h1='Reagentes para bioquímica clínica: o que cada um dosa e como escolher o kit',
-  desc='Reagentes para bioquímica clínica: o que dosam a glicose, o colesterol, o HDL, a creatinina, a LDH, a CK-NAC, o fósforo e o cálcio, e como escolher o kit.',
+  desc='Reagentes para bioquímica clínica: o que cada um dosa (glicose, colesterol, HDL, creatinina, LDH, CK-NAC, fósforo e cálcio) e como escolher o kit.',
   lead='Reagente de bioquímica é o kit que, junto com o soro ou plasma da amostra, produz uma cor ou uma variação de absorvância que o fotômetro ou o analisador converte em <strong>concentração</strong> de uma substância. Este guia resume o que dosa cada reagente que mais se procura (glicose, colesterol total, HDL, creatinina, LDH, CK-NAC, fósforo e cálcio) e o que olhar antes de escolher o kit.',
   cta=('Ver os reagentes de bioquímica', None),
   prods=['glic','glic_b','col','col_b','hdl','hdl_b','crea','crea_b','ldh','ldh_b','ck','ck_b','fos','fos_b','cal','cal_b'],
@@ -506,7 +507,7 @@ GUIAS = [
   <p>Veja a categoria <a href="/categoria/reagentes-de-bioquimica.html">reagentes de bioquímica</a>, com todos os analitos. Para pedir, chame pelo WhatsApp (24) 99959-3100; o pedido sai com NF-e e frete confirmado no orçamento.</p>
   <a class="cta" href="/categoria/reagentes-de-bioquimica.html">Ver reagentes de bioquímica →</a>
 ''',
-  faq=[('Qual a diferença entre reagente padrão e Linha Bulk?', 'O conteúdo é o mesmo tipo de reagente, mas a Linha Bulk vem em frascos de maior volume, para quem processa mais amostras. Confira a apresentação e a compatibilidade com o equipamento na bula.'),
+  faq=[('Qual a diferença entre reagente padrão e Linha Bulk?', 'O conteúdo é o mesmo tipo de reagente, mas a Linha Bulk vem em frascos de maior volume, para quem processa mais amostras. Em vários analitos a Linha Bulk não inclui o padrão; confira o conteúdo na ficha de cada produto e na bula. Confira a apresentação e a compatibilidade com o equipamento na bula.'),
        ('Por que o tubo da glicose é diferente?', 'Porque as células do sangue consomem glicose depois da coleta e o resultado cai. O tubo com fluoreto bloqueia esse consumo; a alternativa é separar o soro logo após a coleta.'),
        ('O que é CK-NAC?', 'É o reagente para a creatinoquinase total (CK) que usa N-acetilcisteína como ativador da enzima. A fração MB tem reagente próprio.'),
        ('Posso calibrar todos os reagentes com o mesmo calibrador?', 'Só se a bula do kit indicar. Os kits com padrão no conjunto usam o próprio padrão; para os demais, siga a instrução do fabricante sobre fator ou calibrador.')],
@@ -583,7 +584,7 @@ GUIAS = [
   <table>
     <tr><th>Tipo</th><th>Tubo</th><th>Para que serve</th><th>Exemplo da loja</th></tr>
     <tr><td>Microhematócrito</td><td>Capilares</td><td>Medir o hematócrito: o volume de hemácias em relação ao sangue total</td><td><a href="[[cf_micro110]]">CT-12000</a>: 12.000 rpm, 13.500 × g, 24 capilares</td></tr>
-    <tr><td>Microcentrífuga</td><td>Microtubos de 0,2 a 2 mL e tiras de PCR</td><td>Biologia molecular, pequenos volumes, precipitação, extração de ácidos nucleicos</td><td><a href="[[cf_mt6000]]">CT-6000</a> (até 2.000 × g), <a href="[[cf_mt10000]]">CT-10000</a> (até 5.610 × g) e <a href="[[cf_mt16000]]">CT-16000</a> (até 16.100 × g)</td></tr>
+    <tr><td>Microcentrífuga</td><td>Microtubos de 0,2 a 2 mL e tiras de PCR</td><td>Biologia molecular, pequenos volumes, precipitação, extração de ácidos nucleicos</td><td><a href="[[cf_mt6000]]">CT-6000</a> (até 2.000 × g), <a href="[[cf_mt10000]]">CT-10000</a> (até 5.610 × g) e <a href="[[cf_mt16000]]">CT-16000</a> (16.100 × g com o rotor padrão)</td></tr>
     <tr><td>Bancada</td><td>Tubos de 10 a 15 mL</td><td>Separar soro e plasma de tubos de coleta, sedimentos e amostras em tubos cônicos</td><td><a href="[[cf_b4000y]]">CT-4000Y</a>: 4.000 rpm, 1.980 × g, 8 tubos</td></tr>
   </table>
 
@@ -594,7 +595,7 @@ GUIAS = [
   <p>É pequena, gira em alta rotação e usa rotores para microtubos. É a escolha de laboratórios de <strong>biologia molecular</strong> e de qualquer rotina com volumes pequenos, como plasma ou sobrenadante de poucos microlitros. O que diferencia os modelos é a velocidade máxima, o número de posições e se o rotor aceita tiras de PCR.</p>
 
   <h2>Centrífuga de bancada</h2>
-  <p>É a centrífuga da <strong>rotina clínica</strong>. Recebe os tubos de coleta a vácuo (13 × 75 mm e 13 × 100 mm), os tubos cônicos de 15 mL (veja o <a href="/guia/tubo-falcon-15-ml-e-50-ml-quando-usar.html">guia do tubo tipo Falcon</a>) e centrifuga o sangue para separar soro ou plasma. O tempo e a força seguem a bula do tubo; no caso do <a href="/guia/tubo-com-gel-separador-para-que-serve.html">tubo com gel separador</a>, a bula do fabricante do tubo indica a faixa de força g e o tempo.</p>
+  <p>É a centrífuga da <strong>rotina clínica</strong>. Recebe os tubos de coleta a vácuo (13 × 75 mm e 13 × 100 mm; para tubos de 16 mm, confira na ficha do rotor quais cabem), os tubos cônicos de 15 mL (veja o <a href="/guia/tubo-falcon-15-ml-e-50-ml-quando-usar.html">guia do tubo tipo Falcon</a>) e centrifuga o sangue para separar soro ou plasma. O tempo e a força seguem a bula do tubo; no caso do <a href="/guia/tubo-com-gel-separador-para-que-serve.html">tubo com gel separador</a>, a bula do fabricante do tubo indica a faixa de força g e o tempo.</p>
 
   <h2>Compare em força g, não em rpm</h2>
   <p>A rotação (rpm) sozinha engana, porque a força aplicada ao tubo depende também do <strong>raio do rotor</strong>. A conta é: <strong>RCF (× g) = 1,118 × 10⁻⁵ × raio (cm) × rpm²</strong>. Duas centrífugas com o mesmo rpm e rotores de tamanhos diferentes dão forças diferentes. Os protocolos e as bulas de tubos e reagentes costumam pedir a força em × g. As fichas das centrífugas da loja trazem as duas informações.</p>
@@ -631,7 +632,7 @@ GUIAS = [
 
   <h2>Para que serve</h2>
   <ul>
-    <li><strong>Amostra mais estável:</strong> sem contato com as hemácias, a glicose não é consumida e substâncias como o potássio não vazam das células para o soro.</li>
+    <li><strong>Amostra mais estável:</strong> depois da centrifugação, o gel isola o soro das hemácias, e a glicose deixa de ser consumida e o potássio deixa de vazar das células para o soro. Centrifugue dentro do prazo da bula do tubo e do exame.</li>
     <li><strong>Menos manuseio:</strong> o soro pode ser lido direto do tubo, sem pipetar para outro tubo, o que diminui trabalho e erros de identificação.</li>
     <li><strong>Transporte:</strong> o tubo pode seguir para outro laboratório sem que o soro volte a se misturar às células.</li>
   </ul>
@@ -694,7 +695,7 @@ GUIAS = [
   <h2>Para que serve</h2>
   <ul>
     <li><strong>Bioquímica em plasma:</strong> dosagens de rotina e urgência, sem esperar o tempo de coagulação do soro.</li>
-    <li><strong>Gasometria e eletrólitos:</strong> sangue venoso (tubo) e arterial (seringa com heparina).</li>
+    <li><strong>Gasometria e eletrólitos:</strong> para painéis que incluem sódio, use heparina de lítio (ou balanceada); a seringa de gasometria da loja é de heparina de lítio. O tubo de heparina de sódio não serve quando o sódio faz parte do painel.</li>
     <li><strong>Plasma com gel separador:</strong> o tubo com gel entrega o plasma já separado das células.</li>
     <li><strong>Análise de traços:</strong> tubo com heparina própria para a dosagem de metais.</li>
   </ul>
@@ -755,13 +756,13 @@ GUIAS = [
     <tr><td>18 G</td><td>1,2</td><td>Rosa</td></tr>
     <tr><td>19 G</td><td>1,1</td><td>Creme</td></tr>
     <tr><td>20 G</td><td>0,9</td><td>Amarelo</td></tr>
-    <tr><td>21 G</td><td>0,8</td><td>Verde</td></tr>
+    <tr><td>21 G</td><td>0,8</td><td>Verde-escuro</td></tr>
     <tr><td>22 G</td><td>0,7</td><td>Preto</td></tr>
     <tr><td>23 G</td><td>0,6</td><td>Azul-escuro</td></tr>
-    <tr><td>24 G</td><td>0,55</td><td>Roxo (violeta)</td></tr>
+    <tr><td>24 G</td><td>0,55</td><td>Roxo (médio)</td></tr>
     <tr><td>25 G</td><td>0,5</td><td>Laranja</td></tr>
     <tr><td>26 G</td><td>0,45</td><td>Marrom</td></tr>
-    <tr><td>27 G</td><td>0,4</td><td>Cinza</td></tr>
+    <tr><td>27 G</td><td>0,4</td><td>Cinza (médio)</td></tr>
   </table>
   <p>Os diâmetros são nominais e a cor é a do código ISO 6009. Confira sempre o rótulo da caixa e a ficha de cada produto.</p>
 
@@ -808,7 +809,7 @@ GUIAS = [
     <li><strong>Corpo e tampa de vidro:</strong> a borda esmerilhada da tampa assenta sobre a do corpo e veda o ambiente.</li>
     <li><strong>Dessecante no fundo:</strong> um material que absorve a umidade do ar interno. É comum usar sílica-gel, que pode trazer indicador de cor para mostrar quando está saturada, ou cloreto de cálcio anidro. A escolha segue o que será guardado.</li>
     <li><strong>Disco de porcelana perfurado:</strong> apoia os cadinhos, pesa-filtros e frascos acima do dessecante.</li>
-    <li><strong>Torneira na tampa:</strong> permite ligar uma bomba de vácuo para retirar o ar e acelerar a secagem. É a diferença para o dessecador simples, sem torneira.</li>
+    <li><strong>Torneira na tampa:</strong> permite ligar uma bomba de vácuo para retirar o ar e acelerar a secagem (se o modelo for próprio para vácuo; confira na ficha do fabricante). É a diferença para o dessecador simples, sem torneira.</li>
   </ul>
 
   <h2>Para que serve</h2>
@@ -816,7 +817,7 @@ GUIAS = [
     <li><strong>Esfriar cadinhos e vidros de relógio</strong> que saíram da estufa ou da mufla antes da pesagem, nas análises gravimétricas. Se esfriassem ao ar, absorveriam umidade e o peso mudaria.</li>
     <li><strong>Guardar reagentes higroscópicos</strong>, que absorvem água do ar.</li>
     <li><strong>Armazenar amostras e padrões</strong> sensíveis à umidade até o uso.</li>
-    <li><strong>Secar com vácuo</strong>, nos dessecadores com torneira.</li>
+    <li><strong>Secar com vácuo</strong>, nos dessecadores com torneira (se o modelo for próprio para vácuo; confira na ficha do fabricante).</li>
   </ul>
 
   <h2>Como usar</h2>
@@ -830,14 +831,14 @@ GUIAS = [
 
   <h2>Cuidados de segurança</h2>
   <ul>
-    <li><strong>Material muito quente:</strong> deixe o cadinho esfriar um pouco antes de fechar. O ar quente que esfria lá dentro cria vácuo parcial e a tampa pode ficar presa ou saltar ao abrir.</li>
+    <li><strong>Material muito quente:</strong> deixe o cadinho esfriar um pouco antes de fechar. O ar quente que esfria lá dentro cria vácuo parcial e a tampa pode ficar presa; com o ar ainda muito quente, a tampa também pode ser empurrada para cima ao fechar. Abra devagar pela torneira ou deslize a tampa com cuidado.</li>
     <li><strong>Vácuo:</strong> use só dessecador projetado para isso, com vidro íntegro. Vidro trincado pode implodir. Proteja-se e não faça vácuo em recipiente com defeito.</li>
     <li>Não use o dessecador para guardar líquidos voláteis ou inflamáveis, a menos que o procedimento do laboratório permita.</li>
     <li>Manipule o vidro com as duas mãos, e carregue-o sempre pelo corpo, não pela tampa.</li>
   </ul>
 
   <h2>Que tamanho escolher</h2>
-  <p>O diâmetro e a capacidade seguem o que será guardado e o espaço na bancada. Os modelos da loja são de vidro borossilicato espesso, com tampa, torneira e disco de porcelana:</p>
+  <p>O diâmetro e a capacidade seguem o que será guardado e o espaço na bancada. Os modelos da loja são de vidro borossilicato espesso, com tampa, torneira e disco de porcelana. Confirme com o fabricante se o modelo é próprio para uso sob vácuo antes de ligar a bomba; a ficha de cada modelo traz as dimensões:</p>
   <table>
     <tr><th>Modelo</th><th>Diâmetro externo</th><th>Capacidade aproximada</th><th>Altura total</th></tr>
     <tr><td><a href="[[dv150]]">DV150</a></td><td>150 mm</td><td>2,0 L</td><td>240 mm</td></tr>
@@ -850,7 +851,7 @@ GUIAS = [
 ''',
   faq=[('Para que serve o dessecador de laboratório?', 'Para manter o ar seco em volta de materiais e amostras. É usado para esfriar cadinhos antes da pesagem e para guardar substâncias que absorvem umidade.'),
        ('Qual dessecante usar no dessecador?', 'Muitos laboratórios usam sílica-gel, que pode ter indicador de cor, ou cloreto de cálcio anidro. A escolha depende do que será guardado e do protocolo.'),
-       ('Para que serve a torneira do dessecador?', 'Para ligar uma bomba de vácuo e retirar o ar do interior, o que acelera a secagem. Ao abrir, o vácuo deve ser desfeito devagar pela torneira.'),
+       ('Para que serve a torneira do dessecador?', 'Para ligar uma bomba de vácuo e retirar o ar do interior, o que acelera a secagem, se o modelo for próprio para vácuo (confira na ficha do fabricante). Ao abrir, o vácuo deve ser desfeito devagar pela torneira.'),
        ('Posso colocar material quente direto no dessecador?', 'Deixe esfriar um pouco antes de fechar. O ar quente que esfria dentro cria vácuo parcial e pode prender a tampa.')],
  ),
  dict(
@@ -939,7 +940,7 @@ GUIAS = [
     <li>Coloque a lamínula sobre a câmara, pressionando as laterais até aparecerem faixas coloridas (os anéis de Newton), sinal de que ela assentou.</li>
     <li>Dilua a amostra conforme o protocolo e <strong>homogeneíze bem</strong>.</li>
     <li>Encoste a ponta da pipeta na borda da lamínula e deixe o líquido <strong>entrar por capilaridade</strong>, sem transbordar.</li>
-    <li>Espere um minuto para as células assentarem.</li>
+    <li>Espere o tempo indicado no protocolo (em geral cerca de um minuto) para as células assentarem.</li>
     <li>Conte ao microscópio, com a objetiva indicada no protocolo, nas áreas definidas para cada tipo de célula.</li>
   </ol>
 
@@ -965,7 +966,7 @@ GUIAS = [
   <a class="cta" href="[[neubauer]]">Pedir orçamento da câmara de Neubauer →</a>
 ''',
   faq=[('Para que serve a câmara de Neubauer?', 'Para contar células ao microscópio e calcular a concentração por mL ou por microlitro, com a profundidade de 0,1 mm da câmara como base do cálculo.'),
-       ('Qual a diferença entre Neubauer e Neubauer melhorada?', 'A melhorada (improved) é a versão mais usada atualmente do quadriculado e a que os protocolos costumam considerar. As dimensões da área de contagem e a profundidade de 0,1 mm são as mesmas informadas neste guia.'),
+       ('Qual a diferença entre Neubauer e Neubauer melhorada?', 'A melhorada (improved) é a versão mais usada atualmente e a que os protocolos costumam considerar. O desenho das linhas do quadriculado pode variar entre modelos; confira o da sua câmara na ficha ou no manual do fabricante. As dimensões da área de contagem e a profundidade de 0,1 mm são as mesmas informadas neste guia.'),
        ('Qual o volume de cada quadrado grande da câmara?', 'Cada quadrado grande tem 1 mm² e a câmara tem 0,1 mm de profundidade, então o volume é de 0,1 mm³, ou 0,1 µL.'),
        ('Como limpar a câmara de Neubauer?', 'Com água e detergente neutro, enxaguando bem e secando com papel macio, sem riscar o vidro. Evite abrasivos.')],
  ),
@@ -1035,6 +1036,24 @@ RETITULOS = {  # guias antigos: só <title>, meta description e og (e Article.he
  'agar-tsi-como-ler': (
    'Teste TSI: como ler o resultado (K/A, A/A, K/K, H₂S) | SULLAB',
    'Teste TSI (ágar TSI): como interpretar o meio TSI com a tabela de resultados K/A, A/A e K/K, a leitura do gás e do H₂S, como semear e quanto tempo incubar.'),
+}
+P454482 = '/p/tubo-soro-com-gel-separador-fotoprotegido-3-5-ml-1375-rack-c-50-un-454482.html'
+# guias antigos: correções de corpo (pares texto antigo -> novo, aplicados só se o antigo ainda existir; idempotente).
+CORRECOES = {
+ 'tubo-edta-ambar-para-que-serve': [
+  ('é o tubo de coleta a vácuo indicado quando o exame exige <strong>proteção contra a luz</strong>.',
+   'é o tubo de coleta a vácuo com EDTA indicado quando o exame é feito em sangue total ou plasma com EDTA e exige <strong>proteção contra a luz</strong>.'),
+  ('<li><strong>Bilirrubina</strong> — especialmente em recém-nascidos (a luz degrada a bilirrubina rapidamente);</li>\n    <li><strong>Vitaminas A, B6, C</strong> e <strong>betacaroteno</strong>;</li>\n    <li><strong>Porfirinas</strong> (protoporfirina eritrocitária);</li>',
+   '<li><strong>Porfirinas</strong> (protoporfirina eritrocitária);</li>\n    <li><strong>Vitaminas (A, B6, C) e betacaroteno</strong>: muitas pedem proteção da luz, mas o tipo de tubo varia conforme o método e a orientação do laboratório ou a bula do kit. Confirme a matriz (soro, plasma com heparina ou EDTA);</li>'),
+  ('  <div class="box"><strong>Regra prática:</strong>',
+   '  <div class="box"><strong>E a bilirrubina?</strong> A luz degrada a bilirrubina (especialmente em recém-nascidos), por isso a amostra deve ser protegida. Ela costuma ser dosada em soro ou plasma com heparina, e o tubo mais usado é o de soro protegido da luz, como o <a href="' + P454482 + '">tubo de soro com gel separador fotoprotegido 3,5 mL</a>. O tubo EDTA âmbar só serve se a bula do método aceitar plasma com EDTA.</div>\n  <div class="box"><strong>Regra prática:</strong>'),
+  ('<td>Bilirrubina, vitaminas, porfirinas</td>',
+   '<td>Porfirinas, algumas vitaminas e outros analitos fotossensíveis que a bula aceite em EDTA</td>'),
+  ('serve para coletar sangue destinado à dosagem de analitos sensíveis à luz, como bilirrubina, vitamina A, vitamina B6, betacaroteno e porfirinas. A parede',
+   'serve para coletar sangue com EDTA destinado à dosagem de analitos sensíveis à luz, como porfirinas e alguns analitos que a bula do método aceite em plasma ou sangue total com EDTA. Para bilirrubina, o usual é soro protegido da luz, e não o EDTA âmbar. A parede'),
+  ('Exemplos comuns: bilirrubina (principalmente neonatal), vitamina A, vitamina B6, vitamina C, betacaroteno, porfirinas e alguns fármacos fotossensíveis. Consulte',
+   'Exemplos: porfirinas e alguns analitos em sangue total ou plasma com EDTA; vitaminas (A, B6, C) e betacaroteno dependem do método e do laboratório de apoio. Para bilirrubina, use o tubo de soro fotoprotegido. Consulte'),
+ ],
 }
 ESTILO_BOX = 'margin:12px 0;padding:10px 12px;background:#f4f7fb;border-radius:8px;font-size:14px;line-height:1.5'
 
@@ -1214,6 +1233,25 @@ def retitula(slug, titulo, desc):
     return grava(f, h)
 
 
+def corrige(slug, pares):
+    f = R + f'guia/{slug}.html'
+    h = open(f, encoding='utf8').read()
+    for velho, novo in pares:
+        if novo in h:
+            continue
+        if velho in h:
+            h = h.replace(velho, novo, 1)
+        else:
+            assert novo in h or velho == '', ('trecho não encontrado', slug, velho[:60])
+    if '<div class="faq">' not in h:   # guia antigo sem FAQ visível: monta a partir do FAQPage (JSON-LD), para ficarem em sincronia
+        faq = [j for j in map(json.loads, re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S)) if j.get('@type') == 'FAQPage'][0]
+        itens = ''.join(f'<details><summary>{html.escape(q["name"], quote=False)}</summary><p>{html.escape(q["acceptedAnswer"]["text"], quote=False)}</p></details>' for q in faq['mainEntity'])
+        if '.faq details' not in h:
+            h = h.replace('</style>', '  .faq details{background:#f7f9fb;border:1px solid #d9e2ec;border-radius:8px;padding:10px 14px;margin-bottom:8px}\n  .faq summary{font-weight:700;cursor:pointer}\n  .faq p{margin:8px 0 0}\n</style>', 1)
+        h = h.replace('</main>', f'\n  <h2>Perguntas frequentes</h2>\n  <div class="faq">{itens}</div>\n</main>', 1)
+    return grava(f, h)
+
+
 def main():
     molde = open(R + 'guia/agar-citrato-de-simmons.html', encoding='utf8').read()
     criados = 0
@@ -1224,11 +1262,12 @@ def main():
     for s, (t, d) in RETITULOS.items():
         assert len(t) <= 65 and 120 <= len(d) <= 160, (s, len(t), len(d))
     ret = sum(retitula(s, t, d) for s, (t, d) in RETITULOS.items())
+    cor = sum(corrige(s, p) for s, p in CORRECOES.items())
     sm = atualiza_sitemap([g['slug'] for g in GUIAS], RETITULOS)
     ix, n = atualiza_indice(GUIAS, RETITULOS)
     np_, mp = liga_produtos(GUIAS)
     nc, mc = liga_categorias(GUIAS)
-    print(f'guias: {len(GUIAS)} ({criados} gravados) | retitulados: {ret} | sitemap: {sm} | índice: {ix} ({n} guias) | '
+    print(f'guias: {len(GUIAS)} ({criados} gravados) | retitulados: {ret} | corrigidos: {cor} | sitemap: {sm} | índice: {ix} ({n} guias) | '
           f'produtos ligados: {np_} ({mp} gravados) | categorias: {nc} ({mc} gravadas)' + (' [dry]' if DRY else ''))
 
 
