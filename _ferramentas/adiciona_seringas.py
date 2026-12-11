@@ -287,7 +287,7 @@ corpo = f'''<!DOCTYPE html><html lang="pt-BR"><head>
 <div class="top"><img src="{SITE}/img/sullab-topo.webp" alt="SULLAB" width="65" height="34"><a href="{SITE}/">SULLAB</a></div>
 <div class="crumb"><a href="{SITE}/">Início</a> › {CAT[1]}</div>
 <h1>{CAT[1]}</h1>
-<p class="lead">Seringas descartáveis estéreis com bico Luer Slip, seringas para gasometria com heparina de lítio (Luer Lock) e agulhas para coleta de sangue a vácuo. A SULLAB é distribuidora de produtos para laboratório e diagnóstico clínico, com preço único, nota fiscal (NF-e) e entrega para todo o Brasil. Veja abaixo as <b>seringas e agulhas</b> disponíveis.</p>
+<p class="lead">Seringas descartáveis estéreis com bico Luer Slip, seringas para gasometria com heparina de lítio (Luer Lock) e agulhas para coleta de sangue a vácuo. A SULLAB é distribuidora de produtos para laboratório e diagnóstico clínico, com preço único, nota fiscal (NF-e) e entrega para todo o Brasil. As <b>seringas e agulhas</b> desta página podem ser pedidas pelo site ou orçadas pelo WhatsApp, com NF-e.</p>
 <a class="btn" href="{SITE}/?cat=agulha">Ver na loja e montar orçamento →</a><div class="tb"><span>🧾 NF-e</span><span>💚 Preço único</span><span>🚚 Envio 24h</span><span>🏭 Sem taxa de marketplace</span></div>
 <h2>Seringas e agulhas ({n_tot})</h2>
 <div class="grid">

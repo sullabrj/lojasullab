@@ -11,6 +11,10 @@ miniaturas.py), então nenhum gerador desfaz o que está aqui. Depois de rodar a
        apontar para a página indexável do mesmo código (ou sai, se não houver). Produto sem preço (equipamento em comodato,
        "sob consulta") fica FORA de propósito: o Merchant Center exige preço. GTIN só vem do dicionário GTIN do
        seo_pacote_dez2026.py (fonte já existente no repo), nunca por dedução. O resto do feed não é tocado.
+  B. categorias no modelo novo (grade em cima, "Sobre X" embaixo) · o texto de apresentação dizia "Veja abaixo os itens de X disponíveis..."
+       mas os itens agora estão acima: a frase vira "Os itens de X desta página podem ser pedidos pelo site ou orçados pelo
+       WhatsApp, com NF-e." (os dois geradores que ainda têm a frase antiga, adiciona_cral_vidraria.py e adiciona_seringas.py,
+       foram corrigidos; "os guias abaixo" e "Reagentes por analito" ficam, porque esses blocos estão mesmo embaixo).
 """
 import collections
 import glob
@@ -204,11 +208,33 @@ def feed(rel):
     return grava(f, t, o)
 
 
+# ---------------------------------------------------------------------------------------------------- B. "abaixo" nas categorias
+RX_ABAIXO = [
+    (re.compile(r'Veja abaixo os itens de (<b>[^<]*</b>) disponíveis(?: para orçamento pelo WhatsApp, com NF-e)?\.'),
+     r'Os itens de \1 desta página podem ser pedidos pelo site ou orçados pelo WhatsApp, com NF-e.'),
+    (re.compile(r'Veja abaixo as (<b>[^<]*</b>) disponíveis\.'),
+     r'As \1 desta página podem ser pedidas pelo site ou orçadas pelo WhatsApp, com NF-e.'),
+]
+
+
+def categorias_abaixo(rel):
+    n = 0
+    for p in sorted(glob.glob(R + 'categoria/*.html')):
+        f = os.path.relpath(p, R)
+        o = t = le(f)
+        for rx, novo in RX_ABAIXO:
+            t = rx.sub(novo, t)
+        n += grava(f, t, o)
+    rel['categorias: frases "Veja abaixo" reescritas'] = n
+    return n
+
+
 # ---------------------------------------------------------------------------------------------------- principal
 def main(quieto=False):
     rel = collections.OrderedDict()
     mud = {}
     mud['feed-google.xml'] = feed(rel)
+    mud['categorias (abaixo)'] = categorias_abaixo(rel)
     if not quieto:
         print('lote2:', {k: v for k, v in mud.items() if v})
         for k, v in rel.items():
