@@ -575,7 +575,7 @@ mk = mk.replace(f'SULLAB: {n0} itens com preço', f'SULLAB: {n1} itens com preç
 open(mp, 'w', encoding='utf-8').write(mk)
 
 # ---------------------------------------------------------------- catálogo
-for cpath in (R + 'catalogo.html', R + 'catalogo/index.html'):
+for cpath in (R + 'catalogo.html',):   # catalogo/index.html virou página de aviso (seo_lote2_dez2026.py)
     c = open(cpath, encoding='utf-8').read()
     i = c.find('<h2 id="cral">')
     j = c.find('<h2 id="cecon">')

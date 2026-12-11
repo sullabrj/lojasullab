@@ -172,7 +172,7 @@ if NOVO not in t.split('<div class="grid">', 1)[1]:
 grava('categoria/tubos-a-vacuo.html', t)
 
 clona_bloco('marca/vacuette.html', r'<a href="https://lojasullabrj\.com\.br/p/' + SLUG_V + r'\.html">[^<]*</a>\n')
-for cat in ['catalogo.html', 'catalogo/index.html']:
+for cat in ['catalogo.html']:   # catalogo/index.html virou página de aviso (seo_lote2_dez2026.py)
     t = ler(cat)
     if NOVO not in t:
         m = re.search(r'<a class="item" target="_blank" rel="noopener" href="https://lojasullabrj\.com\.br/(?:p/' + SLUG_V + r'\.html|\?q=' + VELHO + r')">.*?</a>', t, re.S)

@@ -15,6 +15,11 @@ miniaturas.py), então nenhum gerador desfaz o que está aqui. Depois de rodar a
        mas os itens agora estão acima: a frase vira "Os itens de X desta página podem ser pedidos pelo site ou orçados pelo
        WhatsApp, com NF-e." (os dois geradores que ainda têm a frase antiga, adiciona_cral_vidraria.py e adiciona_seringas.py,
        foram corrigidos; "os guias abaixo" e "Reagentes por analito" ficam, porque esses blocos estão mesmo embaixo).
+  C. duplicatas indexáveis (GitHub Pages não tem 301): catalogo/index.html, devolucao.html e categoria/reagentes-bioquimica.html
+       viram páginas de aviso no padrão de categoria/seringas.html: canonical para a principal + noindex,follow + meta refresh +
+       location.replace + link "Ir para a página atual" (nada de conteúdo copiado). Nenhum link interno apontava para elas
+       (conferido em todo o repo); os adiciona_*.py deixaram de mexer em catalogo/index.html. 404.html ganha título e
+       conteúdo de 404 (início, catálogo, busca, WhatsApp) mantendo todo o JS de redirecionamento de links antigos.
 """
 import collections
 import glob
@@ -229,12 +234,86 @@ def categorias_abaixo(rel):
     return n
 
 
+# ---------------------------------------------------------------------------------------------------- C. duplicatas e 404
+# arquivo duplicado -> (página principal, nome da página principal)
+DUPLICATAS = {
+    'catalogo/index.html': ('catalogo.html', 'Catálogo SULLAB 2026'),
+    'devolucao.html': ('trocas-e-devolucoes.html', 'Trocas e devoluções'),
+    'categoria/reagentes-bioquimica.html': ('categoria/reagentes-de-bioquimica.html', 'Reagentes de bioquímica'),
+}
+MOLDE_AVISO = """<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!--seo1112:duplicata-->
+<meta charset="utf-8">
+<title>{titulo}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="{destino}">
+<meta name="robots" content="noindex,follow">
+<meta http-equiv="refresh" content="0; url={destino}">
+<script>location.replace('{destino}')</script>
+</head>
+<body>
+<p>Esta página mudou de endereço. <a href="{destino}">Ir para {nome}</a></p>
+</body>
+</html>
+"""
+
+TITULO_404 = 'Página não encontrada | SULLAB'
+CSS_404 = (
+    '.l404{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 4px}'
+    '.l404 a{display:inline-block;background:#fff;color:#1f3c73;border:1px solid #cdd8e6;text-decoration:none;font-weight:700;'
+    'padding:11px 14px;border-radius:10px;font-size:14px}'
+    '.l404 a.wa{background:#2f9e63;border-color:#2f9e63;color:#fff}'
+)
+# o link com id="goLink" é preenchido pelo JS de redirecionamento (endereço de busca do termo do link antigo): não tirar o id
+CAIXA_404 = (
+    '<div class="box"><!--seo1112:404-->\n'
+    '<img src="https://lojasullabrj.com.br/og-sullab.png" alt="SULLAB" width="88" height="46">\n'
+    '<h1>Página não encontrada</h1>\n'
+    '<p>Não achamos este endereço. Se era um link antigo da loja, já estamos procurando o produto certo para você; '
+    'se não, use um dos caminhos abaixo.</p>\n'
+    '<div class="spin"></div>\n'
+    '<div class="l404"><a href="https://lojasullabrj.com.br/">Início</a>'
+    '<a href="https://lojasullabrj.com.br/catalogo.html">Catálogo</a>'
+    '<a id="goLink" href="https://lojasullabrj.com.br/">Buscar na loja</a>'
+    '<a class="wa" href="https://wa.me/5524999593100" target="_blank" rel="noopener">WhatsApp (24) 99959-3100</a></div>\n'
+    '<div class="small">SULLAB · Insumos para laboratório · Barra Mansa, RJ · NF-e · envio para todo o Brasil</div>\n'
+    '</div>'
+)
+
+
+def duplicatas(rel):
+    n = 0
+    for f, (dest, nome) in DUPLICATAS.items():
+        novo = MOLDE_AVISO.format(titulo=f'Página movida: {nome} | SULLAB', destino=f'{SITE}/{dest}', nome=nome)
+        o = le(f) if os.path.exists(R + f) else ''
+        n += grava(f, novo, o)
+    rel['duplicatas: páginas de aviso gravadas (noindex + canonical)'] = n
+    return n
+
+
+def pagina_404(rel):
+    f = '404.html'
+    o = t = le(f)
+    t = re.sub(r'<title>.*?</title>', '<title>' + TITULO_404 + '</title>', t, count=1, flags=re.S)
+    if CSS_404 not in t:
+        t = t.replace('</style>', CSS_404 + '\n</style>', 1)
+    i = t.index('<div class="box">')
+    j = t.index('</div>\n\n<script>', i) + len('</div>')
+    t = t[:i] + CAIXA_404 + t[j:]
+    rel['404.html: título e conteúdo de 404'] = int(t != o)
+    return grava(f, t, o)
+
+
 # ---------------------------------------------------------------------------------------------------- principal
 def main(quieto=False):
     rel = collections.OrderedDict()
     mud = {}
     mud['feed-google.xml'] = feed(rel)
     mud['categorias (abaixo)'] = categorias_abaixo(rel)
+    mud['duplicatas'] = duplicatas(rel)
+    mud['404'] = pagina_404(rel)
     if not quieto:
         print('lote2:', {k: v for k, v in mud.items() if v})
         for k, v in rel.items():
