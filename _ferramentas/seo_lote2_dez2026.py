@@ -276,6 +276,7 @@ MOLDE_AVISO = """<!DOCTYPE html>
 
 TITULO_404 = 'Página não encontrada | SULLAB'
 CSS_404 = (
+    'body{flex-direction:column}'
     '.l404{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 4px}'
     '.l404 a{display:inline-block;background:#fff;color:#1f3c73;border:1px solid #cdd8e6;text-decoration:none;font-weight:700;'
     'padding:11px 14px;border-radius:10px;font-size:14px}'
@@ -312,6 +313,7 @@ def pagina_404(rel):
     f = '404.html'
     o = t = le(f)
     t = re.sub(r'<title>.*?</title>', '<title>' + TITULO_404 + '</title>', t, count=1, flags=re.S)
+    t = t.replace(CSS_404.replace('body{flex-direction:column}', ''), '')  # versão antiga do bloco, sem o ajuste de coluna
     if CSS_404 not in t:
         t = t.replace('</style>', CSS_404 + '\n</style>', 1)
     i = t.index('<div class="box">')
