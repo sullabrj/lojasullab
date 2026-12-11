@@ -28,6 +28,13 @@ miniaturas.py), então nenhum gerador desfaz o que está aqui. Depois de rodar a
        (marca, categoria, tipo e palavras do nome), de forma determinística, com a regra de que todo produto indexável recebe
        pelo menos 3 links de outras páginas de produto. Substitui o bloco que já existia (8 itens soltos da categoria) e
        cria o bloco nas 80 páginas que não tinham.
+  E. textos próprios (150 a 300 palavras): 6 categorias fracas (equipamentos-veterinarios, equipamentos-de-hematologia,
+       equipamentos-de-bioquimica, seringas-e-agulhas, microscopios, meios-de-transporte; reagentes-bioquimica, que a auditoria
+       listava, virou página de aviso no item C, então entrou microscopios no lugar) e 4 marcas (biomass, proinlab, clot, dme);
+       e uma descrição própria (80 a 150 palavras) em 10 produtos: sangue de carneiro PA158, plasma de coelho PA231, ágar sangue
+       PA27 a PA32, teste COVID-19 antígeno DeepBlue e tubo EDTA K3 4 mL Vacuette (454036). Só fatos que já estão no repo (fichas,
+       guias, FAQ das categorias) ou conhecimento básico de laboratório. Marcadores <!--seo1112:texto-->...<!--/seo1112:texto-->.
+       Também corrige "São 1 itens" (marca Biomass) e o "(8)" do título oculto de seringas-e-agulhas (a página lista 2).
 """
 import collections
 import glob
@@ -677,6 +684,307 @@ def faq_e_relacionados(rel):
     return n
 
 
+# ---------------------------------------------------------------------------------------------------- E. textos próprios
+# Texto novo (conteúdo único, só fatos que já estão no repo: fichas das páginas, guias, FAQ das categorias, ou conhecimento básico de
+# laboratório). Categorias e marcas: parágrafos dentro do bloco "Sobre X"; produtos: <h2>Sobre o produto</h2><p class="lead">.
+# O dono revisa o texto: /tmp/seo/textos_lote2.md tem a mesma coisa (página -> texto).
+def L(caminho, texto):
+    return f'<a href="{SITE}/{caminho}">{texto}</a>'
+
+
+WA = 'WhatsApp (24) 99959-3100'
+CTA_EQUIP = ('Para pedir uma proposta, abra a página do equipamento e clique em Solicitar proposta ou chame a SULLAB no '
+             f'{WA}. Enviamos de Barra Mansa (RJ) para todo o Brasil, com NF-e.')
+
+TEXTOS_CATEGORIA = {
+    'categoria/equipamentos-veterinarios.html': [
+        'A hematologia veterinária tem uma particularidade: o analisador precisa reconhecer as espécies atendidas, porque os valores '
+        'de referência de um cão, de um coelho ou de uma vaca não são os mesmos. O Z4 VET, da Zybio, reúne esse recurso em um '
+        'equipamento compacto: faz hemograma com diferencial de 4 partes (4 diff), 60 amostras por hora, com apenas 10 µL de sangue '
+        'total. Entrega 23 parâmetros e 4 histogramas para cão e gato e 21 parâmetros nas demais espécies (sem os de eosinófilos), '
+        'com limites de referência de cão, gato, hamster, porquinho-da-índia, vaca, ovelha, coelho, vison, porco e alpaca. A tela é '
+        'colorida, sensível ao toque, de 10,4 polegadas, com impressora térmica integrada e conexão a sistema de laboratório (LIS).',
+        'É um equipamento adaptado a pequenos laboratórios e clínicas veterinárias e também serve de máquina de apoio em hospitais '
+        'veterinários de médio e grande porte. Trabalha com lise, diluente e limpador de sonda próprios, que entram nas condições '
+        'combinadas junto com o equipamento.',
+        'O fornecimento é em comodato ou aluguel, mediante contrato, com assistência técnica. ' + CTA_EQUIP,
+    ],
+    'categoria/equipamentos-de-hematologia.html': [
+        'Os dois analisadores desta página fazem hemograma completo com diferencial de 5 partes e atendem rotinas de tamanhos '
+        'diferentes. O Z50, da Zybio, é compacto e indicado para laboratórios de pequeno e médio porte: processa 60 amostras por hora '
+        'com 18 µL de sangue venoso ou capilar, informa 25 parâmetros (mais 4 de pesquisa) por citometria de fluxo com dispersão a '
+        'laser em três ângulos e tem software em português. O EXZ 6000, também da Zybio, é para laboratórios de médio e grande porte: '
+        'tem carregador automático de até 50 tubos, chega a 90 amostras por hora no modo CBC e mede 29 parâmetros com 20 µL de sangue '
+        'total em tubo fechado, com tela sensível ao toque de 12,1 polegadas. Também é aplicável ao atendimento pediátrico.',
+        'Para escolher, compare o número de amostras por dia, o espaço na bancada e se o laboratório precisa carregar vários tubos de '
+        'uma vez. Os dois trabalham com diluente e lises próprios, por isso o fornecimento de reagentes faz parte da conversa: veja os '
+        + L('categoria/reagentes-de-hematologia-e-coagulacao.html', 'reagentes de hematologia e coagulação') +
+        ' e combine as condições junto com o equipamento, que é fornecido em comodato ou aluguel, mediante contrato, com assistência técnica.',
+        CTA_EQUIP,
+    ],
+    'categoria/equipamentos-de-bioquimica.html': [
+        'Os quatro equipamentos desta página cobrem desde a rotina de um laboratório pequeno até a de alta demanda. O EHC-120, da Equip '
+        'Bio, faz até 130 testes por hora, com compartimento refrigerado para os reagentes e interface Bi-LIS. O EXC 200, da Zybio, chega '
+        'a 240 testes por hora, com tela sensível ao toque e interface LIS bidirecional. O EXC 400, também da Zybio, mantém 400 testes '
+        'por hora, com 80 posições de reagente refrigeradas sem interrupção, e é indicado para laboratórios de médio e grande porte. '
+        'Para eletrólitos, o XI-921, da Equip Ion, mede sódio, potássio, cloreto, cálcio e pH por eletrodo de íon seletivo em sangue '
+        'total, soro, plasma e urina diluída.',
+        'Na hora de escolher, considere quantos exames o laboratório faz por dia, se a rotina é de dosagens bioquímicas ou só de '
+        'eletrólitos e quanto espaço há na bancada. Os analisadores são fornecidos em comodato ou aluguel, mediante contrato, e os '
+        + L('categoria/reagentes-de-bioquimica.html', 'reagentes de bioquímica') +
+        ' e as soluções entram nas condições combinadas, junto com a assistência técnica.',
+        CTA_EQUIP,
+    ],
+    'categoria/seringas-e-agulhas.html': [
+        'Esta página reúne duas seringas descartáveis, estéreis e de uso único, ambas sem agulha e vendidas por caixa. A seringa SR '
+        'de 10 mL, com bico Luer Slip e escala em mL, vem em caixa com 500 unidades e serve para aspiração e administração de '
+        'medicamentos, coleta e preparo de amostras. A seringa Neolab de 2,5 mL para gasometria já traz heparina de lítio, tem '
+        'conexão Luer Lock e vem em caixa com 100 unidades; é usada na coleta de sangue arterial para análise de gases sanguíneos, '
+        'pH e eletrólitos, e a ficha informa armazenamento de 4 °C a 25 °C, em local seco e protegido da luz. As fichas trazem o '
+        'número de registro na Anvisa.',
+        'Para escolher, use a seringa de menor volume que comporte o que será aspirado, porque a graduação fica mais precisa. Como '
+        'nenhuma delas acompanha agulha, escolha o calibre (G) e o comprimento da agulha conforme o procedimento: veja as '
+        + L('categoria/agulhas.html', 'agulhas') + ' e os ' + L('categoria/tubos-a-vacuo.html', 'tubos e agulhas de coleta a vácuo') + '.',
+        f'Os dois itens estão com preço sob consulta: informe a quantidade e o CEP pelo {WA} e a equipe responde com valor '
+        'atualizado, frete e NF-e. Enviamos de Barra Mansa (RJ) para todo o Brasil.',
+    ],
+    'categoria/microscopios.html': [
+        'Os sete microscópios desta página são da linha CRAL, todos com iluminação LED e alimentação bivolt. Para as lâminas da '
+        'rotina (urina, sangue, esfregaços), o ponto de partida são os modelos biológicos binoculares: o MICB-10 é acromático; o '
+        'MICB100-INF e o MICB200-INF são planacromáticos (óptica que mantém o campo plano e nítido até as bordas), e o MICB200-INF '
+        'tem campo de 22 mm. Quem precisa fotografar, projetar ou gravar a lâmina pode olhar os trinoculares '
+        '(MICBTRI10 e MICBTRI100-INF), com saída extra para câmera.',
+        'O MICB-20 acrescenta o contraste de fase, que permite observar estruturas transparentes, como células vivas, sem corar a '
+        'amostra. Já a lupa estereoscópica MIBEST, de 20X a 80X, é outra ferramenta: dá imagem em relevo de objetos inteiros e '
+        'superfícies, e não substitui o microscópio biológico para ler lâminas coradas.',
+        'A ficha técnica de cada modelo lista o conjunto óptico e o que acompanha o equipamento. Em caso de dúvida sobre qual '
+        f'escolher para o seu laboratório, fale com a equipe pelo {WA}. Enviamos de Barra Mansa (RJ) para todo o Brasil, com NF-e.',
+    ],
+    'categoria/meios-de-transporte.html': [
+        'Meio de transporte não é meio de cultivo: serve para manter viáveis os microrganismos da amostra entre a coleta e a '
+        'semeadura no laboratório, sem permitir que se multipliquem. É o meio usado em swabs de orofaringe, feridas e secreções, por '
+        'exemplo, quando a amostra não chega ao laboratório na hora.',
+        'Nesta página há três famílias. O meio de Stuart aparece em tubos, caixa ou sachê com 10 (Newprov), com swabs (Newprov), em pó (Biolog, 100 g e 500 g) '
+        'e no swab CRAL com meio Stuart e haste plástica, caixa com 100 unidades. O Amies, da Biolog, vem em pó, de 500 g, com e sem '
+        'carvão. O Cary-Blair, também da Biolog, vem em pó, sem carvão, de 100 g e 500 g. Os itens em tubo ou swab já vêm prontos '
+        'para a coleta; as bases em pó são para o laboratório preparar. A ficha de cada produto traz armazenamento e validade: o '
+        'Stuart em tubo da Newprov, por exemplo, indica temperatura ambiente de 10 °C a 30 °C.',
+        'Se a dúvida é entre Stuart e Cary-Blair, leia o guia ' + L('guia/meio-stuart-x-cary-blair.html', 'Meio Stuart x Cary-Blair: qual usar') +
+        f'. Para cotar mais de um item ou combinar quantidade, chame a SULLAB no {WA}. Enviamos de Barra Mansa (RJ) para todo o '
+        'Brasil, com NF-e.',
+    ],
+}
+
+TEXTOS_MARCA = {
+    'marca/biomass.html': [
+        'A SULLAB trabalha hoje com um produto da Biomass: a lanceta com dispositivo de segurança 28G (1,8 mm), em caixa com 100 '
+        'unidades. É uma lanceta estéril e de uso único, usada na punção capilar para exames como a glicemia capilar e outras '
+        'triagens. O dispositivo de segurança serve para reduzir o risco de acidente com material perfurocortante durante e depois '
+        'do uso. O calibre (28G) e a medida (1,8 mm) estão no próprio nome do produto, para '
+        'conferir se atende ao protocolo do seu serviço.',
+        'Como qualquer perfurocortante, a lanceta deve ser descartada em coletor apropriado logo após o uso, sem ser reencapada. '
+        'A embalagem com 100 unidades atende bem a rotina de coleta de um laboratório, de uma clínica ou de uma unidade de saúde. '
+        'Veja a ' + L('p/lanceta-c-disp-seg-28g-biomass-cx-c-100-un-25492.html', 'ficha da lanceta Biomass') + ' e as outras opções na categoria '
+        + L('categoria/lancetas.html', 'Lancetas') + '.',
+        f'O preço é o do site, único para CNPJ e CPF, com NF-e. Para pedir várias caixas ou combinar frete, chame a SULLAB no {WA}: '
+        'enviamos de Barra Mansa (RJ) para todo o Brasil.',
+    ],
+    'marca/proinlab.html': [
+        'A Proinlab aparece na SULLAB com a linha de curativos Stopper Slim, em formato redondo, vendida em caixa com 500 unidades. '
+        'São duas versões: a bege, de uso geral, e a kids. O curativo redondo é o formato usual para cobrir o ponto de punção depois '
+        'da coleta de sangue ou de uma injeção, por isso é um item de consumo diário em laboratórios de análises clínicas, postos '
+        'de coleta e clínicas.',
+        'A caixa com 500 curativos rende muito: dá para abastecer vários pontos de coleta e repor com menos pedidos. A ficha de cada '
+        'versão mostra o formato, a cor ou versão e a apresentação. Veja o ' +
+        L('p/stopper-slim-redondo-curativo-bege-c-500-caixa-prd00003.html', 'Stopper Slim bege') + ' e o ' +
+        L('p/stopper-slim-redondo-curativo-kids-c-500-caixa-prd00005.html', 'Stopper Slim kids') +
+        ', e outros materiais de curativo na categoria ' + L('categoria/curativos-gaze-e-algodao.html', 'Curativos, gaze e algodão') + '.',
+        f'O preço é o do site, único para CNPJ e CPF, com NF-e. Para pedir mais de uma caixa ou calcular o frete para o seu CEP, '
+        f'fale com a SULLAB no {WA}: enviamos de Barra Mansa (RJ) para todo o Brasil.',
+    ],
+    'marca/clot.html': [
+        'A linha Clot da SULLAB é para o laboratório que faz provas de coagulação. O TP Clot (10 × 2 mL) é o reagente do tempo de '
+        'protrombina (TP), usado para avaliar as vias extrínseca e comum da coagulação e, na rotina, para acompanhar quem usa '
+        'anticoagulante oral. O TTPA Clot (6 × 2,5 mL + 4 × 4 mL) é o reagente do tempo de tromboplastina parcial ativada, que '
+        'avalia a via intrínseca e é a prova usada para acompanhar o tratamento com heparina.',
+        'Para o controle de qualidade, há o Control Clot normal (6 × 1 mL) e o kit com Control Clot normal e anormal (3 × 1 mL de cada '
+        'nível). Rodar controle nos dois níveis ajuda a confirmar que o método e o equipamento estão dando resultados dentro do '
+        'esperado. Siga sempre a bula do fabricante quanto ao preparo, à estabilidade e ao armazenamento.',
+        'A coleta para coagulação usa tubo com citrato de sódio: veja os ' + L('categoria/tubos-a-vacuo.html', 'tubos a vácuo') +
+        ' e o conjunto de ' + L('categoria/reagentes-de-hematologia-e-coagulacao.html', 'reagentes de hematologia e coagulação') + '. '
+        f'O preço é o do site, único para CNPJ e CPF, com NF-e. Para combinar quantidade e frete, chame a SULLAB no {WA}: enviamos de '
+        'Barra Mansa (RJ) para todo o Brasil.',
+    ],
+    'marca/dme.html': [
+        'A DME está na SULLAB com a linha Polisensidisc 15, usada no teste de sensibilidade a antimicrobianos (antibiograma) em '
+        'microbiologia. Cada suporte traz 15 discos, o que permite aplicar o conjunto de uma só vez sobre a placa semeada. O que '
+        'muda entre os três itens é o perfil: Gram negativo (GN), Gram positivo (GP) e série urinária (SU), todos em caixa com 25 '
+        'suportes.',
+        'A escolha do perfil segue o microrganismo isolado e a amostra: o GN e o GP correspondem ao resultado da coloração de Gram, '
+        'e a série urinária atende às culturas de urina. O antibiograma por disco costuma ser feito em placa de ágar Mueller-Hinton, '
+        'lido e interpretado conforme o documento de referência que o laboratório adota; veja o guia ' +
+        L('guia/agar-mueller-hinton-antibiograma.html', 'Ágar Mueller-Hinton: para que serve no antibiograma') +
+        '. Os discos avulsos de antibiograma da Cecon estão na categoria ' + L('categoria/microbiologia.html', 'Microbiologia') + '.',
+        f'O preço é o do site, único para CNPJ e CPF, com NF-e. Para pedir várias caixas, chame a SULLAB no {WA}: enviamos de Barra '
+        'Mansa (RJ) para todo o Brasil.',
+    ],
+}
+
+# Descrição própria dos 10 produtos mais vistos (80 a 150 palavras): <h2>Sobre o produto</h2><p class="lead">
+GUIA_AGAR = L('guia/agar-sangue-de-carneiro-para-que-serve.html', 'Ágar sangue de carneiro: para que serve e qual base escolher')
+GUIA_COAG = L('guia/plasma-de-coelho-prova-da-coagulase.html', 'Plasma de coelho: como fazer a prova da coagulase')
+GUIA_CT = L('guia/como-ler-teste-rapido-linha-c-e-t.html', 'Como ler um teste rápido (linha C e T)')
+GUIA_EDTA = L('guia/diferenca-tubo-edta-e-soro.html', 'Diferença entre tubo EDTA e soro')
+
+
+def placa_ref(base, tam, extra):
+    return (f'Ágar sangue de carneiro em placas de {tam}, {base}, em caixa com 10 placas, para o isolamento de microrganismos '
+            f'em amostras clínicas. {extra}')
+
+
+TEXTOS_PRODUTO = {
+    'p/sangue-de-carneiro-desfibrinado-frasco-c-50-ml-pa158.html':
+        'O sangue de carneiro desfibrinado, em frasco de 50 mL, é o insumo para preparar meios de cultura enriquecidos com sangue, '
+        'como o ágar sangue. Desfibrinado quer dizer que a fibrina foi retirada, então o sangue não coagula ao ser misturado ao '
+        'meio. Em geral ele é acrescentado a uma base de ágar já esterilizada e resfriada, na proporção definida pelo protocolo do '
+        'laboratório. É um produto refrigerado: a ficha indica armazenamento de 2 °C a 8 °C e validade de 30 dias a partir da '
+        'fabricação. Para quem não prepara as placas em casa, a SULLAB tem o ágar sangue de carneiro pronto, em caixa com 10 placas. '
+        'Veja o guia ' + GUIA_AGAR + '.',
+    'p/plasma-de-coelho-liofilizado-frasco-c-3-ml-apos-reconstituicao-pa231.html':
+        'O plasma de coelho liofilizado é usado na prova da coagulase, que separa o Staphylococcus aureus (coagulase positivo) dos '
+        'outros estafilococos: se a bactéria produz coagulase, o plasma forma um coágulo. O produto vem liofilizado, em frasco que '
+        'rende 3 mL de plasma depois de reconstituído, e deve ser reconstituído conforme a instrução do frasco antes do uso. A ficha '
+        'indica armazenamento refrigerado, de 2 °C a 8 °C, e validade de 24 meses a partir da fabricação. A prova costuma ser feita '
+        'em tubo, com leitura após 4 horas e, se negativa, até 24 horas. Leia o passo a passo no guia ' + GUIA_COAG + '.',
+    'p/agar-sangue-de-carneiro-base-columbia-9015-mm-caixa-c-10-placas-pa27.html':
+        placa_ref('base Columbia', '90 × 15 mm', 'A base Columbia é muito usada como padrão na microbiologia clínica. ') +
+        'Por ser um meio nutritivo e não seletivo, cresce bactérias Gram-positivas e Gram-negativas, inclusive as mais exigentes, '
+        'e mostra o padrão de hemólise de cada colônia (beta, alfa ou gama), pista importante na identificação. Produto refrigerado: '
+        'a ficha indica 2 °C a 8 °C e validade de 4 meses a partir da fabricação. Veja o guia ' + GUIA_AGAR + '.',
+    'p/agar-sangue-de-carneiro-base-mueller-hinton-14015-mm-caixa-c-10-placas-pa28.html':
+        'Placa grande, de 140 × 15 mm, de ágar sangue de carneiro com base Mueller-Hinton, em caixa com 10 placas. A base '
+        'Mueller-Hinton é a do antibiograma, e o sangue permite testar também bactérias exigentes. O diâmetro maior dá mais área '
+        'para distribuir os discos de antibiograma na mesma placa. Também serve como ágar sangue para o cultivo e a leitura da '
+        'hemólise. Produto refrigerado: a ficha indica armazenamento de 2 °C a 8 °C e validade de 4 meses a partir da fabricação. '
+        'Para o formato de 90 mm, veja a opção PA29. Mais detalhes no guia ' + GUIA_AGAR + '.',
+    'p/agar-sangue-de-carneiro-base-mueller-hinton-9015-mm-caixa-c-10-placas-pa29.html':
+        'Ágar sangue de carneiro com base Mueller-Hinton, na placa padrão de 90 × 15 mm, caixa com 10 placas. A base Mueller-Hinton é '
+        'a usada no antibiograma, e o sangue de carneiro torna a placa adequada às bactérias exigentes; o mesmo produto serve para o '
+        'cultivo em ágar sangue e para a leitura da hemólise. Para antibiograma com mais discos por placa, existe a versão de 140 mm '
+        '(PA28). Produto refrigerado: armazenamento de 2 °C a 8 °C e validade de 4 meses a partir da fabricação, conforme a ficha. '
+        'Veja o guia ' + GUIA_AGAR + '.',
+    'p/agar-sangue-de-carneiro-base-triptose-9015-mm-caixa-c-10-placas-pa30.html':
+        'Placa de ágar sangue de carneiro com base triptose, de 90 × 15 mm, em caixa com 10 placas. É uma alternativa de uso geral '
+        'para o isolamento primário de amostras clínicas como urina, orofaringe, feridas e escarro, e mostra a hemólise das '
+        'colônias. A escolha da base (Columbia, TSA ou triptose) costuma seguir o protocolo do laboratório e a preferência de quem '
+        'lê as placas. Refrigere de 2 °C a 8 °C; a validade indicada na ficha é de 4 meses a partir da fabricação. Compare as '
+        'bases no guia ' + GUIA_AGAR + '.',
+    'p/agar-sangue-de-carneiro-base-tsa-9015-mm-caixa-c-10-placas-pa31.html':
+        'Ágar sangue de carneiro com base TSA (caseína-soja), em placas de 90 × 15 mm, caixa com 10 placas. A base TSA é um meio '
+        'de uso geral bastante difundido e dá a placa nutritiva e não seletiva da rotina: cresce Gram-positivos e Gram-negativos e '
+        'permite observar a hemólise beta, alfa ou gama de cada colônia. Como todo meio com sangue, é refrigerado: a ficha indica '
+        '2 °C a 8 °C e validade de 4 meses a partir da fabricação, e a caixa não deve ficar fora da geladeira por muito tempo. '
+        'Veja o guia ' + GUIA_AGAR + '.',
+    'p/agar-sangue-de-carneiro-com-azida-pcte-c-10-placas-90x15-mm-pa32.html':
+        'Placa de ágar sangue de carneiro com azida, de 90 × 15 mm, em pacote com 10 placas, para isolamento seletivo. Diferente do '
+        'ágar sangue comum, que cresce quase todas as bactérias, a azida inibe o crescimento de bactérias Gram-negativas, o que '
+        'favorece o isolamento de Gram-positivos em amostras com flora mista. O sangue de carneiro ainda permite ler a hemólise das '
+        'colônias. Produto refrigerado: a ficha indica armazenamento de 2 °C a 8 °C e validade de 4 meses a partir da '
+        'fabricação. Veja o guia ' + GUIA_AGAR + '.',
+    'p/teste-rapido-antigeno-covid-19-cassete-caixa-c-25-tr-017-1-rp.html':
+        'Teste rápido imunocromatográfico em cassete para a detecção do antígeno do vírus da COVID-19, da DeepBlue, em caixa com 25 '
+        'testes. A amostra é coletada com swab nasal, nasofaríngeo ou orofaríngeo, e a leitura é feita em 15 minutos. É um produto '
+        'para diagnóstico in vitro de uso profissional e de triagem qualitativa, com registro na Anvisa 82444370140. O resultado '
+        'é lido pelas linhas C (controle) e T (teste): a linha C precisa aparecer para o teste ser válido. Siga a bula do fabricante '
+        'quanto a armazenamento, validade e interpretação. Veja o guia ' + GUIA_CT + '.',
+    'p/tubo-edta-k3-4-ml-1375-rack-c-50-un-454036.html':
+        'O tubo a vácuo EDTA K3 de 4 mL, da Vacuette, tem tampa roxa com anel preto e é usado nos exames que pedem sangue total sem '
+        'coagulação: hemograma completo, contagem de plaquetas, HbA1c e tipagem sanguínea. O EDTA K3 impede a coagulação ao se '
+        'ligar ao cálcio do sangue. Mede 13 × 75 mm, vem em rack com 50 tubos e tem tampa de rosca Vacuette, com registro na Anvisa '
+        '10290310032. Logo depois da coleta, inverta o tubo suavemente de 8 a 10 vezes para misturar o aditivo. Para exames de '
+        'soro, use outro tubo: veja o guia ' + GUIA_EDTA + '.',
+}
+
+
+def palavras(h):
+    return len(limpo(h).split())
+
+
+MARCA_TXT = '<!--seo1112:texto-->'
+FIM_TXT = '<!--/seo1112:texto-->'
+
+
+def bloco_texto(paras, classe=''):
+    return MARCA_TXT + ''.join(f'<p{classe}>{p}</p>' for p in paras) + FIM_TXT
+
+
+RX_TXT = re.compile(re.escape(MARCA_TXT) + '.*?' + re.escape(FIM_TXT), re.S)
+
+
+def poe_bloco(t, bloco, pos):
+    t = RX_TXT.sub('', t)
+    return t[:pos(t)] + bloco + t[pos(t):]
+
+
+def pos_categoria(t):
+    i = t.index('<h2>Sobre ')
+    j = t.find('<!--/seo0812:abertura-->', i)
+    if j >= 0 and j < t.find('<h2>Perguntas frequentes</h2>', i):
+        return j + len('<!--/seo0812:abertura-->')
+    return t.index('</p>', i) + 4
+
+
+def pos_marca(t):
+    return t.index('<footer class="siteftr">')
+
+
+def pos_card_produto(t):
+    """Fim do <div class="card"> (conta as divs, porque algumas páginas têm FAQ e texto dentro do card)."""
+    i = t.index('<div class="card">')
+    prof = 0
+    for m in re.finditer(r'<div\b|</div>', t[i:]):
+        prof += 1 if m.group(0) == '<div' else -1
+        if prof == 0:
+            fim = i + m.end()
+            return fim + (1 if t[fim:fim + 1] == '\n' else 0)
+    raise ValueError('card sem fim')
+
+
+NOME_MARCA = {'marca/biomass.html': 'Biomass', 'marca/proinlab.html': 'Proinlab', 'marca/clot.html': 'Clot', 'marca/dme.html': 'DME'}
+
+
+def ajustes_pequenos(f, t):
+    """Erros de contagem que estavam nas mesmas páginas: "São 1 itens" (Biomass) e "(8)" no título oculto de seringas-e-agulhas."""
+    if f == 'marca/biomass.html':
+        t = t.replace('São 1 itens disponíveis', 'É 1 item disponível').replace(': 1 itens com preço único', ': 1 item com preço único')
+    if f == 'categoria/seringas-e-agulhas.html':
+        n = t.count('<div class="it" data-c=')
+        t = re.sub(r'(<h2 class="sr">Seringas e agulhas \()\d+(\)</h2>)', lambda m: m.group(1) + str(n) + m.group(2), t, count=1)
+    return t
+
+
+def textos_proprios(rel):
+    n = 0
+    for f, paras in TEXTOS_CATEGORIA.items():
+        o = t = le(f)
+        t = ajustes_pequenos(f, poe_bloco(t, bloco_texto(paras), pos_categoria))
+        n += grava(f, t, o)
+    for f, paras in TEXTOS_MARCA.items():
+        o = t = le(f)
+        bl = bloco_texto(paras).replace(MARCA_TXT, MARCA_TXT + f'<h2>Sobre {NOME_MARCA[f]} na SULLAB</h2>', 1)
+        t = ajustes_pequenos(f, poe_bloco(t, bl, pos_marca))
+        n += grava(f, t, o)
+    for f, texto in TEXTOS_PRODUTO.items():
+        o = t = le(f)
+        bl = f'{MARCA_TXT}<h2>Sobre o produto</h2><p class="lead">{texto}</p>{FIM_TXT}'
+        t = RX_TXT.sub('', t)
+        k = pos_card_produto(t)
+        t = t[:k] + bl + t[k:]
+        n += grava(f, t, o)
+    rel['textos: categorias / marcas / produtos'] = f'{len(TEXTOS_CATEGORIA)} / {len(TEXTOS_MARCA)} / {len(TEXTOS_PRODUTO)}'
+    return n
+
+
 # ---------------------------------------------------------------------------------------------------- principal
 def main(quieto=False):
     rel = collections.OrderedDict()
@@ -686,6 +994,7 @@ def main(quieto=False):
     mud['duplicatas'] = duplicatas(rel)
     mud['404'] = pagina_404(rel)
     mud['produtos (FAQ e relacionados)'] = faq_e_relacionados(rel)
+    mud['textos próprios'] = textos_proprios(rel)
     if not quieto:
         print('lote2:', {k: v for k, v in mud.items() if v})
         for k, v in rel.items():
