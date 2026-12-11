@@ -313,8 +313,8 @@ def pagina_404(rel):
     f = '404.html'
     o = t = le(f)
     t = re.sub(r'<title>.*?</title>', '<title>' + TITULO_404 + '</title>', t, count=1, flags=re.S)
-    t = t.replace(CSS_404.replace('body{flex-direction:column}', ''), '')  # versão antiga do bloco, sem o ajuste de coluna
     if CSS_404 not in t:
+        t = t.replace(CSS_404.replace('body{flex-direction:column}', ''), '')  # versão antiga do bloco, sem o ajuste de coluna
         t = t.replace('</style>', CSS_404 + '\n</style>', 1)
     i = t.index('<div class="box">')
     j = t.index('</div>\n\n<script>', i) + len('</div>')
