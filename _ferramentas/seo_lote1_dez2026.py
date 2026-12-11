@@ -3,8 +3,8 @@
   python3 _ferramentas/seo_lote1_dez2026.py [--dry]
 
 Só mexe em cabeçalho e marcação — não muda preço, URL, H1 de produto nem texto visível além do pedido (H1 da home).
-Este script é chamado no fim de seo_paginas.py (que o conversao_paginas.py já chama) e no fim de seo_pacote_dez2026.py,
-para que nenhum gerador desfaça o que ele fez.
+Este script é chamado no fim de seo_paginas.py (que o conversao_paginas.py já chama), de seo_pacote_dez2026.py e de miniaturas.py,
+para que nenhum gerador desfaça o que ele fez. No fim dele roda o seo_lote2_dez2026.py (lote 2).
 
   1. Títulos de /p/ (só páginas indexáveis): <title> e og:title dos produtos com mais de 65 letras ou cortados no meio
      ("frasco c/ Newprov") são refeitos a partir do H1 no formato "Produto + medida/embalagem + marca | SULLAB", com no
@@ -611,6 +611,19 @@ def zoom_pmjs():
     return grava(f, t, o)
 
 
+def lote2(quieto=False):
+    """11/12/2026: o lote 2 (feed, categorias, duplicatas, FAQ/relacionados, textos) roda depois deste, pelo mesmo motivo:
+    os geradores que chamam o lote 1 não podem desfazer o lote 2."""
+    import importlib.util
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'seo_lote2_dez2026.py')
+    if not os.path.exists(f):
+        return
+    spec = importlib.util.spec_from_file_location('seo_lote2_dez2026', f)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.main(quieto=quieto)
+
+
 def main(quieto=False):
     mud = collections.Counter()
     relat = []
@@ -646,6 +659,7 @@ def main(quieto=False):
             print('  ', k, v)
         for r in relat:
             print('  ATENÇÃO', r)
+    lote2(quieto)
     if DRY:
         json.dump({f: [ant_titulos.get(f), novos[f], nivel_de.get(f)] for f in novos}, open('/tmp/seo_lote1_titulos.json', 'w'), ensure_ascii=False, indent=0)
     return n
