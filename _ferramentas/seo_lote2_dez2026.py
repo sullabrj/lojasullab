@@ -20,6 +20,14 @@ miniaturas.py), então nenhum gerador desfaz o que está aqui. Depois de rodar a
        location.replace + link "Ir para a página atual" (nada de conteúdo copiado). Nenhum link interno apontava para elas
        (conferido em todo o repo); os adiciona_*.py deixaram de mexer em catalogo/index.html. 404.html ganha título e
        conteúdo de 404 (início, catálogo, busca, WhatsApp) mantendo todo o JS de redirecionamento de links antigos.
+  D. produtos (/p/) · o FAQ de 2 perguntas igual em todas as páginas vira FAQ do tipo (tubos a vácuo, testes rápidos, meios prontos,
+       meios desidratados, bioquímica, hematologia, sorologia, controles, reagentes P.A., vidraria, descartáveis, agulhas/seringas,
+       equipamentos, microbiologia), 4 perguntas curtas e válidas para o tipo inteiro; FAQ escrito à mão (4 perguntas próprias, ex.:
+       "Qual a validade das biplacas prontas?") é mantido. O FAQPage do JSON-LD é refeito a partir do HTML (seo_paginas.faq_ld).
+       "Produtos relacionados": 4 a 6 cartões leves (miniatura img/t/ que já existe, lazy, 160x160) escolhidos por afinidade
+       (marca, categoria, tipo e palavras do nome), de forma determinística, com a regra de que todo produto indexável recebe
+       pelo menos 3 links de outras páginas de produto. Substitui o bloco que já existia (8 itens soltos da categoria) e
+       cria o bloco nas 80 páginas que não tinham.
 """
 import collections
 import glob
@@ -306,6 +314,369 @@ def pagina_404(rel):
     return grava(f, t, o)
 
 
+# ---------------------------------------------------------------------------------------------------- D. FAQ por tipo e relacionados
+# Tipo do produto (usa a categoria do JSON-LD, a marca e o nome). Cada tipo tem 4 perguntas curtas e válidas para o tipo inteiro.
+GUIA_TUBO = SITE + '/guia/qual-tubo-usar-para-cada-exame.html'
+GUIA_TESTE = SITE + '/guia/como-ler-teste-rapido-linha-c-e-t.html'
+ENVIO = ('A SULLAB envia de Barra Mansa (RJ) para todo o Brasil. O frete e o prazo dependem do seu CEP e são confirmados no '
+         'orçamento pelo WhatsApp (24) 99959-3100. Todo pedido sai com NF-e.')
+PEDIDO = ('Sim. O preço do site é único para empresa (CNPJ) e pessoa física (CPF), sem cadastro. Coloque o item no carrinho e '
+          'peça o orçamento pelo WhatsApp: a equipe confirma frete, prazo e forma de pagamento. Pix somente na chave CNPJ '
+          '32.198.434/0001-34 — nunca pedimos pagamento em outra conta.')
+PEDIDO_EQUIP = ('Os preços exibidos no site são únicos para empresa (CNPJ) e pessoa física (CPF). Para equipamentos, use o botão da '
+                'página (Pedir orçamento ou Solicitar proposta) ou chame a SULLAB no WhatsApp (24) 99959-3100: a equipe confirma '
+                'condições, frete, prazo e forma de pagamento. Pix somente na chave CNPJ 32.198.434/0001-34 — nunca pedimos '
+                'pagamento em outra conta.')
+ARMAZ = ('A temperatura, a validade e o cuidado depois de aberto variam de produto para produto e vêm no rótulo e na bula ou ficha '
+         'do fabricante: siga essas instruções, confira a data de validade ao receber e não use produto vencido.')
+
+# tipo -> (como aparece nas perguntas 3 e 4, pergunta 1, resposta 1, pergunta 2, resposta 2)
+TIPOS = {
+    'tubo': ('tubos a vácuo',
+             'Qual tubo a vácuo devo usar em cada exame?',
+             'Depende do exame: a cor da tampa indica o aditivo (por exemplo, EDTA para hemograma, citrato para coagulação, '
+             'soro com gel separador para bioquímica). A página de cada tubo traz tampa, aditivo, volume e indicação. '
+             f'Veja também o guia <a href="{GUIA_TUBO}">Qual tubo usar para cada exame</a>.',
+             'Como guardar os tubos e até quando posso usar?',
+             'Guarde na embalagem original, longe de calor excessivo e de luz direta, e use dentro da validade impressa na '
+             'embalagem. Depois de vencido, o vácuo e o aditivo deixam de ser garantidos. Confirme as condições no rótulo do fabricante.'),
+    'teste': ('testes rápidos',
+              'Para que serve este teste rápido e como leio o resultado?',
+              'Testes rápidos imunocromatográficos são de uso profissional e servem para triagem qualitativa in vitro. A leitura '
+              'é feita pelas linhas C (controle) e T (teste), sempre dentro do tempo indicado na bula. Veja o guia '
+              f'<a href="{GUIA_TESTE}">Como ler um teste rápido (linha C e T)</a>.',
+              'Como armazenar o teste e qual é a validade?',
+              'Siga o rótulo e a bula do fabricante: temperatura de armazenamento, validade e condições de uso (como deixar o '
+              'teste atingir a temperatura indicada antes de abrir a embalagem). Confira a data de validade ao receber e não use '
+              'teste vencido ou com embalagem violada.'),
+    'meio_pronto': ('meios de cultura prontos',
+                    'Para que servem os meios de cultura prontos?',
+                    'São meios já preparados, em placas ou tubos, prontos para inocular: dispensam pesar, dissolver e esterilizar. '
+                    'O meio, a base e a finalidade estão no nome e na ficha técnica de cada produto.',
+                    'Como conservar o meio pronto e qual é a validade?',
+                    'A temperatura e a validade constam no rótulo e na ficha técnica da página; meios prontos costumam ser mantidos '
+                    'refrigerados e ao abrigo da luz. Como têm validade menor que a dos meios em pó, combine quantidade e prazo com '
+                    'a equipe. Não use placa ou tubo vencido, ressecado ou com sinais de contaminação.'),
+    'meio_po': ('meios de cultura desidratados',
+                'Como preparar o meio de cultura desidratado?',
+                'O meio em pó é dissolvido em água destilada ou deionizada, esterilizado e distribuído em placas ou tubos, '
+                'conforme as instruções do rótulo do fabricante. A quantidade por litro, o pH final e as condições de '
+                'esterilização variam de um meio para outro.',
+                'Como guardar o meio em pó e qual é a validade?',
+                'Mantenha o frasco bem fechado, em local seco e ao abrigo da luz, na temperatura indicada no rótulo. Pó que '
+                'empedrou ou mudou de cor deve ser descartado. A validade do frasco fechado está impressa na embalagem.'),
+    'bioquimica': ('reagentes de bioquímica',
+                   'Como saber se o reagente é compatível com o meu analisador?',
+                   'A compatibilidade depende do método e do equipamento. A ficha técnica da página traz a apresentação e, quando '
+                   'informado, o método; se tiver dúvida, envie o modelo do seu analisador pelo WhatsApp antes de comprar.',
+                   'Como armazenar o reagente e qual é a validade?', ARMAZ),
+    'hemato': ('reagentes e controles de hematologia e coagulação',
+               'Como escolher o reagente ou o controle certo para o meu equipamento?',
+               'Diluentes, lisantes, controles e reagentes de coagulação são específicos do método e do equipamento. Veja na '
+               'página a apresentação e a ficha técnica e, se tiver dúvida sobre compatibilidade, envie o modelo do seu '
+               'analisador pelo WhatsApp antes de comprar.',
+               'Como armazenar e qual é a validade?', ARMAZ),
+    'sorologia': ('reagentes de sorologia e imunologia',
+                  'Este reagente é de uso profissional?',
+                  'Sim. Reagentes de sorologia e imunologia são produtos para diagnóstico in vitro, de uso profissional em '
+                  'laboratório, específicos para cada exame e método. Siga sempre a bula do fabricante.',
+                  'Como armazenar e qual é a validade?', ARMAZ),
+    'controle': ('controles e calibradores',
+                 'Para que servem controles e calibradores?',
+                 'Controles verificam se o método e o equipamento estão dando resultados dentro do esperado, no controle de '
+                 'qualidade do laboratório; calibradores servem para ajustar a calibração do método. Use conforme a bula do fabricante.',
+                 'Como armazenar e qual é a validade?', ARMAZ),
+    'reagente_pa': ('reagentes químicos P.A.',
+                    'O que significa P.A. em um reagente químico?',
+                    'P.A. quer dizer "para análise": reagente com grau de pureza adequado a análises de laboratório. Quando o '
+                    'fabricante informa, o número CAS e o grau de pureza aparecem no nome e na ficha técnica de cada produto.',
+                    'Como armazenar e manusear o reagente com segurança?',
+                    'As condições variam por substância: siga o rótulo e a FISPQ (ficha de segurança) do fabricante, use EPI '
+                    '(luvas, óculos e jaleco), mantenha o frasco bem fechado e respeite a validade quando houver. Produtos '
+                    'sujeitos a controle (Polícia Federal ou Exército) só são vendidos com a documentação exigida.'),
+    'vidraria': ('vidraria de laboratório',
+                 'Como escolher a vidraria certa?',
+                 'Veja na página o material, a capacidade e a classe, quando informados, e confira o uso: vidraria volumétrica '
+                 '(balão, pipeta, bureta, proveta) serve para medir e não deve ser aquecida; béquer e Erlenmeyer servem para '
+                 'preparar, misturar e aquecer.',
+                 'Como cuidar e limpar a vidraria?',
+                 'Inspecione trincas e lascas antes de cada uso, evite choques térmicos bruscos e lave conforme o procedimento do '
+                 'seu laboratório. Vidraria danificada deve ser descartada. Se o item chegar com avaria, fale com a SULLAB pelo '
+                 f'WhatsApp; veja a <a href="{SITE}/trocas-e-devolucoes.html">política de trocas e devoluções</a>.'),
+    'descartavel': ('descartáveis e materiais de consumo',
+                    'O produto é estéril e de uso único?',
+                    'Depende do item: se é estéril ou não estéril, e se é de uso único, vem indicado no nome, na ficha técnica e na '
+                    'embalagem de cada produto. Descarte os materiais usados conforme o plano de gerenciamento de resíduos do seu serviço.',
+                    'Como armazenar e conferir a validade?',
+                    'Guarde na embalagem original, em local limpo e seco, longe de calor e umidade, e confira a validade quando '
+                    'houver. Item estéril com embalagem aberta ou violada não deve ser usado.'),
+    'agulha': ('agulhas, seringas e lancetas',
+               'Como escolher o calibre e o comprimento da agulha?',
+               'O calibre (G) e o comprimento (mm) estão no nome e na ficha técnica. Quanto maior o número do calibre, mais fina '
+               'é a agulha. A escolha depende do procedimento e do protocolo do seu serviço.',
+               'Agulhas, seringas e lancetas são descartáveis?',
+               'Sim, são itens de uso único: a esterilização e a validade estão indicadas na embalagem e na ficha técnica. '
+               'Descarte em coletor para perfurocortantes, sem reencapar a agulha.'),
+    'equipamento': ('equipamentos',
+                    'O equipamento é vendido ou fornecido em comodato?',
+                    'A página de cada equipamento informa o preço, quando há venda, ou se ele é fornecido em comodato ou aluguel, '
+                    'mediante contrato. Consulte as condições pelo WhatsApp.',
+                    'Qual é a voltagem e como funciona a instalação e a assistência?',
+                    'A voltagem (110 V, 220 V ou bivolt) e as características constam na ficha técnica de cada modelo. Para '
+                    'instalação, uso e assistência técnica, fale com a equipe pelo WhatsApp antes de comprar.'),
+    'microbiologia': ('insumos de microbiologia',
+                      'Para que serve este produto de microbiologia?',
+                      'Insumos de microbiologia (suplementos e derivados de sangue para meios, corantes, discos de antibiograma, soluções '
+                      'e reagentes) apoiam o preparo de meios, o isolamento, a identificação e o teste de sensibilidade. O uso e a '
+                      'apresentação estão no nome e na ficha técnica; siga o rótulo e a bula do fabricante.',
+                      'Como armazenar e qual é a validade?', ARMAZ),
+    'geral': ('produtos',
+              'Para que serve este produto?',
+              'O uso, a apresentação e as características estão no nome e na ficha técnica da página. Em caso de dúvida sobre a '
+              'indicação para o seu laboratório, fale com a equipe pelo WhatsApp antes de comprar.',
+              'Como armazenar e qual é a validade?', ARMAZ),
+}
+
+CAT_TIPO = {
+    'Tubos a vácuo': 'tubo', 'Testes rápidos': 'teste', 'Reagentes de bioquímica': 'bioquimica',
+    'Reagentes de hematologia e coagulação': 'hemato', 'Reagentes de sorologia e imunologia': 'sorologia',
+    'Controles e calibradores': 'controle', 'Reagentes químicos P.A.': 'reagente_pa', 'Vidraria de laboratório': 'vidraria',
+    'Agulhas': 'agulha', 'Seringas e agulhas': 'agulha', 'Agulhas de coleta': 'agulha', 'Lancetas': 'agulha',
+    'Centrífugas': 'equipamento', 'Microscópios': 'equipamento', 'Equipamentos e acessórios': 'equipamento',
+    'Equipamentos de bioquímica': 'equipamento', 'Equipamentos de hematologia': 'equipamento',
+    'Equipamentos veterinários': 'equipamento', 'Microbiologia': 'microbiologia',
+    'Curativos': 'descartavel', 'Curativos, gaze e algodão': 'descartavel', 'Coletores de amostra': 'descartavel',
+    'Pipetas e ponteiras': 'descartavel', 'Cubetas': 'descartavel', 'Lâminas e bisturis': 'descartavel',
+}
+MARCAS_DESCARTAVEL = ('CRAL', 'Clean', 'CRAL (Vacuplast)', 'SR', 'Neolab')
+RX_PESO = re.compile(r'\b\d+[.,]?\d*\s?(?:grs?|g|kg)\b', re.I)
+
+
+def tipo_produto(o):
+    cat, marca, nome = o.cat, o.marca, o.h1.lower()
+    tp = None
+    if cat in CAT_TIPO:
+        tp = CAT_TIPO[cat]
+    elif cat == 'Meios de cultura':
+        po = bool(RX_PESO.search(nome)) or 'cult pack' in nome or 'qsp' in nome
+        tp = 'meio_po' if (marca == 'Biolog' or po) else 'meio_pronto'
+    elif cat in ('Descartáveis e plásticos', 'Plásticos e vidraria'):
+        tp = 'sorologia' if nome.startswith('soro anti') else ('descartavel' if marca in MARCAS_DESCARTAVEL else 'microbiologia')
+    else:
+        return 'geral'
+    # exceções por nome/marca: o tipo vale para o tipo inteiro, então o que não cabe nele vai para um tipo mais genérico
+    if tp == 'teste' and 'urina' in nome:
+        return 'geral'                        # tira de urina não é imunocromatográfico (linhas C e T)
+    if tp == 'agulha' and marca in ('Newprov', 'Biolog'):
+        return 'microbiologia'                # agulha de repique (platina, níquel-cromo) é ferramenta reutilizável
+    if tp in ('hemato', 'bioquimica', 'sorologia', 'controle') and marca in MARCAS_DESCARTAVEL:
+        return 'descartavel'                  # ex.: pipeta de VHS CRAL na categoria de hematologia
+    if tp == 'equipamento' and marca == 'Ebram':
+        return 'bioquimica'                   # solução de limpeza de analisador
+    return tp
+
+
+def faq_do_tipo(tp):
+    nome, q1, a1, q2, a2 = TIPOS[tp]
+    return [(q1, a1), (q2, a2),
+            (f'Como a SULLAB envia {nome} e emite a nota fiscal?', ENVIO),
+            (f'Compro {nome} com CNPJ ou CPF? Como peço o orçamento?', PEDIDO_EQUIP if tp == 'equipamento' else PEDIDO)]
+
+
+MARCA_FAQ = '<!--seo1112:faq-->'
+PAR_GENERICO = ('O preço é o mesmo para empresa e pessoa física?', 'Como pago e recebo a nota fiscal?')
+PAR_EQUIP = ('Como peço o orçamento?', 'Todo pedido sai com nota fiscal?')
+
+
+def html_faq(perguntas):
+    d = ''.join(f'<details><summary>{html.escape(q, quote=False)}</summary><p>{a}</p></details>' for q, a in perguntas)
+    return f'<h2>Perguntas frequentes</h2><div class="faq">{MARCA_FAQ}{d}</div>'
+
+
+RX_FAQ = re.compile(r'<h2>Perguntas frequentes</h2><div class="faq">(.*?)</div>', re.S)
+RX_REL = re.compile(r'<h2>(?:Produtos relacionados|Outros [^<]*)</h2><div class="rel(?: rcards)?">.*?</div>\n?', re.S)
+RX_ULTIMO_BLOCO = re.compile(r'(<footer class="siteftr">)')
+
+
+def faq_pagina(t, o, rel, sp, tipos_cont):
+    """Troca o FAQ genérico (2 perguntas iguais em todo o site) pelo FAQ do tipo; FAQ escrito à mão (4 perguntas próprias) fica."""
+    tp = tipo_produto(o)
+    novo = html_faq(faq_do_tipo(tp))
+    m = RX_FAQ.search(t)
+    if m:
+        qs = tuple(limpo(x) for x in re.findall(r'<summary>(.*?)</summary>', m.group(1), re.S))
+        if MARCA_FAQ not in m.group(1) and qs not in (PAR_GENERICO, PAR_EQUIP):
+            tipos_cont['faq próprio mantido'] += 1
+            return t
+        t = t[:m.start()] + novo + t[m.end():]
+    else:
+        # sem FAQ (equipamentos e itens novos): entra antes do bloco de relacionados (ou do rodapé)
+        m = RX_REL.search(t) or RX_ULTIMO_BLOCO.search(t)
+        g = t.find('<!--seo0812:guias-->')
+        pos = g if 0 <= g < m.start() else m.start()
+        t = t[:pos] + novo + '\n' + t[pos:]
+    tipos_cont[tp] += 1
+    return sp.faq_ld(t)   # FAQPage do JSON-LD sempre montado a partir do HTML visível
+
+
+# ---- relacionados: 4 a 6 links por página, mesma categoria/marca/nome, todo produto indexável recebe pelo menos 3
+STOP = {'de', 'da', 'do', 'das', 'dos', 'com', 'para', 'em', 'e', 'a', 'o', 'ou', 'caixa', 'pacote', 'frasco', 'frascos', 'rack', 'un',
+        'unids', 'unidade', 'unidades', 'embalagem', 'kit', 'tipo', 'ml', 'mm', 'cm', 'grs', 'litro', 'bio', 'c', 'x', 'p', 'cx', 'pct',
+        'linha', 'sem', 'por', 'no', 'na', 'ao'}
+MAX_REL, MIN_REL, ENTRADA_MIN = 6, 4, 3
+
+
+def tokens_nome(s):
+    s = re.sub(r'[^\wÀ-ÿ]+', ' ', s.lower())
+    return {w for w in s.split() if len(w) >= 3 and not w.isdigit() and w not in STOP and not re.fullmatch(r'\d+\w{0,3}', w)}
+
+
+def escolhe_relacionados(prods):
+    """prods: lista de Prod indexáveis. Devolve {arquivo: [arquivos relacionados]}, determinístico.
+    1) cada página escolhe 4 por afinidade (mesma marca, categoria, tipo e palavras do nome), preferindo os que ainda recebem poucos links;
+    2) quem ficou com menos de 3 links de entrada ganha links de páginas parecidas que ainda têm vaga (até 6 saídas);
+    3) as vagas restantes são preenchidas com as mais parecidas, de novo preferindo quem recebe menos."""
+    prods = sorted(prods, key=lambda o: o.f)
+    tk = {o.f: tokens_nome(o.h1) for o in prods}
+    tp = {o.f: tipo_produto(o) for o in prods}
+    por_cat = collections.defaultdict(list)
+    for o in prods:
+        por_cat[o.cat].append(o)
+
+    def afin(a, b):
+        s = 0.0
+        if a.marca and a.marca == b.marca:
+            s += 3
+        if a.cat == b.cat:
+            s += 2
+        if tp[a.f] == tp[b.f]:
+            s += 1
+        if a.crumb and a.crumb == b.crumb:
+            s += 1
+        u = tk[a.f] | tk[b.f]
+        if u:
+            s += 6 * len(tk[a.f] & tk[b.f]) / len(u)
+        return s
+    # candidatos por página: os 40 mais afins (a conta é feita só dentro de categoria, marca ou tipo; o resto vem da reparação)
+    cand = {}
+    for o in prods:
+        pool = {q.f: q for q in por_cat[o.cat]}
+        pool.update({q.f: q for q in prods if q.marca and q.marca == o.marca and tp[q.f] == tp[o.f]})
+        pool.pop(o.f, None)
+        if len(pool) < 12:
+            pool.update({q.f: q for q in prods if tp[q.f] == tp[o.f] and q.f != o.f})
+        if len(pool) < 12:
+            pool.update({q.f: q for q in prods if q.crumb == o.crumb and q.f != o.f})
+        cand[o.f] = sorted(pool.values(), key=lambda q: (-afin(o, q), q.f))[:40]
+    saida = {o.f: [] for o in prods}
+    entra = collections.Counter()
+    ordem = {o.f: o for o in prods}
+
+    def pega(o, k, teto):
+        vistos = set(saida[o.f])
+        pontos = []
+        for i, q in enumerate(cand[o.f]):
+            if q.f in vistos or entra[q.f] >= teto:
+                continue
+            pontos.append((afin(o, q) - 0.45 * entra[q.f] - 0.02 * i, q.f))
+        pontos.sort(key=lambda x: (-x[0], x[1]))
+        for _, f in pontos[:k]:
+            saida[o.f].append(f)
+            entra[f] += 1
+    for o in prods:                      # 1) 4 por afinidade, sem estourar 12 links de entrada
+        pega(o, MIN_REL, 12)
+    # 2) reparação: quem tem menos de 3 links de entrada
+    for q in sorted(prods, key=lambda x: (entra[x.f], x.f)):
+        if entra[q.f] >= ENTRADA_MIN:
+            continue
+        fontes = [p for p in prods if p.f != q.f and q.f not in saida[p.f] and len(saida[p.f]) < MAX_REL]
+        fontes.sort(key=lambda p: (-afin(p, q), len(saida[p.f]), p.f))
+        for p in fontes[:ENTRADA_MIN - entra[q.f]]:
+            saida[p.f].append(q.f)
+            entra[q.f] += 1
+    # 3) preenche até 6 saídas
+    for o in prods:
+        falta = MAX_REL - len(saida[o.f])
+        if falta > 0:
+            pega(o, falta, 14)
+        if len(saida[o.f]) < MIN_REL:
+            pega(o, MIN_REL - len(saida[o.f]), 10 ** 9)
+    # 4) acaso ainda falte entrada (muito raro): repete a reparação sem teto de saída
+    for q in prods:
+        while entra[q.f] < ENTRADA_MIN:
+            fontes = [p for p in prods if p.f != q.f and q.f not in saida[p.f]]
+            p = sorted(fontes, key=lambda p: (len(saida[p.f]), -afin(p, q), p.f))[0]
+            saida[p.f].append(q.f)
+            entra[q.f] += 1
+    return saida, entra
+
+
+_CAT = None
+
+
+def dados_catalogo():
+    global _CAT
+    if _CAT is None:
+        _CAT = {str(x['c']).lower(): x for x in json.load(open(R + 'data/catalogo.json', encoding='utf-8'))}
+    return _CAT
+
+
+def brl(v):
+    return 'R$ ' + f'{v:,.2f}'.replace(',', 'X').replace('.', ',').replace('X', '.')
+
+
+def cartao(q):
+    """Cartão leve (miniatura img/t/ já existente, lazy, 160x160) no mesmo molde dos 'Produtos relacionados' que já existiam."""
+    cat = dados_catalogo()
+    sku = str((q.pj or {}).get('sku', '')).lower()
+    ks = [q.codigo.lower(), q.codigo.lower().replace('bio-', ''), sku, sku.replace('bio-', '')]
+    x = next((cat[k] for k in ks if k and k in cat), None)
+    nome = q.h1
+    url = f'{SITE}/{q.f}'
+    img = ''
+    if x and x.get('t') and os.path.exists(R + x['t']):
+        t = f'{SITE}/{x["t"]}'
+        grande = x.get('img') or ''
+        grande = grande if grande.startswith('http') else (f'{SITE}/{grande.lstrip("/")}' if grande else '')
+        sr = f' srcset="{t} 320w, {grande} 1000w" sizes="(max-width:700px) 40vw, 170px"' if grande and grande != t else ''
+        img = f'<img decoding="async" src="{t}"{sr} alt="{esc(nome)}" loading="lazy" width="160" height="160">'
+    preco = f'<b class="rp">{brl(q.preco)}</b>' if q.preco > 0 else '<b class="rp sc">Sob consulta</b>'
+    return (f'<a class="rc" href="{url}">{img}<span class="rn">{html.escape(nome, quote=False)}</span>{preco}'
+            '<span class="rv">Ver produto</span></a>')
+
+
+def bloco_relacionados(fs, pags):
+    return ('<h2>Produtos relacionados</h2><div class="rel rcards">\n' + '\n'.join(cartao(pags[f]) for f in fs) + '\n</div>\n')
+
+
+def faq_e_relacionados(rel):
+    pags = produtos()
+    sp = carrega('seo_paginas')
+    idx = [o for o in pags.values() if o.indexavel]
+    saida, entra = escolhe_relacionados(idx)
+    cont = collections.Counter()
+    n = 0
+    for o in idx:
+        t = o0 = o.t
+        t = faq_pagina(t, o, rel, sp, cont)
+        bl = bloco_relacionados(saida[o.f], pags)
+        m = RX_REL.search(t)
+        if m:
+            t = t[:m.start()] + bl + t[m.end():]
+        else:
+            k = t.index('<footer class="siteftr">')
+            t = t[:k] + bl + t[k:]
+        n += grava(o.f, t, o0)
+        o.t = t
+    vals = [entra[o.f] for o in idx]
+    rel['produtos: páginas com FAQ do tipo / FAQ próprio mantido'] = f'{sum(v for k, v in cont.items() if k != "faq próprio mantido")} / {cont["faq próprio mantido"]}'
+    rel['produtos: FAQ por tipo'] = dict(sorted((k, v) for k, v in cont.items() if k != 'faq próprio mantido'))
+    rel['relacionados: páginas indexáveis'] = len(idx)
+    rel['relacionados: links de saída por página (mín/máx)'] = f'{min(len(v) for v in saida.values())}/{max(len(v) for v in saida.values())}'
+    rel['relacionados: links de entrada por produto (mín/mediana/máx)'] = f'{min(vals)}/{sorted(vals)[len(vals) // 2]}/{max(vals)}'
+    return n
+
+
 # ---------------------------------------------------------------------------------------------------- principal
 def main(quieto=False):
     rel = collections.OrderedDict()
@@ -314,6 +685,7 @@ def main(quieto=False):
     mud['categorias (abaixo)'] = categorias_abaixo(rel)
     mud['duplicatas'] = duplicatas(rel)
     mud['404'] = pagina_404(rel)
+    mud['produtos (FAQ e relacionados)'] = faq_e_relacionados(rel)
     if not quieto:
         print('lote2:', {k: v for k, v in mud.items() if v})
         for k, v in rel.items():
