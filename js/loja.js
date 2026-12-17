@@ -185,6 +185,7 @@ var SINON_FRASE=[[/\btampa (roxa|roxo|lilas)\b/g,'edta'],[/\btampa (amarela|amar
   [/\btampa verde\b/g,'heparina'],[/\btampa cinza\b/g,'cinza'],[/\bteste (de )?gravidez\b/g,'gravidez'],[/\bbeta ?hcg\b/g,'hcg'],
   /* 15/11/2026 (Clarity/planilha): código com prefixo do fornecedor ("BIO-200423", "PA 405") e "tubo SST" */
   [/\bbio ?-? ?(\d{3,6})\b/g,'$1'],[/\bpa (\d{1,4})\b/g,'pa$1'],[/\bsst\b/g,'gel']];
+/*busca 17-12*/(function(){try{var s={ref:1,cod:1,codigo:1,qual:1,preco:1,valor:1,quanto:1,custa:1},k;for(k in s)BUSCA_STOP[k]=1;SINON_TROCA.vrdl=['vdrl'];SINON_TROCA.cralplast=['cral'];SINON_SOMA.reativa=['reagente'];SINON_SOMA.reativas=['reagente'];SINON_FRASE.unshift([/\bmini ?coll?ect\b/g,'minicollect'],[/\bquimifer(\s*-?\s*ferro)?\b/g,'ferro'],[/(\d)(fosca|lapidada)\b/g,'$1 $2'],[/\blaminas? (para |de )?microscopio\b/g,'lamina microscopia']);}catch(e){}})();
 function _bNorm(t){return _nrmMed(semAcento(t)).replace(/(\d)\s*mls?\b/g,'$1ml');}
 function _bComp(t){return String(t).replace(/[\s\-\.\/_]+/g,'');}
 /* plural → singular (-s, -es, -ões, -ais, -éis, -is) */
