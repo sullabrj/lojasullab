@@ -3,12 +3,12 @@
 
 Regra da Biolog (Lista Preços Revendas, observação 2): valores em US$, convertidos pela cotação oficial de VENDA do
 Banco Central (PTAX) no fechamento do dia útil anterior, arredondados (reais inteiros).
-Custo = round(US$ × PTAX)   ·   Preço de venda = custo × MARKUP (1,70, o mesmo da Tabela_Biolog_Precificada)
+Custo = round(US$ × PTAX)   ·   Preço de venda = custo × MARKUP (1,80 — Eduardo, 18/12/2026)
 
 Fonte do US$: data/biolog_usd.json (código do site → US$ da lista Setembro-15/2026). Itens fora dessa base não mudam.
 Saída: data/precos.json (+ hash ?v= no index.html), páginas de produto/categoria/catálogo, feed do Google e biolog_precos.json
 (lido pelo robô do WhatsApp). Sem cotação nova (BCB fora do ar, feriado) = nada muda.
-Gatilho: só muda os preços quando a PTAX varia 3% ou mais em relação à última aplicada (biolog_precos.json).
+Gatilho: todo dia útil, com a PTAX de venda do dia útil anterior (18/12/2026, Eduardo: sem limite de variação).
 Uso: python3 _ferramentas/atualiza_biolog.py [--ptax 5.3346] [--dry] [--forcar]
 """
 import datetime as dt
@@ -22,8 +22,8 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dados_site as ds  # noqa: E402  (30/10/2026: preços saíram do index.html para data/precos.json)
 
-MARKUP = 1.70
-LIMITE_VARIACAO = 0.03   # só reprecifica se o dólar mudar 3% ou mais desde o último aplicado
+MARKUP = 1.80           # 18/12/2026 (Eduardo): markup Biolog 80% sobre o custo do dia
+LIMITE_VARIACAO = 0.0    # 18/12/2026 (Eduardo): atualiza todo dia pela PTAX do dia anterior (antes só com variação de 3%)
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 DRY = '--dry' in sys.argv
 
@@ -57,7 +57,7 @@ def main():
         ant = json.load(open(R + 'biolog_precos.json', encoding='utf-8')).get('ptax_venda')
     except Exception:
         ant = None
-    if ant and '--forcar' not in sys.argv and abs(ptax / float(ant) - 1) < LIMITE_VARIACAO:
+    if ant and '--forcar' not in sys.argv and LIMITE_VARIACAO and abs(ptax / float(ant) - 1) < LIMITE_VARIACAO:
         print(f'PTAX {data_ptax} = {ptax} · variação {abs(ptax / float(ant) - 1):.2%} sobre o aplicado ({ant}) '
               f'< {LIMITE_VARIACAO:.0%}: preços mantidos')
         return
