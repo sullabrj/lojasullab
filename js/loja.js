@@ -31,7 +31,6 @@ document.addEventListener('DOMContentLoaded',function(){try{
 /* ==== ofertas e destaques Greiner ==== */
 /* sem try: as function declarations daqui precisam ficar globais, como no <script> antigo */
 window.OFERTAS=[
-  {c:'TR 017-1 RP',tag:'🏆 Preço exclusivo do site',txt:'R$ 3,48 por teste · COVID-19 antígeno · queima de estoque',de:100},
   {c:'TR 009-1 IST',tag:'🏆 Preço exclusivo do site',txt:'R$ 1,68 por teste · HBsAg (hepatite B) em tira · pronta entrega',de:89.7},
   {c:'TR 009-1 DT',tag:'🏆 Preço exclusivo do site',txt:'R$ 4,34 por teste · Dengue IgG/IgM · pronta entrega',de:249.5},
   {c:'TR 010 DT',tag:'🏆 Preço exclusivo do site',txt:'R$ 9,43 por teste · Dengue Duo NS1 + IgG/IgM · pronta entrega',de:542.23},
