@@ -2096,7 +2096,8 @@ document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)r
     var _pid = 'SLB-' + Date.now(); window._pedAtual = _pid;
     freteSelLoja = 0; freteLabelLoja = 'a calcular'; freteSelPrazo = 0; freteMeta = null;
     dispararPedido('pedido_wa', 'whatsapp', f, _pid);
-    try { if (typeof gtag === 'function') gtag('event', 'generate_lead', { value: totalCart() || 0, currency: 'BRL', transaction_id: _pid }); } catch (e) {}
+    /* 23/12/2026: com carrinho o rastreio.js ja envia o generate_lead; aqui so o caso sem carrinho (lista/arquivo), para nao contar em dobro */
+    try { if (!CART.length && typeof gtag === 'function') gtag('event', 'generate_lead', { value: totalCart() || 0, currency: 'BRL', transaction_id: _pid, lead_source: 'orcamento_lista' }); } catch (e) {}
     try { sessionStorage.setItem('abSent', '1'); } catch (e) {}
     var msg = 'Olá! Quero um orçamento na SULLAB (pedido ' + _pid + ').\n\n' +
       (arquivo ? 'Vou enviar minha lista (foto, PDF, Excel ou áudio) logo em seguida.\n' + (CART.length ? '\nJá escolhi no site:\n' + _itensTexto('') + '\n' : '')
